@@ -1,0 +1,5 @@
+.codex/
+*.tar.gz
+*.tgz
+__pycache__/
+checks/input.json
