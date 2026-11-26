@@ -1,0 +1,1193 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="나라장터쇼핑몰 납품요구 자료에서 품목과 기준업체를 선택해 공급 현황과 영업 후보기관을 분석합니다.">
+<title>조달 매출 분석 · 영업 레이더</title>
+<style>:root{color-scheme:light;--ink:#16243d;--muted:#64738a;--subtle:#8793a5;--blue:#285dce;--teal:#008c89;--line:#e3e8ef;--bg:#f4f6fa;--card:#fff;--navy:#14253e;--focus:#7faafa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",Arial,sans-serif}button,input,select{font:inherit}button,a,input,select{outline-offset:4px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--focus)}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}a{color:var(--blue);text-decoration:none}button,a,input,select{touch-action:manipulation}h1,h2,h3,p{margin:0}h1{font-size:28px;letter-spacing:-1px;line-height:1.4;font-weight:750}h2{font-size:18px;letter-spacing:-.5px;line-height:1.5}h3{font-size:16px;line-height:1.5}small{font-size:13px}.app-shell{display:flex;min-height:100vh}.sidebar{width:228px;flex:0 0 228px;position:fixed;inset:0 auto 0 0;background:var(--navy);color:#eef4ff;display:flex;flex-direction:column;padding:32px 19px 26px;z-index:10}.brand{display:flex;gap:12px;align-items:center;color:#fff;font-size:17px;font-weight:700;letter-spacing:-.6px;margin-bottom:48px}.brand small{display:block;font-size:9px;letter-spacing:1.45px;margin-top:5px;color:#9db3d3;font-weight:500}.brand-symbol{display:grid;grid-template-columns:repeat(2,9px);gap:3px;transform:rotate(-7deg)}.brand-symbol i{width:9px;height:13px;border-radius:2px;background:#4cd5cf}.brand-symbol i:first-child{height:22px;grid-row:span 2;background:#71a8ff}.brand-symbol i:last-child{background:#79e5d7}.sidebar-label{font-size:12px;color:#91a5c2;letter-spacing:.8px;padding-left:13px;margin-bottom:14px}.sidebar nav{display:grid;gap:8px}.nav-button{border:0;background:transparent;color:#c1cede;display:flex;align-items:center;text-align:left;gap:12px;width:100%;padding:13px 12px;border-radius:9px;font-size:14px;font-weight:550;white-space:nowrap}.nav-button:hover{background:#203b5d;color:#fff}.nav-button.active{background:#2a4569;color:#fff}.nav-icon{font-size:22px;width:23px;line-height:1;color:#a5bce0}.active .nav-icon{color:#71e3d8}.nav-count{font-size:11px;background:#396082;border-radius:5px;padding:0 5px;margin-left:auto;color:#e0faff}.sidebar-bottom{margin-top:auto;padding:24px 12px 0;border-top:1px solid #304159}.sidebar-kicker{font-size:12px;color:#8ca3c3;display:block;margin-bottom:8px}.sidebar-bottom strong{display:block;font-size:15px;margin-bottom:8px}.code-badge{font-size:12px;color:#a6c5eb;letter-spacing:1px}.sidebar-bottom p{font-size:13px;color:#91a7c6;margin-top:22px;line-height:1.8}.sidebar-bottom a{display:inline-block;font-size:12px;color:#b6c9e6;margin-top:12px}.main-shell{margin-left:228px;min-width:0;width:calc(100% - 228px)}.topbar{height:76px;padding:0 36px;display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid var(--line);gap:20px}.breadcrumb{font-size:13px;color:var(--muted)}.breadcrumb span{padding:0 10px;color:#bac5d3}.top-actions{display:flex;align-items:center;gap:10px}.local-label{font-size:12px;margin-right:10px;color:var(--muted)}.button{border:1px solid transparent;border-radius:7px;padding:10px 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:14px;white-space:nowrap;transition:background .15s}.button.primary{background:var(--blue);border-color:var(--blue);color:#fff}.button.primary:hover{background:#1b4bad}.button.secondary{background:#fff;border-color:#d4dce8;color:#3f516d}.button.secondary:hover{background:#f0f5fc}.button.small{padding:8px 13px;font-size:13px}main{max-width:1520px;margin:auto;padding:34px 36px 24px}.page-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:27px}.eyebrow{font-size:12px;color:var(--teal);font-weight:650;letter-spacing:.65px;margin-bottom:8px}.page-heading p{font-size:14px;color:var(--muted);margin-top:9px}.source-stamp{text-align:right;flex-shrink:0;font-size:12px;color:var(--muted)}.source-stamp strong{display:block;font-size:16px;letter-spacing:.4px;color:#465773;margin-top:3px}.source-stamp small{display:block;font-size:12px;margin-top:3px}.filters{display:flex;align-items:flex-end;gap:14px;margin-bottom:24px;padding:17px 20px;background:#fff;border:1px solid var(--line);border-radius:10px}.filter-field{display:grid;gap:6px}.filter-field label,.table-toolbar label{font-size:12px;color:#63738d;font-weight:600}.filters input,.filters select,.table-toolbar input,.table-toolbar select{height:38px;border:1px solid #dce3ec;border-radius:6px;background:#fff;color:#344764;font-size:14px;padding:6px 10px;min-width:0}.filter-field input{width:157px}.region-field select{min-width:145px}.filters select,.table-toolbar select{appearance:none;padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%2364738b' fill='none' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center}.reset{height:38px;font-size:13px}.filter-note{font-size:11px;color:var(--subtle);margin-left:auto;line-height:1.7;text-align:right}.filter-note span{color:#687d99}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:24px}.metric{padding:20px 21px;background:#fff;border:1px solid var(--line);border-radius:10px;position:relative;overflow:hidden;min-height:135px}.metric.accent{background:#f0f8fa;border-color:#d2e8e9}.metric-label{font-size:13px;color:#5d6c82;margin-bottom:12px;font-weight:550}.metric-value{font-size:29px;line-height:1.25;font-weight:750;letter-spacing:-1px;color:#1e344f;font-variant-numeric:tabular-nums}.metric-value small{font-size:15px;font-weight:500;color:#61758b;margin-left:4px;letter-spacing:0}.metric.accent .metric-value{color:#007b7d}.metric-sub{font-size:12px;color:#7b899d;margin-top:11px}.metric-sub strong{color:#007f81;font-weight:650}.overview-grid{display:grid;grid-template-columns:1.12fr 1fr;gap:22px;margin-bottom:22px}.card{background:#fff;border:1px solid var(--line);border-radius:11px;box-shadow:0 2px 3px #21345503;overflow:hidden}.card-heading{display:flex;align-items:flex-start;justify-content:space-between;padding:23px 24px 16px;gap:14px}.card-heading p{font-size:12px;color:var(--muted);margin-top:5px}.segmented{display:inline-flex;flex-shrink:0;background:#f1f4f8;border:1px solid #e5eaf1;border-radius:7px;padding:3px;gap:2px}.segmented button{border:0;background:transparent;font-size:12px;color:#718099;padding:6px 10px;border-radius:4px;white-space:nowrap}.segmented button.active{background:#fff;color:#285dce;box-shadow:0 1px 4px #18305117;font-weight:650}.own-rank-callout{font-size:12px;color:#59708f;background:#f6f9fe;border-radius:6px;margin:0 24px 12px;padding:9px 12px}.own-rank-callout strong{color:var(--blue);font-weight:700}.bar-chart{padding:3px 24px 7px}.bar-row{display:grid;grid-template-columns:101px minmax(25px,1fr) 79px;gap:10px;align-items:center;min-height:38px;border:0;background:transparent;width:100%;text-align:left;font-size:12px;padding:5px 0}.bar-label{color:#5e6c84;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar-track{height:12px;border-radius:3px;background:#f1f4f8;overflow:hidden}.bar-fill{height:100%;background:#87a9df;border-radius:3px;min-width:2px}.bar-row.own .bar-fill{background:var(--teal)}.bar-row.own .bar-label{color:var(--teal);font-weight:700}.bar-amount{text-align:right;font-size:12px;color:#455b7a;font-weight:600;font-variant-numeric:tabular-nums}.bar-row:hover .bar-label{color:var(--blue)}.text-button{display:block;background:transparent;border:0;color:var(--blue);font-size:13px;font-weight:600;padding:12px 24px 20px}.trend-total{padding:0 24px;display:flex;align-items:center;gap:15px;margin-top:6px}.trend-total span{font-size:12px;color:#8a96a7}.trend-total strong{font-size:24px;color:#344d71;letter-spacing:-.4px}.trend-chart{padding:10px 14px 0;min-height:230px}.trend-chart svg{width:100%;height:auto;display:block}.chart-legend{display:flex;justify-content:center;gap:20px;font-size:12px;color:#73829a;margin-top:2px}.chart-legend span{display:flex;align-items:center;gap:7px}.chart-legend i{display:inline-block;width:16px;height:3px;border-radius:2px}.legend-all{background:#4b77cb}.legend-own{background:#009a95}.card-footnote{font-size:11px;line-height:1.8;color:#7d8a9e;padding:16px 24px 20px}.table-wrap{width:100%;overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}thead{background:#f8fafd;color:#748199}th{font-size:12px;font-weight:550;padding:12px 20px;border-block:1px solid #e9edf3;white-space:nowrap}td{padding:15px 20px;border-bottom:1px solid #eef1f5;vertical-align:middle;color:#4d5e76}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#f8fbff}tbody tr.highlight{background:#eff9f8}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.name-button{border:0;background:none;padding:0;text-align:left;color:#293e5a;font-weight:600;font-size:13px;line-height:1.6}.name-button:hover{color:var(--blue);text-decoration:underline}.cell-sub{display:block;font-size:11px;color:#8290a4;margin-top:3px}.table-toolbar{display:flex;gap:16px;align-items:flex-end;padding:5px 24px 22px;flex-wrap:wrap}.table-toolbar label{display:grid;gap:6px}.search-label input{min-width:230px}.muted{font-size:12px;color:var(--muted)}.table-toolbar .muted{margin-left:auto;padding-bottom:9px}.tag{display:inline-flex;align-items:center;padding:3px 7px;border-radius:4px;font-size:11px;font-weight:550;background:#edf3fd;color:#4e6d9d;white-space:nowrap}.tag.teal{background:#e3f4f0;color:#137e76}.tag.gray{background:#f0f2f5;color:#718098}.tag.amber{background:#fff3db;color:#9a680f}.rank-num{font-weight:700;color:#62718a;width:40px}.share-cell{font-weight:550;color:#526a8b}.pagination{display:flex;align-items:center;justify-content:flex-end;gap:16px;padding:18px 24px;font-size:12px;color:#73849a}.empty{padding:44px 25px;text-align:center;color:#8290a2;font-size:14px}.method-content{padding:0 24px 26px}.method-section{padding:22px 0;border-top:1px solid var(--line)}.method-section h3{margin-bottom:10px}.method-section p,.method-section li{font-size:14px;line-height:1.85;color:#596c87}.method-section ul{padding-left:21px;margin:8px 0 0}.method-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.method-grid dl{padding:18px 20px;border:1px solid var(--line);border-radius:8px;margin:0;display:grid;grid-template-columns:120px 1fr;gap:10px 15px;font-size:13px;align-content:start}.method-grid dt{color:#8391a5}.method-grid dd{margin:0;color:#3c526f;word-break:break-word}.formula{padding:12px 14px;margin:10px 0;background:#f5f8fc;border-radius:7px;font-size:13px;color:#41618c}.rule-table td:first-child{font-weight:600;color:#3e5678}.issue{font-size:13px;margin:8px 0;padding:10px 13px;background:#fff5e2;color:#88621e;border-radius:6px}.page-footer{display:flex;justify-content:space-between;gap:20px;padding:24px 2px 4px;font-size:11px;color:#8b98aa}.message{margin-bottom:20px;padding:12px 16px;background:#fff1d9;color:#91611c;font-size:13px;border:1px solid #f3d8a8;border-radius:8px}.message.success{background:#eaf7f3;color:#237f68;border-color:#c9e8dd}dialog{border:1px solid #d9e2ef;border-radius:14px;padding:0;width:min(1100px,94vw);max-height:88vh;color:var(--ink);box-shadow:0 20px 80px #10233d33}dialog::backdrop{background:#10233d60;backdrop-filter:blur(2px)}.dialog-header{padding:23px 26px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:20px}.dialog-header h2{font-size:23px}.dialog-header .eyebrow{display:block;margin-bottom:5px}.close-button{border:0;background:#f1f4f9;border-radius:7px;width:34px;height:34px;font-size:25px;color:#637791}.dialog-body{padding:22px 26px;overflow:auto;max-height:calc(88vh - 170px)}.dialog-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}.dialog-stat{padding:15px 16px;background:#f6f9fd;border-radius:8px}.dialog-stat span{display:block;font-size:12px;color:#7f8ea4}.dialog-stat strong{font-size:21px;display:block;margin-top:5px;color:#304b70}.dialog-note{font-size:13px;color:#73859c;line-height:1.8;margin:14px 0}.detail-table{min-width:900px}.detail-table td{padding:13px 12px}.detail-table th{padding:10px 12px}.detail-model{max-width:280px;min-width:220px;font-size:12px}.dialog-footer{border-top:1px solid var(--line);padding:16px 26px;display:flex;justify-content:flex-end;gap:12px}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#203b5d;color:#fff;padding:12px 20px;border-radius:8px;box-shadow:0 4px 25px #112c4c33;z-index:30;font-size:14px;max-width:90vw} [hidden]{display:none!important}
+@media(min-width:1600px){.bar-row{min-height:42px}.trend-chart{padding-top:20px}}@media(max-width:1280px){.sidebar{width:205px;flex-basis:205px;padding-inline:14px}.main-shell{margin-left:205px;width:calc(100% - 205px)}.topbar{padding-inline:24px}main{padding:28px 24px}.overview-grid{grid-template-columns:1fr}.ranking-card .bar-chart{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}.trend-chart{max-width:850px;margin:auto}.filter-note{display:none}.card-heading{align-items:center}.metric{padding:18px 17px}.metric-value{font-size:25px}.source-stamp small{max-width:180px}.page-heading h1{font-size:26px}}@media(max-width:950px){.sidebar{width:185px;flex-basis:185px}.main-shell{margin-left:185px;width:calc(100% - 185px)}.brand{font-size:14px}.brand small{font-size:8px;letter-spacing:1px}.nav-button{font-size:12px;gap:8px;padding-left:9px}.nav-icon{font-size:20px;width:20px}.nav-count{display:none}.metrics{grid-template-columns:repeat(2,1fr)}.source-stamp{display:none}.breadcrumb{font-size:12px}.local-label{display:none}.filters{gap:10px;flex-wrap:wrap}.filter-field input{width:145px}.filter-field select{min-width:120px}.ranking-card .bar-chart{display:block}.method-grid{grid-template-columns:1fr}.table-toolbar .muted{margin-left:0}.top-actions{gap:6px}.topbar{padding-inline:18px}.top-actions .button{font-size:12px;padding:7px 10px}}@media(max-width:700px){.app-shell{display:block}.sidebar{position:relative;width:100%;height:auto;padding:17px 18px 12px;display:block}.brand{margin-bottom:17px;font-size:17px}.brand small{font-size:9px}.sidebar-label,.sidebar-bottom{display:none}.sidebar nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.nav-button{justify-content:center;padding:9px 4px;font-size:11px;border-radius:6px;gap:5px}.nav-icon{display:none}.main-shell{margin-left:0;width:100%}.topbar{height:62px;padding:0 18px}.breadcrumb{font-size:11px}.breadcrumb span{padding:0 4px}.top-actions .button{font-size:11px;padding:7px 8px}main{padding:23px 16px}.page-heading{margin-bottom:20px}.page-heading h1{font-size:24px;letter-spacing:-.8px}.page-heading p{font-size:12px}.eyebrow{font-size:11px}.filters{padding:14px;gap:12px}.filter-field{flex:1;min-width:120px}.filter-field input,.filter-field select{width:100%;min-width:0}.reset{flex:1;height:38px}.metrics{gap:11px;margin-bottom:18px}.metric{padding:16px 14px;min-height:125px}.metric-label{font-size:11px;margin-bottom:12px}.metric-value{font-size:25px}.metric-sub{font-size:10px;line-height:1.6}.metric-value small{font-size:13px}.card-heading{padding:18px 17px 14px;flex-wrap:wrap;gap:12px}.card-heading h2{font-size:16px}.card-heading p{font-size:11px}.card-heading .button{font-size:11px}.segmented button{font-size:11px}.bar-chart{padding-inline:17px}.bar-row{grid-template-columns:90px minmax(25px,1fr) 72px;font-size:11px}.own-rank-callout{margin-inline:17px;font-size:11px}.bar-amount{font-size:11px}.trend-total{padding-inline:17px}.trend-total strong{font-size:22px}.trend-chart{min-height:180px;padding-inline:4px}.card-footnote{padding:14px 17px;font-size:10px}.overview-grid{gap:18px;margin-bottom:18px}.table-toolbar{padding-inline:17px;gap:12px}.table-toolbar label{font-size:11px}.table-toolbar input,.table-toolbar select{font-size:12px}.search-label{width:100%}.search-label input{min-width:0;width:100%}th{padding:10px 14px;font-size:11px}td{padding:13px 14px;font-size:12px}.name-button{font-size:12px;min-width:140px}.lead-card th:nth-child(4),.lead-card td:nth-child(4){display:none}.page-footer{display:block;font-size:10px}.page-footer span{display:block;margin-top:6px}.method-content{padding:0 17px 20px}.method-grid dl{grid-template-columns:100px 1fr;font-size:12px;padding:14px;gap:10px}.method-section p,.method-section li{font-size:13px}.dialog-header{padding:18px}.dialog-header h2{font-size:19px}.dialog-body{padding:18px}.dialog-stats{gap:8px}.dialog-stat{padding:11px}.dialog-stat strong{font-size:17px}.dialog-stat span{font-size:10px}.dialog-footer{padding:14px 18px}.pagination{justify-content:center}.breadcrumb{max-width:135px}.breadcrumb span{display:none}.topbar{gap:8px}}@media print{.sidebar,.topbar,.filters,.button,.segmented,.page-footer,.text-button,.table-toolbar,.pagination{display:none!important}.main-shell{margin:0;width:100%}main{padding:0;max-width:none}.overview-grid{display:block}.card{break-inside:avoid;margin-bottom:16px;box-shadow:none}.metrics{grid-template-columns:repeat(4,1fr)}body{background:#fff}.ranking-card .bar-chart{display:block}.page-heading{margin-bottom:15px}.source-stamp{display:block}.card-footnote{font-size:10px}}
+
+/* Keep task controls and data readable at all viewport sizes. */
+.nav-button,.button,.button.small,.filters input,.filters select,.table-toolbar input,.table-toolbar select,.name-button,table,.bar-row,.bar-amount,.segmented button{font-size:14px}.filter-field label,.table-toolbar label,.metric-label,th,.metric-sub,.own-rank-callout,.card-heading p,.card-footnote,.cell-sub,.tag,.pagination,.dialog-note{font-size:12px}.bar-row{grid-template-columns:105px minmax(25px,1fr) 87px;min-height:40px}.brand small{font-size:10px}.sidebar-label,.sidebar-kicker,.sidebar-bottom a,.code-badge{font-size:12px}@media(max-width:700px){.nav-button{font-size:12px}.top-actions .button{font-size:12px}.bar-row{grid-template-columns:94px minmax(20px,1fr) 85px;font-size:13px}.bar-amount{font-size:13px}.metric-label,.metric-sub{font-size:12px}.metric-value{font-size:24px}.filters input,.filters select,.table-toolbar input,.table-toolbar select{font-size:14px}.segmented button{font-size:12px}.card-footnote{font-size:12px}.name-button,table{font-size:14px}.metric{min-height:145px}.card-heading p{font-size:12px}.page-heading p{font-size:14px}}
+
+/* Multi-item analysis controls */
+.slicer-panel{background:#fff;border:1px solid #cbdced;border-radius:12px;margin:0 0 16px;overflow:hidden;box-shadow:0 3px 16px #263f6505}.slicer-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:19px 22px;background:#f7fafc;border-bottom:1px solid var(--line)}.slicer-heading .eyebrow{font-size:12px;color:#16818b;display:block;margin-bottom:3px;letter-spacing:.3px}.slicer-heading h2{font-size:19px}.slicer-row{display:grid;grid-template-columns:130px minmax(0,1fr);gap:20px;padding:17px 22px;border-bottom:1px solid #edf1f5}.slicer-label{font-size:15px;color:#344c6a;font-weight:700;padding-top:7px}.slicer-label>span{display:block;font-size:12px;font-weight:400;color:#72859c;line-height:1.6;margin-top:5px}.slicer-buttons{display:flex;gap:7px;flex-wrap:wrap}.slicer-button{border:1px solid #d6e0eb;background:#fff;color:#405c7e;border-radius:7px;padding:9px 14px;min-height:40px;font-size:14px;line-height:1.35;transition:background .12s,border-color .12s}.slicer-button:hover{background:#f0f6fc;border-color:#8bafd2}.slicer-button.active{background:#176c9c;color:#fff;border-color:#176c9c;box-shadow:0 2px 5px #176c9c1a;font-weight:650}.slicer-button small{display:inline-block;font-size:11px;margin-left:7px;color:inherit;opacity:.85}.month-buttons{margin-top:9px}.month-button{padding:7px 10px;min-height:36px;font-size:13px}.month-button.outside:not(.active){border-style:dashed;color:#8d7758;background:#fffcf6}.month-button small{display:block;font-size:10px;margin:2px 0 0}.multi-label{font-size:12px;font-weight:400;display:flex;align-items:center;gap:6px;margin-top:11px;color:#6a7e96}.multi-label input{accent-color:#176c9c;width:15px;height:15px;margin:0}.slicer-search{display:inline-block;font-size:13px;padding:10px 0 4px}.slicer-help{font-size:12px;color:#72869d;line-height:1.7;margin-top:4px}.active-filters{display:flex;gap:10px 20px;flex-wrap:wrap;padding:12px 22px;background:#f5f9fc;color:#536f8c;font-size:13px;line-height:1.8}.active-filters b{color:#2c496b;font-weight:650;margin-right:5px}.period-coverage{padding:9px 22px 12px;color:#687e98;font-size:12px;line-height:1.75}.period-coverage.limited{color:#866120;background:#fff8e9;border-top:1px solid #f0dfbd}.monthly-detail{border-top:1px solid var(--line)}.monthly-detail summary{cursor:pointer;font-size:14px;font-weight:600;color:#43638b;padding:15px 24px}.monthly-detail .table-wrap table{min-width:480px}.monthly-detail th,.monthly-detail td{padding:11px 14px;font-size:13px}.trend-card .card-heading{flex-wrap:wrap}.slicer-panel~.filters{margin-top:0}.company-slicer{max-width:100%;white-space:normal;text-align:left}.metric-value{overflow-wrap:anywhere}
+@media(max-width:950px){.slicer-row{grid-template-columns:110px minmax(0,1fr);gap:15px}.slicer-heading h2{font-size:17px}.slicer-heading{flex-wrap:wrap}.slicer-heading .button{margin-left:auto}}
+@media(max-width:700px){.slicer-row{grid-template-columns:1fr;gap:10px;padding:15px 17px}.slicer-label{display:flex;gap:12px;align-items:center;padding:0}.slicer-label>span,.multi-label{margin:0 0 0 auto}.slicer-heading{padding:16px 17px}.slicer-heading h2{font-size:16px}.slicer-heading .button{font-size:12px}.slicer-button{font-size:13px;padding:8px 11px}.month-button{font-size:12px}.active-filters{padding:12px 17px;gap:6px;font-size:12px;display:grid}.period-coverage{padding:10px 17px;font-size:12px}.monthly-detail summary{padding-inline:17px}}
+@media print{.slicer-panel{border:0;box-shadow:none}.slicer-heading,.slicer-row,.period-coverage{display:none}.active-filters{background:#fff;padding:5px 0}.monthly-detail{display:none}}
+.breadcrumb b{font-weight:500}.scope-controls{display:grid;grid-template-columns:1.2fr 1.25fr 1.1fr;gap:14px;margin-bottom:12px}.scope-controls label,.scope-field>span{display:block;font-size:14px;color:#5a6f8c;font-weight:600;margin-bottom:7px}.scope-controls select{display:block;width:100%;margin-top:7px;min-height:49px;padding:11px 32px 11px 14px;border:1px solid #d7e1ed;border-radius:8px;color:#28435f;background:#fff;font-size:14px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%2364738b' fill='none' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}.scope-button{display:flex;justify-content:space-between;align-items:center;gap:9px;width:100%;min-height:49px;padding:11px 14px;border:1px solid #d7e1ed;border-radius:8px;text-align:left;background:#fff;color:#294461}.scope-button strong{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:650}.scope-button small{color:var(--blue);font-size:12px;white-space:nowrap}.scope-button:hover{border-color:#7ca5e0;background:#f9fbff}.coverage-note{font-size:13px;color:#657a94;line-height:1.8;margin:0 0 22px;border-left:3px solid #9bc8cf;padding:4px 12px}.coverage-note strong{color:#365472}.filters{flex-wrap:wrap}.filter-field label,.table-toolbar label,th{font-size:14px}.filter-note{font-size:12px}.source-stamp strong{font-size:14px}.source-stamp{max-width:260px}.page-heading{margin-bottom:25px}.metric-value{font-size:28px}.metric-label{font-size:14px}.metric-sub{line-height:1.6}.table-toolbar .check-label{display:flex;align-items:center;gap:8px;min-height:38px;color:#4c637f;font-weight:500}.check-label input{width:16px;height:16px;margin:0;accent-color:var(--teal)}.catalog-card .search-label{flex:1;min-width:230px}.catalog-card .search-label input{width:100%;max-width:450px}.catalog-card td:first-child{min-width:250px}.catalog-card .name-button{font-size:15px}.catalog-card td{padding-block:14px}.catalog-own-amount{color:var(--teal);font-weight:600}.catalog-empty-note{padding:18px 24px;color:#7a8b9f;font-size:14px}.picker-search{display:grid;gap:8px;font-size:14px;color:#59718d}.picker-search input{width:100%;border:1px solid var(--line);border-radius:7px;padding:12px 14px;font-size:16px}.company-pick{width:100%;background:none;border:0;text-align:left;font-size:14px;color:#26456b;font-weight:600;padding:0}.company-pick:hover{text-decoration:underline}.company-id{font-size:12px;color:#7d90a7;display:block;margin-top:3px}#company-dialog{max-width:790px}.tag.cross{background:#e6f5fa;color:#167a90}.table-wrap table{min-width:650px}.catalog-card table{min-width:770px}.metric-sub .badge{padding:2px 5px;background:#e7f3f7;color:#22758b;border-radius:3px}.analysis-context{font-size:14px;color:#526b8a;margin:0 24px 14px}.loading-panel{position:fixed;left:calc(50% + 110px);top:42%;transform:translate(-50%,-50%);z-index:50;background:#fff;border:1px solid #d9e4f0;border-radius:13px;box-shadow:0 14px 70px #1b34522b;padding:30px 35px;text-align:center;max-width:520px;width:calc(100% - 42px);color:#284461}.loading-panel strong{font-size:18px;display:block;margin:16px 0 7px}.loading-panel p{font-size:14px;color:#6a7f99;line-height:1.7}.loader{width:30px;height:30px;border:3px solid #dfebf6;border-top-color:#277bcc;border-radius:50%;margin:auto;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}body.is-loading main,body.is-loading .scope-controls,body.is-loading .top-actions{opacity:.5;pointer-events:none}.chart-legend b{font-weight:400}.detail-title-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px;flex-wrap:wrap}.detail-table{min-width:1000px}.detail-model{font-size:13px}.detail-subtitle{font-size:12px;color:#7c90aa}.detail-history{margin-top:20px;border-top:1px solid var(--line);padding-top:18px}.detail-history summary{cursor:pointer;font-size:14px;color:#3f628d;font-weight:600}.detail-history p{font-size:13px;color:#7a8ca4;margin:12px 0}.dialog-body .pagination{padding:16px 0 0}.catalog-help{margin-top:12px}.select-message{font-size:13px;color:#5b7698}.metric[title]{cursor:help}.tag.gray{white-space:normal}.bar-row{grid-template-columns:115px minmax(25px,1fr) 96px}.bar-amount{font-size:13px}.trend-chart svg text{font-size:13px}.bar-label{font-size:14px}
+@media(max-width:1100px){.scope-controls{grid-template-columns:1fr 1fr}.dataset-field{grid-column:1/-1}.scope-controls select{margin-top:6px}.page-heading h1{font-size:25px}.source-stamp{display:none}.filter-note{display:block;text-align:left;margin-left:0}.loading-panel{left:calc(50% + 95px)}}
+@media(max-width:700px){.sidebar nav{display:flex;overflow-x:auto;gap:5px;padding-bottom:3px}.nav-button{flex:0 0 auto;width:auto;font-size:13px;padding:10px 11px}.scope-controls{grid-template-columns:1fr;gap:11px}.dataset-field{grid-column:auto}.scope-field>span,.scope-controls label{font-size:13px}.scope-button strong{font-size:14px}.coverage-note{font-size:12px}.loading-panel{left:50%;top:45%}.table-toolbar label,th{font-size:13px}.metric-label{font-size:13px}.metric-value{font-size:25px}.metric-sub{font-size:12px}.catalog-card .search-label{min-width:0;width:100%;flex:auto}.page-heading h1{font-size:23px}.topbar{height:auto;min-height:64px;flex-wrap:wrap;padding-block:10px}.breadcrumb{max-width:none;width:100%}.top-actions{margin-left:auto}.source-stamp{display:none}.table-toolbar .muted{width:100%}.filter-note{font-size:12px;width:100%}.bar-row{grid-template-columns:106px minmax(20px,1fr) 92px}.bar-label{font-size:13px}}
+
+/* API collection and source provenance */
+.api-source-note{margin:-2px 0 20px;padding:14px 17px;background:#edf6f7;border:1px solid #c6e3e7;border-radius:8px;color:#285e69;font-size:13px;line-height:1.75}
+#api-dialog{max-width:720px}.api-dialog-body{padding-top:24px}.api-intro{font-size:15px;line-height:1.8;color:#3e536e}.api-steps{padding-left:24px;margin:24px 0}.api-steps li{padding-left:6px;margin:0 0 24px}.api-steps li::marker{font-weight:750;color:var(--blue)}.api-steps strong{display:block;font-size:16px;margin-bottom:6px}.api-steps p{color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:12px}.api-dialog-body code{font-size:13px;background:#f1f4f8;padding:2px 4px;border-radius:3px;overflow-wrap:anywhere}.api-dialog-body .button{display:inline-flex;text-decoration:none}.api-limit{font-size:13px;color:#61738a;line-height:1.8;margin:16px 0}.api-dialog-body>a:last-child{font-size:13px}.top-actions{flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:700px){.top-actions{width:100%;gap:7px}.top-actions .button{font-size:12px;flex:1;padding-inline:8px;white-space:nowrap}.api-source-note{font-size:12px}.api-steps{padding-left:20px}.api-dialog-body{padding:20px}}
+
+.api-import-feedback{padding:18px;margin:0 0 22px;border:1px solid #e4b7a7;border-radius:8px;background:#fff7f2;color:#713a29;overflow-wrap:anywhere}.api-import-feedback h3{margin:0 0 8px;font-size:17px}.api-import-feedback p{font-size:14px;line-height:1.8;margin:8px 0}.api-import-feedback .api-import-file{font-weight:650}.api-import-feedback p:last-child{margin-bottom:0}
+</style>
+</head>
+<body>
+<div class="app-shell">
+ <aside class="sidebar" aria-label="주요 메뉴">
+  <a class="brand" href="#catalog" data-nav="catalog"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>조달 영업 레이더<small>PROCUREMENT RADAR</small></span></a>
+  <div class="sidebar-label">분석 워크스페이스</div>
+  <nav>
+   <button class="nav-button active" data-nav="catalog"><span class="nav-icon" aria-hidden="true">▦</span>품목 탐색</button>
+   <button class="nav-button" data-nav="overview"><span class="nav-icon" aria-hidden="true">▥</span>매출·금액 분석</button>
+   <button class="nav-button" data-nav="rankings"><span class="nav-icon" aria-hidden="true">≋</span>업체 분석</button>
+   <button class="nav-button" data-nav="leads"><span class="nav-icon" aria-hidden="true">◎</span>영업 레이더</button>
+   <button class="nav-button" data-nav="method"><span class="nav-icon" aria-hidden="true">≡</span>데이터·계산 기준</button>
+  </nav>
+  <div class="sidebar-bottom"><span class="sidebar-kicker">현재 분석 품목</span><strong id="sidebar-commodity">불러온 전체 품목</strong><span class="code-badge" id="sidebar-code">파일 기반 분석</span><p>나라장터쇼핑몰<br>납품요구 물품 내역</p><a href="https://www.data.go.kr/data/15053481/fileData.do" target="_blank" rel="noopener noreferrer">공식 데이터 안내</a></div>
+ </aside>
+ <div class="main-shell">
+  <header class="topbar"><div class="breadcrumb">조달데이터 분석 <span>/</span> <b id="breadcrumb-scope">전체 품목</b></div><div class="top-actions"><button class="button secondary small" id="open-api">API 자료 가져오기</button><button class="button secondary small" id="load-file">CSV 불러오기</button><button class="button primary small" id="export-results">결과 내려받기</button><input type="file" id="file-input" accept=".csv,.tsv,.txt" hidden><input type="file" id="api-file-input" accept=".gz,.json" hidden></div></header>
+  <main id="main" tabindex="-1">
+   <section class="page-heading"><div><div class="eyebrow">조달 납품요구금액 기준 · 품목과 업체를 자유롭게 선택</div><h1 id="page-title">어떤 품목을 분석할까요?</h1><p id="page-description">품목을 클릭하면 해당 시장의 업체 순위와 영업 후보기관을 확인할 수 있습니다.</p></div><div class="source-stamp"><span>원본 조회조건</span><strong id="source-range">자료 불러오는 중</strong><small id="export-date"></small></div></section>
+   <section class="scope-controls" aria-label="자료와 분석 대상">
+    <label class="dataset-field" for="dataset-select">분석 자료<select id="dataset-select"></select></label>
+    <div class="scope-field"><span>선택 품목</span><button id="choose-commodity" class="scope-button"><strong id="selected-commodity">불러온 전체 품목</strong><small>품목 변경</small></button></div>
+    <div class="scope-field"><span>분석 기준업체</span><button id="choose-company" class="scope-button"><strong id="selected-company">옵티시스 주식회사</strong><small>업체 변경</small></button></div>
+   </section>
+   <div id="coverage-note" class="coverage-note" role="note"></div>
+   <div id="api-source-note" class="api-source-note" role="note" hidden></div>
+   <section id="slicer-panel" class="slicer-panel" aria-label="클릭형 분석 필터" hidden>
+    <div class="slicer-heading"><div><span class="eyebrow">클릭형 필터</span><h2>기간과 업체를 누르면 분석이 바뀝니다.</h2></div><button class="button secondary small" id="clear-slicers">기간·업체·지역 초기화</button></div>
+    <div class="slicer-row"><div class="slicer-label">기간<span id="period-anchor"></span></div><div class="slicer-content"><div class="slicer-buttons" aria-label="기간 빠른 선택"><button class="slicer-button active" data-period="all" aria-pressed="true">전체 기간</button><button class="slicer-button" data-period="recent3" aria-pressed="false">최근 3개월</button><button class="slicer-button" data-period="previous3" aria-pressed="false">직전 3개월</button><button class="slicer-button" data-period="year" aria-pressed="false">올해</button></div><div class="slicer-buttons month-buttons" id="month-buttons" aria-label="월별 선택"></div></div></div>
+    <div class="slicer-row"><div class="slicer-label">실적 업체<label class="multi-label"><input type="checkbox" id="company-multi">복수 선택</label></div><div class="slicer-content"><div class="slicer-buttons" id="supplier-buttons" aria-label="실적 업체 선택"></div><button class="text-button slicer-search" id="find-supplier">다른 업체 검색</button><p class="slicer-help" id="supplier-help"></p></div></div>
+    <div id="active-filters" class="active-filters" aria-live="polite"></div><p id="period-coverage" class="period-coverage" role="note"></p>
+   </section>
+   <section class="filters" id="analysis-filters" aria-label="분석 조건"><div class="filter-field"><label for="date-from">기록일 시작 · 비우면 전체</label><input type="date" id="date-from"></div><div class="filter-field"><label for="date-to">기록일 종료 · 비우면 전체</label><input type="date" id="date-to"></div><div class="filter-field region-field"><label for="region-select">수요기관 지역</label><select id="region-select"><option value="전체">전국</option></select></div><button class="button secondary reset" id="reset-filters">기간·지역 초기화</button><p class="filter-note">순위·기관·월별 최종금액: 최종행 기록일<br>월별 순증감: 각 변경차수 기록일</p></section>
+   <div id="message" class="message" role="status" hidden></div>
+   <section class="metrics" id="metrics" aria-label="주요 지표"></section>
+   <section class="content-panel" id="view-catalog">
+    <section class="card catalog-card"><div class="card-heading"><div><h2>품목별 공급 현황</h2><p>세부품명번호 기준 · 품목을 선택하면 매출·금액 분석으로 이동합니다.</p></div><button class="button primary small" id="analyze-all">전체 품목 합산 분석</button></div><div class="table-toolbar"><label class="search-label" for="catalog-search">품목명·코드 검색<input type="search" id="catalog-search" placeholder="예: 멀티스크린컴퓨터, 책상, 4321159501"></label><label for="catalog-sort">정렬<select id="catalog-sort"><option value="amount">최종금액 높은 순</option><option value="name">품목명 순</option><option value="suppliers">공급업체 많은 순</option></select></label><label class="check-label"><input type="checkbox" id="catalog-own">기준업체의 거래 품목만</label><span class="muted" id="catalog-count"></span></div><div class="table-wrap" id="catalog-table"></div><div class="pagination"><button class="button secondary small" id="catalog-prev">이전</button><span id="catalog-page"></span><button class="button secondary small" id="catalog-next">다음</button></div><p class="card-footnote">품목 목록은 선택 자료 전체에서 계산합니다. 거래가 없는 등록업체와 파일에 없는 품목은 나타나지 않습니다.</p></section>
+   </section>
+   <section class="content-panel" id="view-overview" hidden>
+    <div class="overview-grid">
+     <section class="card ranking-card"><div class="card-heading"><div><h2>누가 공급하고 있나요?</h2><p id="rank-chart-note"></p></div><div class="segmented" aria-label="순위 기준"><button data-group="supplier" class="active">공급업체</button><button data-group="brand">품목명 표기</button></div></div><div class="own-rank-callout" id="rank-callout"></div><div id="rank-chart" class="bar-chart"></div><button class="text-button" data-nav="rankings">전체 순위 확인</button></section>
+     <section class="card trend-card"><div class="card-heading"><div><h2>월별 실적 추이</h2><p id="trend-unit">파일에 포함된 최종 유효금액</p></div><div class="segmented" aria-label="월별 금액 기준"><button data-trend="final" class="active">최종금액</button><button data-trend="flow">순증감</button></div></div><div class="trend-total"><span id="trend-total-label">선택 범위 최종금액</span><strong id="flow-amount"></strong></div><div id="trend-chart" class="trend-chart"></div><div class="chart-legend"><span><i class="legend-all"></i><b id="trend-selection-name">전체 공급업체</b></span><span id="trend-own-legend"><i class="legend-own"></i><b id="trend-own-name">기준업체</b></span></div><p class="card-footnote">자료가 없는 달은 선을 연결하지 않습니다. ‘조회범위 밖’인 달의 기록은 그 달 전체 실적을 뜻하지 않습니다.</p><details class="monthly-detail"><summary>월별 금액 표 보기</summary><div class="table-wrap" id="monthly-table"></div><button class="text-button" id="export-monthly">월별 금액 CSV</button></details></section>
+    </div>
+    <section class="card lead-card"><div class="card-heading"><div><h2 id="lead-preview-title">먼저 확인할 영업 후보기관</h2><p id="lead-preview-description">선택 품목에서 기준업체 공급 이력 미확인 · 선택 조건의 금액순</p></div><button class="button secondary small" id="open-institutions">기관 목록 보기</button></div><div class="table-wrap" id="lead-preview"></div><p class="card-footnote">다른 연도·대리점 거래와 새 구매 계획은 별도로 확인하세요. ‘다른 품목 거래 있음’은 기존 거래관계에서 추가 제안을 검토할 수 있는 기관입니다.</p></section>
+   </section>
+   <section class="content-panel" id="view-rankings" hidden>
+    <section class="card"><div class="card-heading"><div><h2>업체별 공급 현황</h2><p id="ranking-description">선택 품목·기간·지역의 최종 유효금액을 비교합니다.</p></div><div class="segmented" aria-label="순위 기준"><button data-group="supplier" class="active">공급업체</button><button data-group="brand">품목명 표기</button></div></div><div class="table-toolbar"><label class="search-label" for="ranking-search">업체·표기 검색<input type="search" id="ranking-search" placeholder="이름 또는 사업자번호"></label><span class="muted" id="ranking-count"></span></div><div class="table-wrap" id="ranking-table"></div><div class="pagination"><button class="button secondary small" id="ranking-prev">이전</button><span id="ranking-page"></span><button class="button secondary small" id="ranking-next">다음</button></div><p class="card-footnote">금액 비중의 분모는 선택 품목·기간·지역의 전체 공급업체 금액입니다. ‘품목명 표기’는 쉼표 두 번째 항목을 묶은 참고 정보로, 제조사나 브랜드를 별도 검증한 결과가 아닙니다.</p></section>
+   </section>
+   <section class="content-panel" id="view-leads" hidden>
+    <section class="card"><div class="card-heading"><div><h2>기관별 거래 이력과 영업 후보</h2><p>거래 여부는 선택 품목과 전체 파일 기간을 기준으로 판정합니다.</p></div><button class="button primary small" id="export-leads">기관 목록 CSV</button></div><div class="table-toolbar lead-toolbar"><label class="search-label" for="lead-search">기관·공급업체 검색<input type="search" id="lead-search" placeholder="기관명, 업체명, 지역"></label><label for="lead-status">기관 구분<select id="lead-status"><option value="candidate">영업 후보</option><option value="cross">다른 품목 거래 있음</option><option value="all">전체 기관</option><option value="own">기준업체 거래기관</option><option value="both">기준·타사 공통기관</option></select></label><label for="lead-sort">정렬<select id="lead-sort"><option value="amount">금액 높은 순</option><option value="orders">요구 건수 많은 순</option><option value="recent">최근 기록 순</option></select></label><span class="muted" id="lead-count"></span></div><div class="table-wrap" id="lead-table"></div><div class="pagination"><button class="button secondary small" id="lead-prev">이전</button><span id="lead-page"></span><button class="button secondary small" id="lead-next">다음</button></div></section>
+   </section>
+   <section class="content-panel" id="view-method" hidden>
+    <section class="card"><div class="card-heading"><div><h2>출처와 계산 기준</h2><p>원본의 범위와 변경 내역 처리 방식을 확인하세요.</p></div><button class="button secondary small" id="download-html">HTML 내려받기</button></div><div id="method-content" class="method-content"></div></section>
+   </section>
+   <footer class="page-footer"><span>조달 매출 분석 · 영업 레이더</span><span id="footer-source"></span></footer>
+  </main>
+ </div>
+</div>
+<dialog id="api-dialog" aria-labelledby="api-title"><div class="dialog-header"><div><span class="eyebrow">나라장터쇼핑몰 품목정보 서비스</span><h2 id="api-title">API에서 받은 자료로 분석하기</h2></div><button class="close-button" data-close="api-dialog" aria-label="API 자료 가져오기 닫기">×</button></div><div class="dialog-body api-dialog-body"><section id="api-import-feedback" class="api-import-feedback" role="alert" hidden><h3>선택한 파일을 확인해 주세요</h3><p class="api-import-file">선택한 파일: <span id="api-import-filename"></span></p><p id="api-import-reason"></p><p>아래 수집 안내를 확인한 뒤 완료 파일을 다시 선택하세요. 기존 분석 자료는 유지됩니다.</p></section><p class="api-intro">본인 PC에서 데이터를 수집한 뒤 이 화면으로 불러옵니다. 인증키는 PC의 수집기에 입력하며, 대시보드에는 데이터 파일만 전달합니다.</p><ol class="api-steps"><li><strong>수집기 내려받기</strong><p>압축을 풀고 <code>start_windows.bat</code>를 실행하세요. Python 3.11 이상이 필요합니다. 설치되어 있지 않으면 <a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer">Python 공식 다운로드</a>에서 설치한 후 실행하세요.</p><a class="button secondary" id="download-api-starter" href="https://multiscreen-radar-yumi-20261124.opticis-solu-3732.chatgpt.site/downloads/procurement_api_starter.zip" download>API 수집기 ZIP</a></li><li><strong>연결 시험 후 기간 수집</strong><p>먼저 「1. 연결 시험 (최대 10건)」으로 연결을 확인하세요. 시험이 끝나면 인증키를 다시 입력하고 「2. 수집 시작 / 이어받기」를 누르세요. 세부품명을 비우면 품목 조건 없이 조회합니다. 원하는 기간의 모든 페이지를 받은 후 완료 파일이 만들어집니다.</p></li><li><strong>완료 파일 불러오기</strong><p>수집이 끝나면 <code>procurement_….api.json.gz</code> 형태의 완료 파일을 선택하세요. <code>connection_sample_….json</code>은 연결 시험용이므로 분석에 사용할 수 없습니다. 파일 이름이나 확장자를 직접 바꾸지 마세요.</p><button class="button primary" id="load-api-file">수집 완료 파일 선택</button></li></ol><p class="api-limit">현재 화면은 API에 직접 접속하거나 자동 갱신하지 않습니다. 수집 후 파일을 다시 불러와야 새 자료가 반영됩니다. 한 파일은 최대 25만 행까지 처리하며, 넘으면 조회기간 또는 세부품명을 나누어 수집하세요.</p><p class="api-limit">금액은 API의 품목금액을 사용합니다. 기존 CSV의 납품금액과 동일한지는 실제 기록 대조가 필요합니다. 수집기에서 조회한 범위만 분석하며, 거래가 없는 모든 등록업체 명부는 포함하지 않습니다.</p><a href="https://www.data.go.kr/data/15129471/openapi.do" target="_blank" rel="noopener noreferrer">공식 API 서비스 안내</a></div></dialog>
+<dialog id="company-dialog" aria-labelledby="company-title"><div class="dialog-header"><div><span class="eyebrow" id="company-eyebrow">영업 레이더의 비교 기준</span><h2 id="company-title">분석 기준업체 선택</h2></div><button class="close-button" data-close="company-dialog" aria-label="업체 선택 닫기">×</button></div><div class="dialog-body"><label class="picker-search" for="company-search">업체명·사업자등록번호<input type="search" id="company-search" placeholder="예: 옵티시스"></label><p class="dialog-note" id="company-picker-note">파일에 등장한 공급업체 중에서 선택합니다. 기준업체를 바꾸면 금액 비중과 영업 후보기관이 다시 계산됩니다.</p><div class="table-wrap" id="company-table"></div><div class="pagination"><button class="button secondary small" id="company-prev">이전</button><span id="company-page"></span><button class="button secondary small" id="company-next">다음</button></div></div></dialog>
+<dialog id="detail-dialog" aria-labelledby="detail-title"><div class="dialog-header"><div><span class="eyebrow" id="detail-kind"></span><h2 id="detail-title"></h2></div><button class="close-button" data-close="detail-dialog" aria-label="상세 닫기">×</button></div><div class="dialog-body" id="detail-body"></div><div class="dialog-footer"><button class="button secondary" id="detail-export">전체 내역 CSV</button><button class="button primary" data-close="detail-dialog">닫기</button></div></dialog>
+<div id="loading" class="loading-panel" role="status" aria-live="polite"><div class="loader"></div><strong id="loading-title">자료를 준비하고 있습니다</strong><p id="loading-detail">품목과 공급업체별 공급 이력을 계산합니다.</p></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<script type="application/json" id="embedded-data">{"defaultId":"all_items_20261124","datasets":[{"id":"all_items_20261124","label":"전체 품목 · 2026년 11월 조회","path":"data/all_items_20261124.pack.gz","filename":"UI-ADOXAA-038R.나라장터쇼핑몰 납품요구 물품 내역{1.전체기간} (1).csv","queryStart":"2026-11-01","queryEnd":"2026-11-24","exportDate":"2026-11-24","sourceSha256":"0e74a6b3503b58c79ae32930b0714802167feea31ba455d004c7208a52b74c56","rawRows":195771,"observedStart":"2026-06-29","observedEnd":"2026-11-22","outsideQueryRows":32},{"id":"multiscreen_20260101_20261123","label":"멀티스크린컴퓨터 · 2026년 1~11월 조회","path":"data/multiscreen_20260101_20261123.pack.gz","filename":"UI-ADOXAA-038R.나라장터쇼핑몰 납품요구 물품 내역{1.전체기간}.csv","queryStart":"2026-01-01","queryEnd":"2026-11-23","exportDate":"2026-11-24","sourceSha256":"19fcb31475da4c2c9b1ae523f4abdd1e11b53206bfeb14b72d87c06c34300fea","rawRows":283,"observedStart":"2026-01-05","observedEnd":"2026-11-21","outsideQueryRows":0}]}</script>
+<script id="engine-source">(function (root) {
+  'use strict';
+  // Resolve revisions across the entire file before selecting a commodity.
+  // Supply orders are not accounting revenue or completed deliveries.
+  const DEFAULT_OWN_ID = '1248167679';
+  const NUMERIC_FIELDS = ['계약단가', '납품단가', '납품수량', '납품금액', '납품증감수량', '납품증감금액', '합계납품증감수량', '합계납품증감금액'];
+  const REQUIRED = ['납품요구번호', '납품요구변경차수', '물품순번', '수요기관코드', '수요기관', '납품요구일자', '업체사업자등록번호', '업체명', '세부품명번호', '최종납품요구여부', '납품금액', '납품증감금액'];
+  const DATE_CACHE = new Map();
+  const INDEXES = new WeakMap();
+  const text = (v) => v == null ? '' : String(v).trim();
+  const byName = (a, b) => a.localeCompare(b, 'ko');
+  const sortedSet = (s) => Array.from(s).sort(byName);
+  const token = (v) => text(v).replace(/^0+(?=\d)/, '');
+  const lineKey = (r) => JSON.stringify([r['납품요구번호'], token(r['물품순번'])]);
+  const recordKey = (r) => JSON.stringify([r['납품요구번호'], token(r['납품요구변경차수']), token(r['물품순번'])]);
+  const addIndex = (map, key, row) => { if (!map.has(key)) map.set(key, []); map.get(key).push(row); };
+
+  function isoDate(value) {
+    const original = text(value);
+    if (DATE_CACHE.has(original)) return DATE_CACHE.get(original);
+    const compact = original.replace(/-/g, '');
+    let result = '';
+    if (/^\d{8}$/.test(compact)) {
+      const y = Number(compact.slice(0, 4)), m = Number(compact.slice(4, 6)), d = Number(compact.slice(6, 8));
+      if (y >= 1900 && y <= 2199 && m >= 1 && m <= 12 && d >= 1) {
+        const date = new Date(Date.UTC(y, m - 1, d));
+        if (date.getUTCFullYear() === y && date.getUTCMonth() === m - 1 && date.getUTCDate() === d) result = `${compact.slice(0, 4)}-${compact.slice(4, 6)}-${compact.slice(6, 8)}`;
+      }
+    }
+    DATE_CACHE.set(original, result);
+    return result;
+  }
+  function fail(message, row) { throw new Error(message + (row && row._line ? ` (원본 ${row._line}행)` : '')); }
+
+  // Emit records immediately instead of retaining another 200k-row matrix.
+  function readDelimited(source, delimiter, startLine, receive) {
+    let fields = [], quoted = false, afterQuote = false, fieldValue = '';
+    let fieldStart = 0, partStart = 0, parts = null;
+    let physicalLine = startLine, recordLine = startLine;
+    // Most exports contain no escaped quotes. Slice those fields directly;
+    // character-by-character concatenation creates large retained rope trees.
+    const endField = (end) => {
+      fields.push(afterQuote ? fieldValue : source.slice(fieldStart, end));
+      fieldStart = end + 1; partStart = fieldStart;
+      parts = null; fieldValue = ''; afterQuote = false;
+    };
+    const endRecord = (end) => { endField(end); if (fields.some((v) => v.trim() !== '')) receive(fields, recordLine); fields = []; };
+    for (let i = 0; i < source.length; i += 1) {
+      const char = source[i];
+      if (quoted) {
+        if (char === '"') {
+          if (source[i + 1] === '"') {
+            if (!parts) parts = [];
+            parts.push(source.slice(partStart, i), '"'); i += 1; partStart = i + 1;
+          } else {
+            if (parts) { parts.push(source.slice(partStart, i)); fieldValue = parts.join(''); }
+            else fieldValue = source.slice(partStart, i);
+            quoted = false; afterQuote = true;
+          }
+        } else if (char === '\r' || char === '\n') {
+          if (char === '\r') {
+            if (!parts) parts = [];
+            parts.push(source.slice(partStart, i), '\n');
+            if (source[i + 1] === '\n') i += 1;
+            partStart = i + 1;
+          }
+          physicalLine += 1;
+        }
+      } else if (char === delimiter) endField(i);
+      else if (char === '\r' || char === '\n') {
+        endRecord(i);
+        if (char === '\r' && source[i + 1] === '\n') i += 1;
+        fieldStart = i + 1; partStart = fieldStart;
+        physicalLine += 1; recordLine = physicalLine;
+      } else if (char === '"' && i === fieldStart && !afterQuote) { quoted = true; partStart = i + 1; }
+      else if (afterQuote) { if (!/\s/.test(char)) throw new Error(`인용부호 다음의 구분자를 확인해 주세요. (원본 ${physicalLine}행)`); }
+    }
+    if (quoted) throw new Error(`닫히지 않은 인용부호가 있습니다. (원본 ${recordLine}행)`);
+    if (fieldStart < source.length || fields.length || afterQuote) endRecord(source.length);
+  }
+
+  function parseText(input) {
+    if (typeof input !== 'string') throw new Error('파일을 텍스트로 읽은 뒤 분석해 주세요.');
+    const source = input.replace(/^\uFEFF/, '');
+    const match = /^(?:[ \t]*)"?납품요구번호"?[ \t]*([,\t])/m.exec(source);
+    if (!match) throw new Error('납품요구번호로 시작하는 열 제목을 찾지 못했습니다. 납품요구 물품 내역 파일인지 확인해 주세요.');
+    const preamble = source.slice(0, match.index), startLine = (preamble.match(/\n/g) || []).length + 1;
+    const rawRows = [];
+    let headers = null;
+    readDelimited(source.slice(match.index).replace(/^[ \t]+(?="?납품요구번호)/, ''), match[1], startLine, (fields, line) => {
+      if (!headers) {
+        headers = fields.map((f) => f.trim().replace(/^\uFEFF/, ''));
+        if (headers.some((h) => !h) || new Set(headers).size !== headers.length) throw new Error('비어 있거나 중복된 열 제목이 있습니다.');
+        const missing = REQUIRED.filter((h) => !headers.includes(h));
+        if (missing.length) throw new Error(`필수 열이 없습니다: ${missing.join(', ')}`);
+        return;
+      }
+      if (fields.length !== headers.length) throw new Error(`열 수가 일치하지 않습니다. ${headers.length}열이 필요합니다. (원본 ${line}행)`);
+      const row = Object.create(null);
+      for (let c = 0; c < headers.length; c += 1) row[headers[c]] = fields[c];
+      row._record = rawRows.length + 1; row._line = line; rawRows.push(row);
+    });
+    const metaDate = (pattern) => { const found = pattern.exec(preamble); return found ? isoDate(found[1]) : ''; };
+    const filename = preamble.split(/\r?\n/).map((line) => line.trim()).filter((line) => /^UI-[\w-]+\./.test(line)).pop() || '';
+    return { rawRows, metadata: {
+      queryStart: metaDate(/기준일자\s*\(From\)[^\r\n]*[\r\n]+\s*([\d-]{8,10})/i),
+      queryEnd: metaDate(/기준일자\s*\(To\)[^\r\n]*[\r\n]+\s*([\d-]{8,10})/i),
+      exportDate: metaDate(/출력일자\s*:\s*([\d-]{8,10})/), filename
+    } };
+  }
+
+  function normalize(rawRows, options) {
+    if (!Array.isArray(rawRows)) throw new Error('분석할 행 목록이 필요합니다.');
+    const inPlace = Boolean(options && options.inPlace), result = inPlace ? rawRows : new Array(rawRows.length);
+    for (let i = 0; i < rawRows.length; i += 1) {
+      const raw = rawRows[i], row = inPlace ? raw : Object.assign(Object.create(null), raw);
+      for (const key of Object.keys(row)) if (!key.startsWith('_') && typeof row[key] === 'string') row[key] = row[key].trim();
+      row._record = Number.isInteger(raw._record) && raw._record > 0 ? raw._record : i + 1;
+      row._line = Number.isInteger(raw._line) && raw._line > 0 ? raw._line : i + 2;
+      for (const field of NUMERIC_FIELDS) {
+        if (!(field in row)) continue;
+        if (typeof row[field] === 'number') {
+          if (!Number.isFinite(row[field]) || Math.abs(row[field]) > Number.MAX_SAFE_INTEGER) fail(`${field}의 숫자 범위를 확인해 주세요.`, row);
+          continue;
+        }
+        const value = text(row[field]).replace(/,/g, '');
+        if (!value) { row[field] = null; continue; }
+        if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(value)) fail(`${field}에 숫자가 아닌 값이 있습니다.`, row);
+        const n = Number(value);
+        if (!Number.isFinite(n) || Math.abs(n) > Number.MAX_SAFE_INTEGER) fail(`${field}의 숫자 범위를 확인해 주세요.`, row);
+        row[field] = n;
+      }
+      const product = text(row['품목명']), first = product.indexOf(','), next = product.indexOf(',', first + 1);
+      row._brand = first < 0 ? '미확인' : (product.slice(first + 1, next < 0 ? undefined : next).trim() || '미확인');
+      row._date = isoDate(row['납품요구일자']);
+      row._region = text(row['수요기관소재시군구']).split(/\s+/)[0] || '미확인';
+      row._revision = Number(row['납품요구변경차수']); result[i] = row;
+    }
+    return result;
+  }
+  function signature(row) { return JSON.stringify(Object.keys(row).filter((k) => !k.startsWith('_')).sort().map((k) => [k, row[k]])); }
+  function noteName(group, name) { group.names.set(name, (group.names.get(name) || 0) + 1); }
+  function primaryName(group) {
+    let chosen = '', count = -1;
+    for (const [name, n] of group.names) if (n > count || (n === count && byName(name, chosen) < 0)) { chosen = name; count = n; }
+    return chosen;
+  }
+  function isOutside(row, m) { return Boolean((m.queryStart && row._date < m.queryStart) || (m.queryEnd && row._date > m.queryEnd)); }
+
+  function createIndexes(analysis) {
+    const flowByCommodity = new Map(), finalByCommodity = new Map(), activeByCommodity = new Map(), activeBySupplier = new Map(), regions = new Set();
+    for (const row of analysis.rows) { addIndex(flowByCommodity, row['세부품명번호'], row); regions.add(row._region); }
+    for (const row of analysis.finalRows) addIndex(finalByCommodity, row['세부품명번호'], row);
+    for (const row of analysis.activeRows) { addIndex(activeByCommodity, row['세부품명번호'], row); addIndex(activeBySupplier, row['업체사업자등록번호'], row); }
+    const indexes = { flowByCommodity, finalByCommodity, activeByCommodity, activeBySupplier, regions: sortedSet(regions), commodityById: new Map(analysis.catalogs.commodities.map((x) => [x.id, x])), supplierById: new Map(analysis.catalogs.suppliers.map((x) => [x.id, x])) };
+    INDEXES.set(analysis, indexes); return indexes;
+  }
+
+  function analyze(inputRows, inputMetadata, options) {
+    const normalized = normalize(inputRows, options), ownId = text(options && options.ownId) || DEFAULT_OWN_ID;
+    const metadata = Object.assign({}, inputMetadata || {});
+    for (const f of ['queryStart', 'queryEnd', 'exportDate']) metadata[f] = isoDate(metadata[f]);
+    if (metadata.queryStart && metadata.queryEnd && metadata.queryStart > metadata.queryEnd) throw new Error('조회 시작일이 종료일보다 늦습니다.');
+    const issues = [], rows = [], finalRows = [], activeRows = [];
+    const seen = new Map(), lines = new Map(), commodityGroups = new Map(), supplierGroups = new Map();
+    const observedOrders = new Set(), observedInstitutions = new Set(), observedProducts = new Set(), observedClasses = new Set();
+    const activeOrders = new Set(), activeInstitutions = new Set(), activeSuppliers = new Set(), activeCommodities = new Set(), activeProducts = new Set();
+    const ownOrders = new Set(), ownInstitutions = new Set(), otherInstitutions = new Set(), brands = new Set(), units = new Set();
+    let rawAmount = 0, deltaAmount = 0, finalAmount = 0, ownAmount = 0;
+    let duplicates = 0, nonfinalRows = 0, zeroFinalRows = 0, missingInitialCount = 0, missingFinalCount = 0;
+    let outsideQueryRows = 0, outsideQueryFinalRows = 0, outsideQueryFinalAmount = 0, outsideQueryDeltaAmount = 0;
+    let observedStart = '', observedEnd = '';
+    const missingFinalRecords = [];
+    for (const row of normalized) {
+      for (const f of REQUIRED) if (!(f in row) || row[f] == null || text(row[f]) === '') fail(`필수 값이 비어 있습니다: ${f}`, row);
+      if (!/^\d+$/.test(text(row['납품요구변경차수'])) || !/^\d+$/.test(text(row['물품순번']))) fail('납품요구변경차수와 물품순번은 숫자로 확인되어야 합니다.', row);
+      if (!row._date) fail('납품요구일자가 올바른 날짜가 아닙니다.', row);
+      if (!['Y', 'N'].includes(row['최종납품요구여부'])) fail('최종납품요구여부는 Y 또는 N이어야 합니다.', row);
+      rawAmount += row['납품금액'];
+      const key = recordKey(row), previous = seen.get(key);
+      if (previous) {
+        if (signature(previous) !== signature(row)) fail(`동일 납품요구번호·변경차수·물품순번의 내용이 서로 다릅니다: ${row['납품요구번호']}`, row);
+        duplicates += 1; continue;
+      }
+      seen.set(key, row); rows.push(row); deltaAmount += row['납품증감금액'];
+      if (row['최종납품요구여부'] === 'N') nonfinalRows += 1;
+      if (!observedStart || row._date < observedStart) observedStart = row._date;
+      if (!observedEnd || row._date > observedEnd) observedEnd = row._date;
+      if (isOutside(row, metadata)) { outsideQueryRows += 1; outsideQueryDeltaAmount += row['납품증감금액']; }
+      observedOrders.add(row['납품요구번호']); observedInstitutions.add(row['수요기관코드']);
+      if (row['물품식별번호']) observedProducts.add(row['물품식별번호']);
+      if (row['물품분류번호']) observedClasses.add(row['물품분류번호']);
+      const cid = text(row['세부품명번호']), sid = text(row['업체사업자등록번호']);
+      if (!commodityGroups.has(cid)) commodityGroups.set(cid, { id: cid, names: new Map(), amount: 0, flowAmount: 0, rowCount: 0, orders: new Set(), institutions: new Set(), suppliers: new Set() });
+      const commodity = commodityGroups.get(cid);
+      commodity.rowCount += 1; commodity.flowAmount += row['납품증감금액']; noteName(commodity, text(row['세부품명']) || text(row['품명']) || cid);
+      if (!supplierGroups.has(sid)) supplierGroups.set(sid, { id: sid, names: new Map(), amount: 0, commodities: new Set(), activeCommodities: new Set() });
+      const supplier = supplierGroups.get(sid); noteName(supplier, row['업체명']); supplier.commodities.add(cid);
+      const itemKey = lineKey(row);
+      if (!lines.has(itemKey)) lines.set(itemKey, { first: row, initial: false, final: null, maxRevision: -1 });
+      const h = lines.get(itemKey); h.initial = h.initial || row._revision === 0;
+      if (row._revision > h.maxRevision) h.maxRevision = row._revision;
+      if (row['최종납품요구여부'] === 'Y') {
+        if (h.final) fail(`한 납품요구 품목에 최종 Y가 여러 개 있습니다: ${row['납품요구번호']}`, row);
+        h.final = row;
+      }
+    }
+    if (!rows.length) throw new Error('분석할 납품요구 물품 내역이 없습니다.');
+    for (const h of lines.values()) {
+      if (!h.initial) missingInitialCount += 1;
+      if (!h.final) { missingFinalCount += 1; missingFinalRecords.push(h.first._record); continue; }
+      const row = h.final;
+      if (row._revision < h.maxRevision) fail(`최종 Y 뒤에 더 높은 변경차수가 있습니다: ${row['납품요구번호']}`, row);
+      if (row['납품금액'] < 0) fail('최종 납품금액이 음수입니다. 납품금액과 증감금액 열을 확인해 주세요.', row);
+      finalRows.push(row); finalAmount += row['납품금액'];
+      if (isOutside(row, metadata)) { outsideQueryFinalRows += 1; outsideQueryFinalAmount += row['납품금액']; }
+      if (row['납품금액'] === 0) { zeroFinalRows += 1; continue; }
+      activeRows.push(row);
+      const cid = row['세부품명번호'], sid = row['업체사업자등록번호'];
+      activeOrders.add(row['납품요구번호']); activeInstitutions.add(row['수요기관코드']); activeSuppliers.add(sid); activeCommodities.add(cid);
+      if (row['물품식별번호']) activeProducts.add(row['물품식별번호']);
+      brands.add(row._brand); units.add(text(row['단위']) || '미확인');
+      const c = commodityGroups.get(cid); c.amount += row['납품금액']; c.orders.add(row['납품요구번호']); c.institutions.add(row['수요기관코드']); c.suppliers.add(sid);
+      const s = supplierGroups.get(sid); s.amount += row['납품금액']; s.activeCommodities.add(cid);
+      if (sid === ownId) { ownAmount += row['납품금액']; ownOrders.add(row['납품요구번호']); ownInstitutions.add(row['수요기관코드']); }
+      else otherInstitutions.add(row['수요기관코드']);
+    }
+    let candidateCount = 0;
+    for (const id of otherInstitutions) if (!ownInstitutions.has(id)) candidateCount += 1;
+    const commodities = Array.from(commodityGroups.values(), (g) => ({ id: g.id, name: primaryName(g), names: sortedSet(g.names.keys()), amount: g.amount, flowAmount: g.flowAmount, orders: g.orders.size, institutions: g.institutions.size, suppliers: g.suppliers.size, rowCount: g.rowCount })).sort((a, b) => b.amount - a.amount || byName(a.name, b.name));
+    const suppliers = Array.from(supplierGroups.values(), (g) => ({ id: g.id, name: primaryName(g), names: sortedSet(g.names.keys()), amount: g.amount, commodityCount: g.commodities.size, activeCommodityCount: g.activeCommodities.size })).sort((a, b) => b.amount - a.amount || byName(a.name, b.name));
+    const aliases = commodities.filter((c) => c.names.length > 1);
+    if (duplicates) issues.push({ code: 'duplicate_removed', severity: 'info', message: `내용이 완전히 같은 중복 ${duplicates}행을 한 번만 집계했습니다.`, count: duplicates, records: [] });
+    if (missingFinalCount) issues.push({ code: 'missing_final', severity: 'warning', message: `최종 Y가 없는 ${missingFinalCount}개 요청·품목은 최종금액과 기관 후보에서 제외했습니다. 이들의 기간 증감은 포함됩니다.`, count: missingFinalCount, records: missingFinalRecords });
+    if (missingInitialCount) issues.push({ code: 'missing_initial', severity: 'info', message: `${missingInitialCount}개 요청·품목은 최초차수 00이 없어 최초 구매월을 이 파일만으로 확인할 수 없습니다.`, count: missingInitialCount, records: [] });
+    if (outsideQueryRows) issues.push({ code: 'outside_query_dates', severity: 'warning', message: `조회조건 기간 밖의 납품요구일자가 ${outsideQueryRows}행 있습니다. 날짜 공란은 이 행을 포함한 파일 전체를 보여줍니다.`, count: outsideQueryRows, records: [] });
+    if (aliases.length) issues.push({ code: 'commodity_names', severity: 'info', message: `${aliases.length}개 세부품명번호에 여러 명칭이 있습니다. 코드별로 묶고 원자료 명칭을 모두 보존했습니다.`, count: aliases.length, records: [] });
+    metadata.observedStart = observedStart; metadata.observedEnd = observedEnd;
+    const analysis = { rows, finalRows, activeRows, metadata, issues, ownId, catalogs: { commodities, suppliers }, summary: {
+      rawRows: inputRows.length, analyzedRows: rows.length, targetRows: rows.length, finalRows: finalRows.length, nonfinalRows, zeroFinalRows, activeRows: activeRows.length,
+      rawAmount, finalAmount, deltaAmount, observedOrders: observedOrders.size, observedInstitutions: observedInstitutions.size, observedSuppliers: suppliers.length,
+      observedCommodities: commodities.length, observedProducts: observedProducts.size, observedClasses: observedClasses.size,
+      activeOrders: activeOrders.size, activeInstitutions: activeInstitutions.size, activeSuppliers: activeSuppliers.size, activeCommodities: activeCommodities.size, activeProducts: activeProducts.size,
+      ownAmount, ownOrders: ownOrders.size, ownInstitutions: ownInstitutions.size, candidateCount, brandCount: brands.size,
+      missingInitialCount, missingFinalCount, duplicatesRemoved: duplicates, units: sortedSet(units),
+      outsideQueryRows, outsideQueryFinalRows, outsideQueryFinalAmount, outsideQueryDeltaAmount, observedStart, observedEnd
+    } };
+    createIndexes(analysis); return analysis;
+  }
+
+  function newGroup(id) { return { id, latest: null, amount: 0, ownAmount: 0, rows: [], orders: new Set(), institutions: new Set(), suppliers: new Set(), supplierNames: new Set(), brandNames: new Set(), products: new Set() }; }
+  function accumulate(g, r, ownId) {
+    g.amount += r['납품금액']; if (r['업체사업자등록번호'] === ownId) g.ownAmount += r['납품금액'];
+    g.rows.push(r); g.orders.add(r['납품요구번호']); g.institutions.add(r['수요기관코드']); g.suppliers.add(r['업체사업자등록번호']);
+    g.supplierNames.add(r['업체명']); g.brandNames.add(r._brand); g.products.add(r['세부품명번호']);
+    if (!g.latest || r._date > g.latest._date || (r._date === g.latest._date && r._record > g.latest._record)) g.latest = r;
+  }
+  function finishRankings(groups, kind, denominator, ownId) {
+    const rankings = Array.from(groups.values(), (g) => ({
+      id: g.id, name: kind === 'brand' ? g.id : g.latest['업체명'], amount: g.amount, share: denominator ? g.amount / denominator * 100 : 0,
+      orders: g.orders.size, institutions: g.institutions.size, rows: g.rows, supplierNames: sortedSet(g.supplierNames), brandNames: sortedSet(g.brandNames), productCount: g.products.size,
+      isOwn: kind === 'supplier' && g.id === ownId, carriesBrand: kind === 'brand' && g.suppliers.has(ownId)
+    })).sort((a, b) => b.amount - a.amount || byName(a.name, b.name));
+    let previousAmount = null, previousRank = 0;
+    for (let i = 0; i < rankings.length; i += 1) { const g = rankings[i]; g.rank = g.amount === previousAmount ? previousRank : i + 1; previousAmount = g.amount; previousRank = g.rank; }
+    return rankings;
+  }
+  function earliest(a, b) { return !a ? b : !b ? a : a < b ? a : b; }
+  function latest(a, b) { return !a ? b : !b ? a : a > b ? a : b; }
+
+  function periodRange(metadata, kind) {
+    if (kind === 'all') return { from: '', to: '' };
+    if (!['recent3', 'previous3', 'year'].includes(kind)) throw new Error('알 수 없는 기간 선택입니다.');
+    const m = metadata || {}, anchor = isoDate(m.queryEnd) || isoDate(m.observedEnd);
+    if (!anchor) throw new Error('자료의 조회 종료일 또는 관측 종료일이 없어 기간을 계산할 수 없습니다.');
+    const year = Number(anchor.slice(0, 4)), month = Number(anchor.slice(5, 7)) - 1;
+    const dateText = (date) => date.toISOString().slice(0, 10);
+    if (kind === 'year') return { from: `${year}-01-01`, to: anchor };
+    if (kind === 'previous3') return { from: dateText(new Date(Date.UTC(year, month - 3, 1))), to: dateText(new Date(Date.UTC(year, month, 0))) };
+    return { from: dateText(new Date(Date.UTC(year, month - 2, 1))), to: anchor };
+  }
+
+  function monthPoint(month) {
+    return { month, amount: 0, ownAmount: 0, recordCount: 0, ownRecordCount: 0,
+      finalAmount: 0, ownFinalAmount: 0, finalRecordCount: 0, ownFinalRecordCount: 0 };
+  }
+  function coverageStatus(start, end, queryStart, queryEnd) {
+    if (!start || !end || !queryStart || !queryEnd) return 'unknown';
+    if (start > end || end < queryStart || start > queryEnd) return 'outside';
+    return start >= queryStart && end <= queryEnd ? 'full' : 'partial';
+  }
+  function addCoverage(monthly, metadata, requestedStart, requestedEnd) {
+    const queryStart = isoDate(metadata.queryStart), queryEnd = isoDate(metadata.queryEnd);
+    const result = { status: coverageStatus(requestedStart, requestedEnd, queryStart, queryEnd), queryStart, queryEnd,
+      requestedStart, requestedEnd, fullMonths: [], partialMonths: [], outsideMonths: [], unknownMonths: [] };
+    for (const point of monthly) {
+      const y = Number(point.month.slice(0, 4)), m = Number(point.month.slice(5, 7));
+      const monthStart = `${point.month}-01`, monthEnd = new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10);
+      point.coverage = coverageStatus(monthStart, monthEnd, queryStart, queryEnd);
+      point.coverageFrom = point.coverage === 'full' || point.coverage === 'partial' ? latest(monthStart, queryStart) : '';
+      point.coverageTo = point.coverage === 'full' || point.coverage === 'partial' ? earliest(monthEnd, queryEnd) : '';
+      result[`${point.coverage}Months`].push(point.month);
+    }
+    result.message = {
+      full: '선택 날짜구간이 원본 조회조건 안에 있습니다. 조회조건 포함 여부이며 전체 시장 자료의 완전성을 뜻하지 않습니다.',
+      partial: '선택 날짜구간의 일부만 원본 조회조건에 포함됩니다. 조회조건 밖의 과거 변경행이 보일 수 있습니다.',
+      outside: '선택 날짜구간이 원본 조회조건 밖입니다. 파일에 포함된 일부 과거 변경행만 보일 수 있습니다.',
+      unknown: '원본 조회기간 메타데이터가 없어 선택 날짜구간의 포함 여부를 확인할 수 없습니다.'
+    }[result.status];
+    return result;
+  }
+
+  function addMarketGroup(groups, id, name, row) {
+    if (!groups.has(id)) groups.set(id, { id, name, amount: 0, lastDate: '', lastRecord: 0 });
+    const g = groups.get(id); g.amount += row['납품금액'];
+    if (row._date > g.lastDate || (row._date === g.lastDate && row._record > g.lastRecord)) { g.name = name; g.lastDate = row._date; g.lastRecord = row._record; }
+  }
+  function marketRanks(groups) {
+    const values = Array.from(groups.values()).sort((a, b) => b.amount - a.amount || byName(a.name, b.name));
+    let previousAmount = null, previousRank = 0;
+    for (let i = 0; i < values.length; i += 1) { const g = values[i]; g.rank = g.amount === previousAmount ? previousRank : i + 1; previousAmount = g.amount; previousRank = g.rank; }
+    return values;
+  }
+  function preserveMarketRanks(rankings, marketMap, marketAmount) {
+    for (const g of rankings) {
+      const market = marketMap.get(g.id);
+      g.rank = market ? market.rank : null;
+      g.marketAmount = market ? market.amount : 0;
+      g.marketShare = marketAmount ? g.marketAmount / marketAmount * 100 : 0;
+    }
+    return rankings;
+  }
+
+  function buildView(analysis, inputFilters) {
+    const f = Object.assign({ commodity: '', ownId: analysis.ownId || DEFAULT_OWN_ID, supplierIds: [], region: '전체', from: '', to: '', groupBy: 'supplier', search: '' }, inputFilters || {});
+    const commodityId = f.commodity === '전체' ? '' : text(f.commodity), ownId = text(f.ownId);
+    if (!Array.isArray(f.supplierIds)) throw new Error('공급업체 선택은 사업자등록번호 목록으로 전달해 주세요.');
+    const selectedSupplierIds = Array.from(new Set(f.supplierIds.map(text).filter(Boolean))), selectedSuppliers = new Set(selectedSupplierIds);
+    const supplierFilterActive = selectedSupplierIds.length > 0;
+    const from = f.from ? isoDate(f.from) : '', to = f.to ? isoDate(f.to) : '';
+    if ((f.from && !from) || (f.to && !to)) throw new Error('조회 기간의 날짜를 확인해 주세요.');
+    if (from && to && from > to) throw new Error('시작일은 종료일보다 늦을 수 없습니다.');
+    const ix = INDEXES.get(analysis) || createIndexes(analysis);
+    const activeScope = commodityId ? ix.activeByCommodity.get(commodityId) || [] : analysis.activeRows;
+    const finalScope = commodityId ? ix.finalByCommodity.get(commodityId) || [] : analysis.finalRows;
+    const flowScope = commodityId ? ix.flowByCommodity.get(commodityId) || [] : analysis.rows;
+    const ownHistory = ix.activeBySupplier.get(ownId) || [];
+    const ownScopeInstitutions = new Set(), ownAllInstitutions = new Set(), otherScopeInstitutions = new Set();
+    for (const r of ownHistory) { ownAllInstitutions.add(r['수요기관코드']); if (!commodityId || r['세부품명번호'] === commodityId) ownScopeInstitutions.add(r['수요기관코드']); }
+    for (const r of activeScope) if (r['업체사업자등록번호'] !== ownId) otherScopeInstitutions.add(r['수요기관코드']);
+    const within = (r) => (!from || r._date >= from) && (!to || r._date <= to) && (!f.region || f.region === '전체' || r._region === f.region);
+    const needsFilter = Boolean(from || to || (f.region && f.region !== '전체'));
+    // No automatic query-date filter; search is presentation-only.
+    // Supplier selection narrows displayed records but never the comparison
+    // market or the historical own-customer classification above.
+    const marketRows = needsFilter ? activeScope.filter(within) : activeScope, marketFlowRows = needsFilter ? flowScope.filter(within) : flowScope;
+    const selected = (r) => !supplierFilterActive || selectedSuppliers.has(r['업체사업자등록번호']);
+    const activeRows = supplierFilterActive ? marketRows.filter(selected) : marketRows, flowRows = supplierFilterActive ? marketFlowRows.filter(selected) : marketFlowRows;
+    const displayedFinalRows = needsFilter || supplierFilterActive ? finalScope.filter((r) => within(r) && selected(r)) : finalScope;
+    const supplierGroups = new Map(), brandGroups = new Map(), institutionGroups = new Map(), orders = new Set(), products = new Set();
+    const useBrands = f.groupBy === 'brand';
+    const marketSupplierGroups = new Map(), marketBrandGroups = new Map();
+    let marketAmount = 0, marketOwnAmount = 0, marketFlowAmount = 0;
+    for (const r of marketRows) {
+      marketAmount += r['납품금액']; if (r['업체사업자등록번호'] === ownId) marketOwnAmount += r['납품금액'];
+      addMarketGroup(marketSupplierGroups, r['업체사업자등록번호'], r['업체명'], r);
+      if (useBrands) addMarketGroup(marketBrandGroups, r._brand, r._brand, r);
+    }
+    for (const r of marketFlowRows) marketFlowAmount += r['납품증감금액'];
+    const marketSupplierRankings = marketRanks(marketSupplierGroups), marketBrandRankings = useBrands ? marketRanks(marketBrandGroups) : [];
+    const marketSupplierMap = new Map(marketSupplierRankings.map((g) => [g.id, g])), marketBrandMap = new Map(marketBrandRankings.map((g) => [g.id, g]));
+    let amount = 0, ownAmount = 0;
+    for (const r of activeRows) {
+      amount += r['납품금액']; if (r['업체사업자등록번호'] === ownId) ownAmount += r['납품금액'];
+      orders.add(r['납품요구번호']); products.add(r['세부품명번호']);
+      const sid = r['업체사업자등록번호'], iid = r['수요기관코드'];
+      if (!supplierGroups.has(sid)) supplierGroups.set(sid, newGroup(sid)); accumulate(supplierGroups.get(sid), r, ownId);
+      if (useBrands) { if (!brandGroups.has(r._brand)) brandGroups.set(r._brand, newGroup(r._brand)); accumulate(brandGroups.get(r._brand), r, ownId); }
+      if (!institutionGroups.has(iid)) institutionGroups.set(iid, newGroup(iid)); accumulate(institutionGroups.get(iid), r, ownId);
+    }
+    const supplierRankings = preserveMarketRanks(finishRankings(supplierGroups, 'supplier', marketAmount, ownId), marketSupplierMap, marketAmount);
+    const institutions = Array.from(institutionGroups.values(), (g) => ({
+      id: g.id, name: g.latest['수요기관'], region: g.latest._region, amount: g.amount, ownAmount: g.ownAmount, orders: g.orders.size,
+      lastDate: g.latest._date, supplierNames: sortedSet(g.supplierNames), brandNames: sortedSet(g.brandNames), productCount: g.products.size,
+      ownStatus: ownScopeInstitutions.has(g.id) ? (otherScopeInstitutions.has(g.id) ? 'both' : 'own') : 'candidate',
+      crossSell: Boolean(commodityId && !ownScopeInstitutions.has(g.id) && ownAllInstitutions.has(g.id)), rows: g.rows
+    })).sort((a, b) => b.amount - a.amount || byName(a.name, b.name));
+    const candidates = institutions.filter((g) => g.ownStatus === 'candidate'), monthGroups = new Map();
+    let flowAmount = 0;
+    for (const r of flowRows) {
+      const month = r._date.slice(0, 7);
+      if (!monthGroups.has(month)) monthGroups.set(month, monthPoint(month));
+      const point = monthGroups.get(month); point.amount += r['납품증감금액']; point.recordCount += 1; flowAmount += r['납품증감금액'];
+      if (r['업체사업자등록번호'] === ownId) { point.ownAmount += r['납품증감금액']; point.ownRecordCount += 1; }
+    }
+    for (const r of displayedFinalRows) {
+      const month = r._date.slice(0, 7);
+      if (!monthGroups.has(month)) monthGroups.set(month, monthPoint(month));
+      const point = monthGroups.get(month); point.finalAmount += r['납품금액']; point.finalRecordCount += 1;
+      if (r['업체사업자등록번호'] === ownId) { point.ownFinalAmount += r['납품금액']; point.ownFinalRecordCount += 1; }
+    }
+    const coverageStart = earliest(analysis.metadata.queryStart, analysis.metadata.observedStart), coverageEnd = latest(analysis.metadata.queryEnd, analysis.metadata.observedEnd);
+    // Explicit dates define the requested chart range even when the file does
+    // not cover it. recordCount and coverage keep missing records distinct.
+    const start = from || coverageStart, end = to || coverageEnd;
+    if (start && end && start <= end) {
+      let year = Number(start.slice(0, 4)), month = Number(start.slice(5, 7)), guard = 0;
+      const endMonth = end.slice(0, 7);
+      while (`${year}-${String(month).padStart(2, '0')}` <= endMonth && guard < 3600) {
+        const key = `${year}-${String(month).padStart(2, '0')}`;
+        if (!monthGroups.has(key)) monthGroups.set(key, monthPoint(key));
+        month += 1; if (month > 12) { month = 1; year += 1; } guard += 1;
+      }
+    }
+    const monthly = Array.from(monthGroups.values()).sort((a, b) => a.month.localeCompare(b.month));
+    const coverage = addCoverage(monthly, analysis.metadata, start, end);
+    const ownRanking = marketSupplierMap.get(ownId), ownCatalog = ix.supplierById.get(ownId), commodityCatalog = ix.commodityById.get(commodityId);
+    return { activeRows, flowRows, rankings: useBrands ? preserveMarketRanks(finishRankings(brandGroups, 'brand', marketAmount, ownId), marketBrandMap, marketAmount) : supplierRankings, institutions, candidates,
+      monthly, supplierOptions: marketSupplierRankings.map(({ id, name, amount: supplierAmount, rank }) => ({ id, name, amount: supplierAmount, rank })),
+      summary: { amount, orders: orders.size, institutions: institutions.length, suppliers: supplierRankings.length,
+        ownId, ownName: ownCatalog ? ownCatalog.name : ownId ? `기준업체 ${ownId}` : '기준업체 미선택',
+        commodityId, commodityName: commodityId ? (commodityCatalog ? commodityCatalog.name : commodityId) : '전체 품목', commodityCount: products.size,
+        ownAmount, ownShare: marketAmount ? ownAmount / marketAmount * 100 : 0, candidates: candidates.length, crossSellCandidates: candidates.filter((g) => g.crossSell).length,
+        ownRank: ownRanking ? ownRanking.rank : null, rank: ownRanking ? ownRanking.rank : null, brandRank: null, flowAmount,
+        marketAmount, marketFlowAmount, marketSuppliers: marketSupplierRankings.length,
+        marketOwnAmount, marketOwnShare: marketAmount ? marketOwnAmount / marketAmount * 100 : 0, marketOwnRank: ownRanking ? ownRanking.rank : null,
+        supplierFilterActive, selectedSupplierIds, selectedSupplierNames: selectedSupplierIds.map((id) => ix.supplierById.has(id) ? ix.supplierById.get(id).name : id), coverage }, regions: ix.regions };
+  }
+  root.ProcurementEngine = Object.freeze({ parseText, normalize, analyze, buildView, periodRange });
+})(globalThis);
+</script>
+<script type="text/plain" id="api-import-source">(function (root) {
+  'use strict';
+
+  // These are the 39 item fields documented for getDlvrReqDtlInfoList in
+  // ShoppingMallPrdctInfoService 1.3. Never preserve an arbitrary request URL,
+  // service key, or other unrecognized property from an imported package.
+  const FIELD_MAP = Object.freeze({
+    dlvrReqNo: '납품요구번호',
+    dlvrReqChgOrd: '납품요구변경차수',
+    dlvrReqRcptDate: '납품요구일자',
+    prdctSno: '물품순번',
+    prdctClsfcNo: '물품분류번호',
+    prdctClsfcNoNm: '품명',
+    dtilPrdctClsfcNo: '세부품명번호',
+    dtilPrdctClsfcNoNm: '세부품명',
+    prdctIdntNo: '물품식별번호',
+    prdctIdntNoNm: '품목명',
+    prdctUprc: '납품단가',
+    prdctUnit: '단위',
+    prdctQty: '납품수량',
+    prdctAmt: '납품금액',
+    dlvrTmlmtDate: '납품기한',
+    cntrctCnclsStleNm: '계약구분',
+    exclcProdctYn: '우수제품여부',
+    optnDivCdNm: '옵션구분',
+    dminsttCd: '수요기관코드',
+    dminsttNm: '수요기관',
+    dmndInsttDivNm: '소관구분',
+    dminsttRgnNm: '수요기관소재시군구',
+    corpNm: '업체명',
+    fnlDlvrReqYn: '최종납품요구여부',
+    incdecQty: '납품증감수량',
+    incdecAmt: '납품증감금액',
+    cntrctCorpBizno: '업체사업자등록번호',
+    dlvrReqNm: '납품요구명',
+    cntrctNo: '계약번호',
+    cntrctChgOrd: '변경차수',
+    masYn: 'MAS여부',
+    cnstwkMtrlDrctPurchsObjYn: '직접구매대상여부',
+    smetprCmptProdctYn: '중소기업자간경쟁제품여부',
+    IntlCntrctDlvrReqDate: '최초계약납품요구일자',
+    // Request-level totals repeat on item rows and are deliberately unmapped.
+    dlvrReqQty: null,
+    dlvrReqAmt: null,
+    corpEntrprsDivNmNm: '기업구분',
+    brnofceNm: '지청',
+    dminsttBizno: '수요기관사업자번호'
+  });
+  const FIELDS = Object.keys(FIELD_MAP);
+  const FIELD_SET = new Set(FIELDS);
+  const REQUIRED = ['dlvrReqNo', 'dlvrReqChgOrd', 'prdctSno', 'dminsttCd', 'dminsttNm', 'dlvrReqRcptDate', 'cntrctCorpBizno', 'corpNm', 'dtilPrdctClsfcNo', 'fnlDlvrReqYn', 'prdctAmt', 'incdecAmt'];
+  const NUMERIC = new Set(['prdctUprc', 'prdctQty', 'prdctAmt', 'incdecQty', 'incdecAmt', 'dlvrReqQty', 'dlvrReqAmt']);
+  const MAX_RECORDS = 250000;
+  const DAY = 86400000;
+  const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
+  const objectLike = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
+  const empty = (value) => value == null || (typeof value === 'string' && value.trim() === '');
+
+  function stop(message) { throw new Error('API 자료: ' + message); }
+  function date(value, label) {
+    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) stop(label + '는 YYYY-MM-DD 형식이어야 합니다.');
+    const instant = Date.parse(value + 'T00:00:00Z');
+    if (!Number.isFinite(instant) || new Date(instant).toISOString().slice(0, 10) !== value || value < '1900-01-01' || value > '2199-12-31') stop(label + '가 올바른 날짜가 아닙니다.');
+    return instant;
+  }
+  function integer(value, label, minimum = 0) {
+    if (!Number.isSafeInteger(value) || value < minimum) stop(label + '가 올바른 정수가 아닙니다.');
+    return value;
+  }
+  function timestamp(value) {
+    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(value)) stop('collectedAt에는 시간대가 있는 ISO 수집 시각이 필요합니다.');
+    date(value.slice(0, 10), '수집일');
+    const instant = Date.parse(value);
+    if (!Number.isFinite(instant)) stop('수집 시각이 올바르지 않습니다.');
+    return instant;
+  }
+
+  function prepare(payload) {
+    if (objectLike(payload) && payload.format === 'procurement-api-sample-v1') stop('연결 시험용 파일입니다. 이 파일은 분석용 수집 완료 파일이 아닙니다. 수집기에 인증키를 다시 입력하고 「2. 수집 시작 / 이어받기」를 실행한 뒤, 생성된 .api.json.gz 완료 파일을 선택하세요.');
+    if (objectLike(payload) && payload.format !== 'procurement-api-v1' && ((objectLike(payload.response) && (own(payload.response, 'header') || own(payload.response, 'body'))) || (own(payload, 'header') && own(payload, 'body')))) stop('API 원문 응답 형식의 파일입니다. 이 파일만으로는 조회 기간과 전체 페이지 수집 여부를 확인할 수 없습니다. 수집기의 「2. 수집 시작 / 이어받기」로 해당 기간을 끝까지 수집한 .api.json.gz 완료 파일을 선택하세요.');
+    if (!objectLike(payload) || payload.format !== 'procurement-api-v1') stop('수집 완료 파일 형식이 아닙니다. 수집 프로그램의 「2. 수집 시작 / 이어받기」가 끝난 뒤 생성된 .api.json.gz 파일을 선택하세요. 파일 이름이나 확장자를 바꾸는 것만으로는 변환되지 않습니다.');
+    const source = payload.metadata;
+    if (!objectLike(source) || source.service !== 'ShoppingMallPrdctInfoService' || source.operation !== 'getDlvrReqDtlInfoList') stop('나라장터쇼핑몰 납품요구상세 수집 파일인지 확인해 주세요.');
+    if (source.collectionComplete !== true) stop('수집을 완료한 파일만 불러올 수 있습니다. 중단되거나 일부 페이지만 받은 자료는 집계하지 않습니다.');
+    if (source.dateBasis !== '납품요구접수일자' || source.queryDateField !== 'dlvrReqRcptDate') stop('조회일의 기준이 공식 접수일 필드와 일치하지 않습니다.');
+    const start = date(source.queryStart, '조회 시작일'), end = date(source.queryEnd, '조회 종료일');
+    if (start > end) stop('조회 시작일이 종료일보다 늦습니다.');
+    const collectedInstant = timestamp(source.collectedAt);
+    const additionalTimes = {};
+    let exportedInstant = collectedInstant;
+    for (const field of ['collectionStartedAt', 'exportedAt']) {
+      if (source[field] == null) continue;
+      const instant = timestamp(source[field]);
+      if (field === 'collectionStartedAt' && instant > collectedInstant) stop('수집 시작 시각이 수집 완료 시각보다 늦습니다.');
+      if (field === 'exportedAt' && instant < collectedInstant) stop('파일 저장 시각이 실제 수집 완료 시각보다 빠릅니다.');
+      if (field === 'exportedAt') exportedInstant = instant;
+      additionalTimes[field] = source[field];
+    }
+    const recordCount = integer(source.recordCount, 'recordCount');
+    if (!Array.isArray(payload.items) || payload.items.length !== recordCount) stop('recordCount와 실제 응답 행 수가 일치하지 않습니다.');
+    if (recordCount > MAX_RECORDS) stop('한 번에 불러올 수 있는 250,000행을 넘었습니다. 조회 기간을 나눠 수집해 주세요.');
+    if (!objectLike(source.filters) || typeof source.filters.dtilPrdctClsfcNoNm !== 'string' || Object.keys(source.filters).some(key => key !== 'dtilPrdctClsfcNoNm')) stop('조회 필터 정보가 지원하는 형식과 다릅니다.');
+    const commodityNameFilter = source.filters.dtilPrdctClsfcNoNm.trim();
+    if (commodityNameFilter.length > 100) stop('세부품명 검색 조건이 문서의 길이 제한을 넘었습니다.');
+    if (!Array.isArray(source.segments) || !source.segments.length) stop('조회 구간과 페이지 수집 내역이 없습니다.');
+
+    let expectedStart = start, declaredCount = 0;
+    const segments = source.segments.map(segment => {
+      if (!objectLike(segment)) stop('조회 구간 정보가 올바르지 않습니다.');
+      const from = date(segment.from, '구간 시작일'), to = date(segment.to, '구간 종료일');
+      if (from !== expectedStart || to < from || to > end) stop('조회 구간에 누락·중복이 있거나 전체 조회 기간과 일치하지 않습니다.');
+      if (to - from >= 31 * DAY) stop('한 조회 구간이 최대 1개월 범위를 넘었습니다.');
+      const totalCount = integer(segment.totalCount, '구간 totalCount');
+      const receivedCount = integer(segment.receivedCount, '구간 receivedCount');
+      const pages = integer(segment.pages, '완료 페이지 수', 1);
+      if (receivedCount !== totalCount) stop('모든 결과를 받지 못한 조회 구간이 있습니다.');
+      declaredCount += receivedCount;
+      if (!Number.isSafeInteger(declaredCount) || declaredCount > MAX_RECORDS) stop('조회 구간의 합계 행 수가 허용 범위를 넘었습니다.');
+      expectedStart = to + DAY;
+      return { from: segment.from, to: segment.to, totalCount, receivedCount, pages };
+    });
+    if (expectedStart !== end + DAY || declaredCount !== recordCount) stop('조회 구간의 종료일 또는 합계 행 수가 전체 수집 정보와 일치하지 않습니다.');
+
+    const receivedBySegment = new Array(segments.length).fill(0), observedFields = new Set();
+    const rawRows = new Array(recordCount);
+    for (let i = 0; i < payload.items.length; i += 1) {
+      const item = payload.items[i], number = i + 1;
+      if (!objectLike(item)) stop(number + '번째 응답이 물품 객체가 아닙니다.');
+      if (Object.keys(item).some(key => !FIELD_SET.has(key))) stop(number + '번째 응답에 문서 1.3에 없는 항목이 있습니다. 원본 응답 형식을 확인해 주세요.');
+      for (const field of REQUIRED) if (!own(item, field) || empty(item[field])) stop(number + '번째 응답에 분석 필수 항목이 없습니다: ' + field + '. 빈값을 0 또는 Y로 추정하지 않습니다.');
+      const row = Object.create(null);
+      for (const field of FIELDS) {
+        if (!own(item, field)) continue;
+        const value = item[field];
+        if (value !== null && typeof value !== 'string' && !(NUMERIC.has(field) && typeof value === 'number' && Number.isFinite(value) && Math.abs(value) <= Number.MAX_SAFE_INTEGER)) stop(number + '번째 응답의 항목 형식이 올바르지 않습니다: ' + field + '. 코드와 날짜는 문자열이어야 합니다.');
+        observedFields.add(field);
+        row['API.' + field] = value;
+        if (FIELD_MAP[field]) row[FIELD_MAP[field]] = value;
+      }
+      // The query itself is defined by receipt date. A row outside that scope
+      // is a source discrepancy, not evidence that the missing days were read.
+      date(item.dlvrReqRcptDate, number + '번째 접수일');
+      let lo = 0, hi = segments.length - 1, found = -1;
+      while (lo <= hi) {
+        const mid = (lo + hi) >> 1, segment = segments[mid];
+        if (item.dlvrReqRcptDate < segment.from) hi = mid - 1;
+        else if (item.dlvrReqRcptDate > segment.to) lo = mid + 1;
+        else { found = mid; break; }
+      }
+      if (found < 0) stop(number + '번째 접수일이 수집 조회 기간 밖에 있습니다.');
+      receivedBySegment[found] += 1;
+      row._record = number;
+      // This is an imported item position, not an original government CSV line.
+      row._line = number;
+      rawRows[i] = row;
+    }
+    if (segments.some((segment, i) => receivedBySegment[i] !== segment.receivedCount)) stop('접수일별 실제 응답 행 수가 조회 구간의 수집 내역과 일치하지 않습니다.');
+
+    // Build metadata from known fields only. In particular, never copy a
+    // collector's arbitrary configuration, request URL, headers or credentials.
+    const metadata = {
+      sourceKind: 'procurement-api',
+      sourceDateLabel: '납품요구접수일자',
+      sourceAmountLabel: 'API 품목금액',
+      sourceTimeZone: 'Asia/Seoul',
+      importFormat: 'procurement-api-v1',
+      specificationVersion: '1.3',
+      service: source.service,
+      operation: source.operation,
+      queryStart: source.queryStart,
+      queryEnd: source.queryEnd,
+      dateBasis: source.dateBasis,
+      queryDateField: source.queryDateField,
+      collectedAt: source.collectedAt,
+      ...additionalTimes,
+      exportDate: new Date(exportedInstant + 9 * 3600000).toISOString().slice(0, 10),
+      collectionComplete: true,
+      recordCount,
+      rawRows: recordCount,
+      filters: { dtilPrdctClsfcNoNm: commodityNameFilter },
+      segments,
+      originalHeaders: FIELDS.filter(field => observedFields.has(field)),
+      fieldMap: Object.fromEntries(Object.entries(FIELD_MAP).filter(([, target]) => target)),
+      rowReferenceLabel: 'API 수집 파일의 응답 순번',
+      mergePolicy: 'independent-only',
+      csvReconciliation: 'not-verified',
+      sourceNotice: 'API 접수일과 품목별 금액으로 분석한 별도 자료입니다. 기존 CSV와 금액·날짜 기준을 대조하기 전에는 합치지 않습니다.',
+      coverageNotice: '완료 여부는 파일에 기록된 조회 구간·페이지 수·건수를 검증한 결과입니다. 전체 등록업체나 전체 시장의 포함을 증명하지 않습니다.'
+    };
+    return { rawRows, metadata };
+  }
+
+  root.ProcurementApiImport = Object.freeze({ prepare });
+})(globalThis);
+</script>
+<script type="text/plain" id="worker-source">(function () {
+  'use strict';
+  const E = globalThis.ProcurementEngine;
+  let analysis = null, view = null, sourcePack = null, detail = null;
+  const numericText = value => String(value ?? '').replace(/,/g, '');
+  const keyOf = r => r['납품요구번호'] + '|' + Number(r['물품순번']);
+  const progress = (id, text) => postMessage({id, progress:text});
+  const withoutRows = item => { const {rows, ...rest} = item; return rest; };
+  function ownStats(ownId) {
+    const amounts = Object.create(null), institutions = new Set(), orders = new Set();
+    let amount = 0;
+    for (const row of analysis.activeRows) if (row['업체사업자등록번호'] === ownId) {
+      const code = row['세부품명번호']; amounts[code] = (amounts[code] || 0) + row['납품금액'];
+      amount += row['납품금액']; institutions.add(row['수요기관코드']); orders.add(row['납품요구번호']);
+    }
+    return {amounts,amount,institutions:institutions.size,orders:orders.size,commodityCount:Object.keys(amounts).length};
+  }
+  function loadResult(ownId) {
+    return {metadata:analysis.metadata,summary:analysis.summary,catalogs:analysis.catalogs,issues:analysis.issues,ownStats:ownStats(ownId)};
+  }
+  async function unpack(bytes, id) {
+    progress(id,'압축된 자료를 읽고 있습니다.');
+    let blob = new Blob([bytes]);
+    let decoded;
+    if (bytes[0] === 31 && bytes[1] === 139) {
+      if (typeof DecompressionStream === 'undefined') throw new Error('이 브라우저에서는 압축 자료를 읽을 수 없습니다. 최신 브라우저에서 열어 주세요.');
+      decoded = await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    } else decoded = await blob.text();
+    const packed = JSON.parse(decoded); decoded = null; blob = null;
+    if (packed.format !== 'procurement-columnar-v1') throw new Error('지원하지 않는 데이터 형식입니다.');
+    const cols=packed.columns, dictionaries=packed.dictionaries, rows=new Array(packed.rows.length);
+    progress(id,Number(rows.length).toLocaleString('ko-KR')+'개 기록의 품목과 업체를 확인하고 있습니다.');
+    for (let i=0;i<rows.length;i++) {
+      const values=packed.rows[i];
+      rows[i]=Object.fromEntries(cols.map((col,j)=>[col,dictionaries[j][values[j]]]));
+      rows[i]._record=i+1; rows[i]._line=packed.lineNumbers?.[i] || i+2;
+    }
+    progress(id,'변경 이력과 최종 기록을 정리하고 있습니다.');
+    const next = E.analyze(rows,packed.metadata,{inPlace:true});
+    analysis=next; view=null; detail=null; sourcePack=bytes;
+  }
+  function base64Bytes(text) {
+    const decoded=atob(text), bytes=new Uint8Array(decoded.length);
+    for(let i=0;i<decoded.length;i++)bytes[i]=decoded.charCodeAt(i);
+    return bytes;
+  }
+  function bytesBase64(bytes) {
+    let result='';
+    for(let i=0;i<bytes.length;i+=32766)result+=btoa(String.fromCharCode(...bytes.subarray(i,i+32766)));
+    return result;
+  }
+  function decodeFile(buffer) {
+    const bytes=new Uint8Array(buffer);
+    if(bytes[0]===255&&bytes[1]===254)return new TextDecoder('utf-16le').decode(buffer);
+    if(bytes[0]===254&&bytes[1]===255)return new TextDecoder('utf-16be').decode(buffer);
+    const utf=new TextDecoder('utf-8').decode(buffer);
+    return utf.includes('\ufffd')?new TextDecoder('euc-kr').decode(buffer):utf;
+  }
+  async function apiFileText(file,id) {
+    const limit=200*1024*1024;
+    if(!file||typeof file.stream!=='function'||typeof file.slice!=='function')throw new Error('API 수집 파일을 선택해 주세요.');
+    if(file.size>limit)throw new Error('API 파일은 압축 전후 각각 200 MiB 이하여야 합니다. 조회 기간을 나눠 수집해 주세요.');
+    const prefix=new Uint8Array(await file.slice(0,2).arrayBuffer());
+    let stream=file.stream();
+    if(prefix[0]===31&&prefix[1]===139) {
+      if(typeof DecompressionStream==='undefined')throw new Error('이 브라우저에서는 압축 API 자료를 읽을 수 없습니다. 최신 브라우저에서 열어 주세요.');
+      stream=stream.pipeThrough(new DecompressionStream('gzip'));
+    }
+    progress(id,'API 수집 파일의 형식과 크기를 확인하고 있습니다.');
+    const reader=stream.getReader(),decoder=new TextDecoder('utf-8',{fatal:true}),chunks=[];
+    let bytes=0,done=false;
+    try {
+      while(true) {
+        const part=await reader.read();
+        if(part.done){done=true;break;}
+        bytes+=part.value.byteLength;
+        if(bytes>limit)throw new Error('압축을 푼 API 자료가 200 MiB를 넘었습니다. 조회 기간을 나눠 수집해 주세요.');
+        chunks.push(decoder.decode(part.value,{stream:true}));
+      }
+      chunks.push(decoder.decode());
+      return chunks.join('');
+    } finally {
+      if(!done)try{await reader.cancel();}catch(_){}
+      reader.releaseLock();
+    }
+  }
+  function safeCSV(value) {
+    let text=String(value??'');
+    if(/^[\s]*[=+@]/.test(text)||/^[\s]*-[^\d]/.test(text))text="'"+text;
+    return '"'+text.replace(/"/g,'""')+'"';
+  }
+  function rowsCSV(rows,history,conditions) {
+    const columns=['납품요구번호','납품요구변경차수','물품순번','세부품명번호','세부품명','수요기관코드','수요기관','납품요구일자','업체사업자등록번호','업체명','물품식별번호','품목명','납품수량','단위','납품금액','납품증감금액','납품기한','최종납품요구여부'];
+    const extra=Object.entries(conditions||{}), headers=[...columns,...extra.map(x=>x[0]),'원본행번호'];
+    let text='\ufeff'+headers.map(safeCSV).join(',')+'\r\n';
+    text+=rows.map(row=>[...columns.map(c=>row[c]),...extra.map(x=>x[1]),row._line].map(safeCSV).join(',')).join('\r\n');
+    return {text,filename:history?'procurement_change_history.csv':'procurement_detail.csv'};
+  }
+  function detailPage(page=1) {
+    const size=25,pages=Math.max(1,Math.ceil(detail.rows.length/size));
+    const actual=Math.max(1,Math.min(page,pages));
+    return {type:detail.type,item:withoutRows(detail.item),page:actual,pages,totalRows:detail.rows.length,rows:detail.rows.slice((actual-1)*size,actual*size),historyCount:detail.history.length,historyRows:detail.history.slice(0,25)};
+  }
+  async function packCurrent(id) {
+    if(sourcePack)return sourcePack;
+    progress(id,'현재 자료를 HTML 파일에 포함할 수 있도록 압축하고 있습니다.');
+    const columns=Object.keys(analysis.rows[0]).filter(k=>!k.startsWith('_'));
+    const dictionaries=columns.map(()=>[]), lookups=columns.map(()=>new Map()), rows=[];
+    for(const row of analysis.rows) {
+      const values=columns.map((col,i)=>{
+        const value=String(row[col]??''); let index=lookups[i].get(value);
+        if(index===undefined){index=dictionaries[i].length;dictionaries[i].push(value);lookups[i].set(value,index);}
+        return index;
+      });
+      rows.push(values);
+    }
+    const payload={format:'procurement-columnar-v1',columns,dictionaries,rows,lineNumbers:analysis.rows.map(r=>r._line),metadata:analysis.metadata};
+    const raw=new Blob([JSON.stringify(payload)]);
+    sourcePack=typeof CompressionStream==='undefined'?new Uint8Array(await raw.arrayBuffer()):new Uint8Array(await new Response(raw.stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+    return sourcePack;
+  }
+  onmessage=async event=>{
+    const {id,action,...input}=event.data;
+    try {
+      let result;
+      if(action==='loadPack') {
+        let bytes;
+        if(input.base64)bytes=base64Bytes(input.base64);
+        else {progress(id,'선택한 자료를 내려받고 있습니다.');const response=await fetch(input.url);if(!response.ok)throw new Error('자료를 불러오지 못했습니다. HTTP '+response.status);bytes=new Uint8Array(await response.arrayBuffer());}
+        await unpack(bytes,id);result=loadResult(input.ownId);
+      } else if(action==='loadCSV') {
+        progress(id,'CSV를 읽고 있습니다. 대용량 파일은 시간이 걸릴 수 있습니다.');
+        const parsed=E.parseText(decodeFile(await input.file.arrayBuffer()));
+        if(parsed.rawRows.some(row=>String(row['자료유형']||'').trim()==='API 수집'))throw new Error('API에서 내보낸 분석 결과 CSV입니다. 수집 완료 .api.json.gz 또는 저장한 HTML을 사용해 주세요.');
+        parsed.metadata.filename=input.file.name;
+        progress(id,'전체 품목의 변경 내역과 최종 기록을 정리하고 있습니다.');
+        const next=E.analyze(parsed.rawRows,parsed.metadata,{inPlace:true});
+        analysis=next;view=null;detail=null;sourcePack=null;result=loadResult(input.ownId);
+      } else if(action==='loadApiFile') {
+        if(!globalThis.ProcurementApiImport)throw new Error('API 파일 읽기 기능을 불러오지 못했습니다. 화면을 새로 열어 주세요.');
+        let text=await apiFileText(input.file,id),payload;
+        try{payload=JSON.parse(text.replace(/^\ufeff/,''));}
+        catch(_){throw new Error('API 수집 파일의 JSON 형식이 올바르지 않습니다.');}
+        text=null;
+        progress(id,'수집 완료 여부·조회 구간·필수 응답 항목을 검증하고 있습니다.');
+        const prepared=globalThis.ProcurementApiImport.prepare(payload);
+        payload=null;
+        prepared.metadata.filename=input.file.name||'procurement-api.json.gz';
+        progress(id,'API 접수일과 품목별 금액으로 변경 이력을 정리하고 있습니다.');
+        const next=E.analyze(prepared.rawRows,prepared.metadata,{inPlace:true});
+        analysis=next;view=null;detail=null;sourcePack=null;result=loadResult(input.ownId);
+      } else if(action==='view') {
+        if(!analysis)throw new Error('먼저 자료를 불러와 주세요.');
+        view=E.buildView(analysis,input.filters);
+        result={rankings:view.rankings.map(withoutRows),institutions:view.institutions.map(withoutRows),monthly:view.monthly,summary:view.summary,regions:view.regions,supplierOptions:view.supplierOptions,ownStats:ownStats(input.filters.ownId)};
+      } else if(action==='ownStats')result=ownStats(input.ownId);
+      else if(action==='detail') {
+        if(!view)throw new Error('먼저 분석 범위를 선택해 주세요.');
+        const item=(input.type==='institution'?view.institutions:view.rankings).find(r=>r.id===input.key);
+        if(!item)throw new Error('선택한 조건에서 상세 내역을 찾지 못했습니다.');
+        const rows=[...item.rows].sort((a,b)=>String(b['납품요구일자']).localeCompare(String(a['납품요구일자']))||String(a['납품요구번호']).localeCompare(String(b['납품요구번호']))||Number(a['물품순번'])-Number(b['물품순번']));
+        const keys=new Set(rows.map(keyOf));
+        const history=analysis.rows.filter(row=>keys.has(keyOf(row))).sort((a,b)=>String(b['납품요구일자']).localeCompare(String(a['납품요구일자']))||String(a['납품요구번호']).localeCompare(String(b['납품요구번호']))||Number(a['납품요구변경차수'])-Number(b['납품요구변경차수']));
+        detail={type:input.type,item,rows,history};result=detailPage(1);
+      } else if(action==='detailPage')result=detailPage(input.page);
+      else if(action==='detailCSV'){if(!detail)throw new Error('내려받을 상세 내역이 없습니다.');result=rowsCSV(input.history?detail.history:detail.rows,input.history,input.conditions);}
+      else if(action==='package'){const bytes=await packCurrent(id);result={base64:bytesBase64(bytes),metadata:analysis.metadata};}
+      else throw new Error('알 수 없는 작업입니다.');
+      postMessage({id,result});
+    } catch(error){postMessage({id,error:error.message||String(error)});}
+  };
+})();
+</script>
+<script id="slicer-source">(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const label = date => String(date || '').replace(/-/g, '.');
+  const short = name => String(name || '').replace(/주식회사\s*/g, '').replace(/\(주\)/g, '').trim();
+  const monthEnd = month => new Date(Date.UTC(Number(month.slice(0, 4)), Number(month.slice(5, 7)), 0)).toISOString().slice(0, 10);
+  function monthRange(metadata, month) {
+    const anchor = metadata.queryEnd || metadata.observedEnd;
+    const to = anchor && anchor.slice(0, 7) === month ? anchor : monthEnd(month);
+    return {from: month + '-01', to};
+  }
+  function monthList(metadata, from, to) {
+    const first = [metadata.queryStart, metadata.observedStart, from].filter(Boolean).sort()[0];
+    const last = [metadata.queryEnd, metadata.observedEnd, to].filter(Boolean).sort().pop();
+    if (!first || !last) return [];
+    const a = new Date(first.slice(0, 7) + '-01T00:00:00Z'), b = new Date(last.slice(0, 7) + '-01T00:00:00Z');
+    const months = [];
+    while (a <= b) { months.push(a.toISOString().slice(0, 7)); a.setUTCMonth(a.getUTCMonth() + 1); if (months.length > 2400) break; }
+    return months.slice(-24);
+  }
+  function render(context) {
+    const {analysis, view, ownId, ownName, supplierIds, periodPreset, from, to, region, companyMulti} = context;
+    if (!analysis) return;
+    const metadata = analysis.metadata;
+    $('period-anchor').textContent = '자료 기준일 ' + label(metadata.queryEnd || metadata.observedEnd);
+    document.querySelectorAll('[data-period]').forEach(button => {
+      const active = button.dataset.period === periodPreset;
+      button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active));
+    });
+    $('month-buttons').innerHTML = monthList(metadata, from, to).map(month => {
+      const range = monthRange(metadata, month);
+      const outside = !metadata.queryStart || !metadata.queryEnd || month < metadata.queryStart.slice(0, 7) || month > metadata.queryEnd.slice(0, 7);
+      const active = periodPreset === 'month:' + month;
+      return `<button class="slicer-button month-button ${active ? 'active' : ''} ${outside ? 'outside' : ''}" data-month="${month}" aria-pressed="${active}" title="${label(range.from)} ~ ${label(range.to)}${outside ? ' · 원본 조회범위 밖' : ''}">${month.slice(2, 4)}년 ${Number(month.slice(5))}월${outside ? '<small>조회범위 밖</small>' : ''}</button>`;
+    }).join('');
+    const options = view?.supplierOptions || [];
+    const ids = [...new Set([ownId, ...supplierIds, ...options.slice(0, 5).map(s => s.id)])];
+    const lookup = new Map(analysis.catalogs.suppliers.map(s => [s.id, s]));
+    $('supplier-buttons').innerHTML = `<button class="slicer-button ${supplierIds.length ? '' : 'active'}" data-supplier="all" aria-pressed="${!supplierIds.length}">전체 업체</button>` + ids.map(id => {
+      const supplier = lookup.get(id), name = supplier?.name || (id === ownId ? ownName : id), active = supplierIds.includes(id);
+      return `<button class="slicer-button company-slicer ${active ? 'active' : ''}" data-supplier="${esc(id)}" aria-pressed="${active}" title="${esc(name)} · ${esc(id)}">${esc(short(name))}${id === ownId ? '<small>기준업체</small>' : ''}</button>`;
+    }).join('');
+    $('company-multi').checked = companyMulti;
+    const companies = supplierIds.length ? supplierIds.map(id => lookup.get(id)?.name || (id === ownId ? ownName : id)).join(' + ') : '전체 업체';
+    const period = from || to ? `${label(from) || '시작 제한 없음'} ~ ${label(to) || '종료 제한 없음'}` : '파일 전체 기간';
+    $('active-filters').innerHTML = `<span><b>기간</b> ${esc(period)}</span><span><b>실적 업체</b> ${esc(companies)}</span><span><b>지역</b> ${esc(region === '전체' ? '전국' : region)}</span>`;
+    const coverage = view?.summary.coverage;
+    const outside = coverage && coverage.status !== 'full';
+    $('period-coverage').classList.toggle('limited', !!outside);
+    $('period-coverage').textContent = outside ? coverage.message + ' 조회범위 밖의 월을 0원 실적으로 해석하지 마세요.' : '선택한 기간의 파일 내 기록을 집계합니다. 최근 3개월은 자료 기준월을 포함하며, 직전 3개월은 기준월을 제외한 완료된 달입니다.';
+    $('supplier-help').textContent = '버튼을 누르면 해당 업체의 실적만 표시합니다. 여러 업체를 비교하려면 복수 선택을 켜세요. 금액 비중과 시장 순위는 전체 공급업체 기준을 유지합니다.';
+  }
+  globalThis.ProcurementSlicers = {render, monthRange};
+})();
+</script>
+<script id="app-source">(function () {
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const integer=n=>Number(n||0).toLocaleString('ko-KR');
+ const money=n=>integer(n)+'원';
+ const pct=n=>Number(n)>0&&Number(n)<.01?'<0.01%':Number(n||0).toFixed(2)+'%';
+ const iso=s=>/^\d{8}$/.test(String(s))?String(s).slice(0,4)+'-'+String(s).slice(4,6)+'-'+String(s).slice(6,8):String(s||'');
+ const dateLabel=s=>iso(s).replace(/-/g,'.');
+ const shortName=s=>String(s||'').replace(/주식회사\s*/g,'').replace(/\(주\)/g,'').trim();
+ const statusText=s=>({candidate:'기준업체 이력 미확인',own:'기준업체 거래',both:'기준·타사 공통'}[s]||'확인 필요');
+ const config=JSON.parse($('embedded-data').textContent);
+ const state={analysis:null,view:null,ownStats:null,tab:'catalog',commodity:'',ownId:'1248167679',ownName:'옵티시스 주식회사',groupBy:'supplier',supplierIds:[],periodPreset:'all',companyMulti:false,companyMode:'own',trendMode:'final',pages:{catalog:1,ranking:1,lead:1,company:1},dataset:null,detail:null,busy:false,valid:true,refreshId:0};
+ const titles={catalog:['어떤 품목을 분석할까요?','품목을 클릭하면 해당 시장의 업체 순위와 영업 후보기관을 확인할 수 있습니다.'],overview:['공급 현황에서 영업 기회를 찾습니다.','선택 품목의 조달 납품요구금액과 기준업체의 공급 현황을 비교합니다.'],rankings:['업체별 공급 규모를 비교합니다.','업체를 누르면 거래기관과 품목별 근거 내역을 확인할 수 있습니다.'],leads:['선택 품목의 영업 후보기관','기준업체의 해당 품목 거래 이력과 다른 품목의 거래관계를 함께 확인하세요.'],method:['숫자의 출처와 계산 기준','자료의 조회 범위, 변경 내역 처리 방식과 분석의 한계를 확인하세요.']};
+ const workerURL=URL.createObjectURL(new Blob([$('engine-source').textContent,'\n',$('api-import-source').textContent,'\n',$('worker-source').textContent],{type:'text/javascript'}));
+ const worker=new Worker(workerURL);URL.revokeObjectURL(workerURL);
+ let requestId=0;const jobs=new Map();
+ worker.onmessage=event=>{const m=event.data;if(m.progress){$('loading-detail').textContent=m.progress;return;}const job=jobs.get(m.id);if(!job)return;jobs.delete(m.id);m.error?job.reject(new Error(m.error)):job.resolve(m.result);};
+ worker.onerror=event=>{const error=new Error(event.message||'분석 작업을 실행하지 못했습니다. 페이지를 새로 열어 주세요.');for(const job of jobs.values())job.reject(error);jobs.clear();busy(false);notify(error.message,true);};
+ function rpc(action,input={}){return new Promise((resolve,reject)=>{const id=++requestId;jobs.set(id,{resolve,reject});worker.postMessage({id,action,...input});});}
+ function busy(value,title='분석 범위를 계산하고 있습니다'){state.busy=value;document.body.classList.toggle('is-loading',value);$('loading').hidden=!value;$('loading-title').textContent=title;if(value)$('loading-detail').textContent='선택한 자료와 조건을 반영하고 있습니다.';$('dataset-select').disabled=value;}
+ function setViewValid(value){state.valid=value;['export-results','export-leads','export-monthly','detail-export'].forEach(id=>$(id).disabled=!value);}
+ function notify(text,error=false){$('message').textContent=text;$('message').className=error?'message':'message success';$('message').hidden=false;}
+ function toast(text){$('toast').textContent=text;$('toast').hidden=false;setTimeout(()=>$('toast').hidden=true,3500);}
+ function amountParts(n){const value=Number(n||0),abs=Math.abs(value);if(abs>=1e12)return[(value/1e12).toLocaleString('ko-KR',{maximumFractionDigits:2,minimumFractionDigits:2}),'조 원'];if(abs>=1e8)return[(value/1e8).toLocaleString('ko-KR',{maximumFractionDigits:2,minimumFractionDigits:2}),'억 원'];if(abs>=1e4)return[(value/1e4).toLocaleString('ko-KR',{maximumFractionDigits:1}),'만 원'];return[integer(value),'원'];}
+ function compact(n){return amountParts(n).join('');}
+ function isApi(){return state.analysis?.metadata.sourceKind==='procurement-api';}
+ function sourceDateLabel(){return isApi()?'납품요구접수일자':'납품요구일자';}
+ function sourceAmountLabel(){return isApi()?'API 품목금액':'납품금액';}
+ function sourceFlowLabel(){return isApi()?'API 품목별 증감금액':'품목별 납품증감금액';}
+ function currentCommodity(){return state.analysis?.catalogs.commodities.find(c=>c.id===state.commodity);}
+ function commodityName(){const c=currentCommodity();return c?(c.names?.length>1?c.names.join(' / '):c.name):'불러온 전체 품목';}
+ function filters(){return{commodity:state.commodity,ownId:state.ownId,groupBy:state.groupBy,supplierIds:state.supplierIds,from:$('date-from').value,to:$('date-to').value,region:$('region-select').value};}
+ function clearSearches(){['ranking-search','lead-search'].forEach(id=>$(id).value='');state.pages.ranking=1;state.pages.lead=1;state.detail=null;if($('detail-dialog').open)$('detail-dialog').close();}
+ function fillDatasetOptions(){$('dataset-select').innerHTML=config.datasets.map(d=>`<option value="${esc(d.id)}">${esc(d.label)}</option>`).join('');}
+ async function loadDataset(entry){
+   if(!entry)return;busy(true,'선택한 자료를 불러오고 있습니다');$('message').hidden=true;
+   try{const result=await rpc('loadPack',config.embeddedPacked?{base64:config.embeddedPacked,ownId:state.ownId}:{url:new URL(entry.path,location.href).href,ownId:state.ownId});state.dataset=entry;finishLoad(result);$('dataset-select').value=entry.id;await setTab('catalog',false);}
+   catch(error){notify(error.message,true);if(state.dataset)$('dataset-select').value=state.dataset.id;}
+   finally{busy(false);}
+ }
+ function finishLoad(result){
+   state.analysis=result;state.ownStats=result.ownStats;state.view=null;state.commodity='';state.groupBy='supplier';state.supplierIds=[];state.periodPreset='all';state.companyMulti=false;state.trendMode='final';state.pages={catalog:1,ranking:1,lead:1,company:1};setViewValid(true);state.detail=null;
+   state.ownName=result.catalogs.suppliers.find(x=>x.id===state.ownId)?.name||state.ownName;
+   const firstDate=[result.metadata.queryStart,result.metadata.observedStart].filter(Boolean).sort()[0]||'',lastDate=[result.metadata.queryEnd,result.metadata.observedEnd].filter(Boolean).sort().pop()||'';
+   $('date-from').value='';$('date-to').value='';$('date-from').min='';$('date-to').min='';$('date-from').max=lastDate;$('date-to').max=lastDate;
+   $('region-select').innerHTML='<option value="전체">전국</option>';
+   $('catalog-search').value='';$('catalog-own').checked=false;clearSearches();$('lead-status').value='candidate';$('ranking-search').value='';
+   $('source-range').textContent=(dateLabel(result.metadata.queryStart)||'미기재')+' ~ '+(dateLabel(result.metadata.queryEnd)||'미기재');
+   $('export-date').textContent=isApi()?'API 수집 '+new Date(result.metadata.collectedAt).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}):'출력일 '+(dateLabel(result.metadata.exportDate)||'미기재');
+   $('footer-source').textContent='출처: '+result.metadata.filename;
+   updateScope();
+ }
+ function updateScope(){
+   if(!state.analysis)return;
+   const s=state.analysis.summary,m=state.analysis.metadata;
+   $('selected-commodity').textContent=commodityName();$('sidebar-commodity').textContent=commodityName();$('sidebar-code').textContent=state.commodity||integer(s.observedCommodities||state.analysis.catalogs.commodities.length)+'개 관측 품목';$('breadcrumb-scope').textContent=state.commodity?commodityName():'전체 품목';$('selected-company').textContent=state.ownName;
+   const first=`${integer(s.rawRows)}행 · ${integer(s.observedCommodities||state.analysis.catalogs.commodities.length)}개 품목 · ${integer(s.observedSuppliers||state.analysis.catalogs.suppliers.length)}개 공급업체가 등장하는 자료입니다.`;
+   const dates=(s.outsideQueryRows||m.outsideQueryRows)?` 조회조건 밖의 납품요구일자 ${integer(s.outsideQueryRows||m.outsideQueryRows)}행도 보존했습니다. 날짜를 비우면 파일 전체를 집계합니다.`:' 날짜를 비우면 파일 전체를 집계합니다.';
+   $('coverage-note').textContent=first+dates+' 모든 등록업체의 명부나 기업 전체 매출을 뜻하지 않습니다.';
+   const sourceNote=$('api-source-note');sourceNote.hidden=!isApi();
+   if(isApi())sourceNote.textContent='API 수집 자료 · 날짜 기준: 납품요구접수일자 · 금액 기준: 품목금액(prdctAmt), 품목별 증감(incdecAmt). 세부품명 검색: '+(m.filters?.dtilPrdctClsfcNoNm||'제한 없음')+'. 기존 CSV와는 별도 자료이며, 금액·날짜의 동일성은 실제 기록 대조가 필요합니다.';
+   document.querySelector('label[for="date-from"]').textContent=(isApi()?'접수일':'기록일')+' 시작 · 비우면 전체';
+   document.querySelector('label[for="date-to"]').textContent=(isApi()?'접수일':'기록일')+' 종료 · 비우면 전체';
+ }
+ async function refresh(){
+   if(!state.analysis)return;
+   const f=filters();if(f.from&&f.to&&f.from>f.to){setViewValid(false);notify('시작일은 종료일보다 빠르거나 같아야 합니다. 결과를 갱신하지 않았으므로 날짜를 확인해 주세요.',true);return;}
+   setViewValid(false);$('message').hidden=true;
+   const id=++state.refreshId;busy(true);
+   try{const view=await rpc('view',{filters:f});if(id!==state.refreshId)return;state.view=view;setViewValid(true);state.ownStats=view.ownStats;state.view.candidates=view.institutions.filter(r=>r.ownStatus==='candidate');
+     const selected=$('region-select').value;$('region-select').innerHTML='<option value="전체">전국</option>'+view.regions.filter(r=>r!=='전체').map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join('');$('region-select').value=[...$('region-select').options].some(o=>o.value===selected)?selected:'전체';
+     updateScope();renderActive();
+   }catch(error){if(id===state.refreshId){setViewValid(false);notify('분석을 갱신하지 못했습니다. '+error.message,true);}}finally{if(id===state.refreshId)busy(false);}
+ }
+ async function setTab(tab,calculate=true){
+   if(!titles[tab])return;state.tab=tab;
+   document.querySelectorAll('.content-panel').forEach(el=>el.hidden=el.id!=='view-'+tab);document.querySelectorAll('[data-nav]').forEach(el=>el.classList.toggle('active',el.dataset.nav===tab));
+   $('page-title').textContent=titles[tab][0];$('page-description').textContent=titles[tab][1];$('analysis-filters').hidden=tab==='catalog'||tab==='method';$('slicer-panel').hidden=tab==='catalog'||tab==='method';
+   history.replaceState(null,'','#'+tab);window.scrollTo({top:0,behavior:'instant'});
+   if(!state.analysis)return;
+   if(tab==='catalog'||tab==='method')renderActive();else if(calculate)await refresh();else if(state.view)renderActive();
+ }
+ function renderSlicers(){if(!state.analysis)return;globalThis.ProcurementSlicers.render({analysis:state.analysis,view:state.view,ownId:state.ownId,ownName:state.ownName,supplierIds:state.supplierIds,periodPreset:state.periodPreset,companyMulti:state.companyMulti,from:$('date-from').value,to:$('date-to').value,region:$('region-select').value});}
+ function renderActive(){
+   renderMetrics();
+   if(state.tab==='catalog')renderCatalog();
+   if(state.tab==='overview'){
+     renderRankChart();renderTrend();const selected=state.supplierIds.length>0;
+     $('lead-preview-title').textContent=selected?'선택 업체의 거래 수요기관':'먼저 확인할 영업 후보기관';
+     $('lead-preview-description').textContent=selected?'기간·품목·업체 필터가 반영된 최종금액순':'선택 품목에서 기준업체 공급 이력 미확인 · 선택 조건의 금액순';
+     $('lead-preview').innerHTML=institutionTable((selected?state.view.institutions:state.view.candidates).slice(0,5),true);
+   }
+   if(state.tab==='rankings')renderRankTable();if(state.tab==='leads')renderLeads();if(state.tab==='method')renderMethod();
+   if(state.tab!=='catalog'&&state.tab!=='method')renderSlicers();
+   document.querySelectorAll('[data-group]').forEach(b=>b.classList.toggle('active',b.dataset.group===state.groupBy));
+ }
+ async function applyPeriod(kind){const range=globalThis.ProcurementEngine.periodRange(state.analysis.metadata,kind);state.periodPreset=kind;$('date-from').value=range.from;$('date-to').value=range.to;clearSearches();await refresh();}
+ async function applyMonth(month){const range=globalThis.ProcurementSlicers.monthRange(state.analysis.metadata,month);state.periodPreset='month:'+month;$('date-from').value=range.from;$('date-to').value=range.to;clearSearches();await refresh();}
+ async function applySupplier(id){
+   if(id==='all')state.supplierIds=[];
+   else if(state.companyMulti)state.supplierIds=state.supplierIds.includes(id)?state.supplierIds.filter(x=>x!==id):[...state.supplierIds,id];
+   else state.supplierIds=state.supplierIds.length===1&&state.supplierIds[0]===id?[]:[id];
+   clearSearches();$('lead-status').value=state.supplierIds.length?'all':'candidate';
+   if($('company-dialog').open)$('company-dialog').close();await refresh();
+ }
+ function showCompanyPicker(mode){if(state.busy||!state.analysis)return;state.companyMode=mode;const filtering=mode==='filter';$('company-title').textContent=filtering?'실적을 표시할 업체 선택':'분석 기준업체 선택';$('company-eyebrow').textContent=filtering?'표와 그래프에 적용할 회사':'영업 레이더의 비교 기준';$('company-picker-note').textContent=filtering?'선택하면 이 업체의 실적만 표와 그래프에 표시합니다. 복수 선택을 켠 경우 기존 선택에 추가합니다.':'파일에 등장한 공급업체 중에서 선택합니다. 기준업체를 바꾸면 비교 금액과 영업 후보기관이 다시 계산됩니다.';$('company-search').value='';state.pages.company=1;renderCompanyPicker();$('company-dialog').showModal();$('company-search').focus();}
+
+ function metric(label,value,unit,note,accent='',exact=''){return`<article class="metric ${accent}"${exact?` title="${esc(exact)}"`:''}><div class="metric-label">${esc(label)}</div><div class="metric-value">${value}<small>${unit}</small></div><div class="metric-sub">${note}</div></article>`;}
+ function renderMetrics(){
+   if(!state.analysis)return;
+   const all=state.analysis.summary,own=state.ownStats;
+   if(state.tab==='catalog'||state.tab==='method'){
+     const amount=amountParts(all.finalAmount);
+     $('metrics').innerHTML=metric('자료 전체 최종 유효금액',amount[0],amount[1],integer(all.activeOrders)+'개 납품요구','',money(all.finalAmount))+
+       metric('조회된 세부품명',integer(all.observedCommodities||state.analysis.catalogs.commodities.length),'개','양수 최종금액 '+integer(all.activeCommodities)+'개')+
+       metric('조회된 공급업체',integer(all.observedSuppliers||state.analysis.catalogs.suppliers.length),'개','양수 최종금액 '+integer(all.activeSuppliers)+'개')+
+       metric('기준업체 거래 품목',integer(own.commodityCount),'개',esc(shortName(state.ownName))+' · '+compact(own.amount),'accent',money(own.amount));
+     return;
+   }
+   if(!state.view)return;
+   const s=state.view.summary,amount=amountParts(s.amount),ownAmount=amountParts(s.ownAmount),cross=state.view.candidates.filter(x=>x.crossSell).length,filtered=state.supplierIds.length>0;
+   $('metrics').innerHTML=metric('선택 범위 최종 유효금액',amount[0],amount[1],integer(s.orders)+'개 납품요구','',money(s.amount))+
+      (filtered?metric('선택 업체의 금액 비중',pct(s.marketAmount?s.amount/s.marketAmount*100:0),'','같은 품목·기간·지역의 전체 업체 대비','accent'):metric(shortName(state.ownName)+' 금액',ownAmount[0],ownAmount[1],'선택 범위 금액 비중 <strong>'+pct(s.ownShare)+'</strong>','accent',money(s.ownAmount)))+
+      metric('공급업체 / 수요기관',integer(s.suppliers)+' <small>/</small> '+integer(s.institutions),'개','양수 최종금액 기준')+
+      metric('영업 후보기관',integer(state.view.candidates.length),'개','다른 품목 거래 있음 '+integer(cross)+'개','accent');
+ }
+ function catalogItems(){const q=$('catalog-search').value.trim().toLowerCase();let list=state.analysis.catalogs.commodities.filter(c=>!q||[c.id,c.name,...(c.names||[])].join(' ').toLowerCase().includes(q));if($('catalog-own').checked)list=list.filter(c=>(state.ownStats.amounts[c.id]||0)>0);const sort=$('catalog-sort').value;return[...list].sort((a,b)=>sort==='name'?a.name.localeCompare(b.name,'ko'):sort==='suppliers'?b.suppliers-a.suppliers||b.amount-a.amount:b.amount-a.amount);}
+ function pagination(kind,list,size=25){const count=Math.max(1,Math.ceil(list.length/size));state.pages[kind]=Math.max(1,Math.min(state.pages[kind],count));$(kind+'-page').textContent=state.pages[kind]+' / '+integer(count);$(kind+'-prev').disabled=state.pages[kind]===1;$(kind+'-next').disabled=state.pages[kind]===count;return list.slice((state.pages[kind]-1)*size,state.pages[kind]*size);}
+ function renderCatalog(){const list=catalogItems();$('catalog-count').textContent=integer(list.length)+'개 품목';const rows=pagination('catalog',list);
+   $('catalog-table').innerHTML=rows.length?`<table><thead><tr><th>세부품명 / 코드</th><th class="num">최종 유효금액</th><th class="num">공급업체</th><th class="num">수요기관</th><th class="num">기준업체 금액</th></tr></thead><tbody>${rows.map(c=>`<tr class="${c.id===state.commodity?'highlight':''}"><td><button class="name-button" data-commodity="${esc(c.id)}">${esc(c.name)}</button><span class="cell-sub">${esc(c.id)}${c.names?.length>1?' · 원문 명칭: '+esc(c.names.join(' / ')):''}</span></td><td class="num" title="${money(c.amount)}"><strong>${compact(c.amount)}</strong></td><td class="num">${integer(c.suppliers)}개</td><td class="num">${integer(c.institutions)}개</td><td class="num catalog-own-amount" title="${money(state.ownStats.amounts[c.id]||0)}">${compact(state.ownStats.amounts[c.id]||0)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">검색 조건에 맞는 품목이 없습니다. 품목명 또는 코드를 바꿔 보세요.</div>';
+ }
+ async function selectCommodity(id){if(state.commodity!==id){state.commodity=id;clearSearches();state.groupBy='supplier';}updateScope();await setTab('overview');}
+ function renderRankChart(){const ranks=state.view.rankings,top=ranks.slice(0,8),max=Math.max(1,...top.map(r=>r.amount)),criterion=state.groupBy==='supplier'?'공급업체':'품목명 표기';$('rank-chart-note').textContent=criterion+'별 최종 유효금액 · '+(state.supplierIds.length?'선택 업체만 표시':'상위 8개');
+   const rank=state.view.summary.marketOwnRank??state.view.summary.ownRank??state.view.summary.rank;
+   $('rank-callout').innerHTML=state.supplierIds.length?`선택한 ${integer(state.supplierIds.length)}개 업체의 실적입니다. 순위와 비중은 같은 품목·기간·지역의 전체 공급업체 기준입니다.`:state.groupBy==='brand'?'품목명 표기는 참고 정보입니다. 기준업체가 취급한 표기를 그 업체 소유의 브랜드로 보지 않습니다.':rank?`${esc(shortName(state.ownName))}의 공급업체 순위는 <strong>${integer(rank)}위</strong>입니다.`:`선택 조건에서 ${esc(shortName(state.ownName))}의 양수 최종금액이 확인되지 않습니다.`;
+   $('rank-chart').innerHTML=top.length?top.map(r=>`<button class="bar-row ${r.isOwn?'own':''}" data-detail-type="rank" data-detail-id="${esc(r.id)}" title="${esc(r.name)}: ${money(r.amount)}"><span class="bar-label">${esc(shortName(r.name))}</span><span class="bar-track"><span class="bar-fill" style="display:block;width:${Math.max(.8,r.amount/max*100)}%"></span></span><span class="bar-amount">${compact(r.amount)}</span></button>`).join(''):'<div class="empty">선택 조건에 해당하는 데이터가 없습니다.</div>';
+ }
+ function renderTrend(){
+   const monthly=state.view.monthly,final=state.trendMode==='final',key=final?'finalAmount':'amount',ownKey=final?'ownFinalAmount':'ownAmount',countKey=final?'finalRecordCount':'recordCount',filtered=state.supplierIds.length>0;
+   const amountLabel=final?'최종 유효금액':'품목별 순증감금액';
+   $('flow-amount').textContent=compact(final?state.view.summary.amount:state.view.summary.flowAmount);$('trend-own-name').textContent=shortName(state.ownName);
+   $('trend-total-label').textContent='선택 범위 '+(final?'최종금액':'순증감');$('trend-selection-name').textContent=filtered?'선택 업체 합계':'전체 공급업체';$('trend-own-legend').hidden=filtered;
+   document.querySelectorAll('[data-trend]').forEach(button=>{const active=button.dataset.trend===state.trendMode;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});
+   const coverageLabel=m=>({full:'조회범위 내',partial:'일부 기간',outside:'조회범위 밖',unknown:'범위 미확인'}[m.coverage]||'범위 미확인');
+   $('monthly-table').innerHTML=monthly.length?`<table><thead><tr><th>월</th><th class="num">최종금액</th><th class="num">순증감</th><th>자료 범위</th></tr></thead><tbody>${monthly.map(m=>`<tr><td>${m.month}</td><td class="num">${m.finalRecordCount?money(m.finalAmount):'기록 없음'}</td><td class="num">${m.recordCount?money(m.amount):'기록 없음'}</td><td>${coverageLabel(m)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">표시할 기록이 없습니다.</div>';
+   if(!monthly.length||!monthly.some(m=>m[countKey]>0)){$('trend-unit').textContent=amountLabel;$('trend-chart').innerHTML='<div class="empty">선택한 조건에 해당하는 기록이 없습니다.</div>';return;}
+   const values=monthly.flatMap(m=>filtered?[m[key]||0]:[m[key]||0,m[ownKey]||0]),maxAbs=Math.max(1,...values.map(Math.abs)),unit=maxAbs>=1e9?1e8:1e6;
+   $('trend-unit').textContent=amountLabel+' · 단위: '+(unit===1e8?'억 원':'백만 원');
+   const scaled=values.map(v=>v/unit),min=Math.min(0,...scaled),max=Math.max(1,...scaled),rough=(max-min)/4,exp=10**Math.floor(Math.log10(rough)),step=[1,2,5,10].find(v=>v*exp>=rough)*exp,low=Math.floor(min/step)*step,high=Math.ceil(max/step)*step;
+   const width=600,height=300,pad={l:72,r:28,t:24,b:62},x=i=>pad.l+(monthly.length===1?(width-pad.l-pad.r)/2:i/(monthly.length-1)*(width-pad.l-pad.r)),y=v=>height-pad.b-(v-low)/(high-low||1)*(height-pad.t-pad.b);
+   let grid='';for(let v=low;v<=high+step/10;v+=step)grid+=`<line x1="${pad.l}" x2="${width-pad.r}" y1="${y(v)}" y2="${y(v)}" stroke="#e5ebf2"/><text x="${pad.l-10}" y="${y(v)+4}" text-anchor="end" fill="#71839b">${v.toLocaleString('ko-KR',{maximumFractionDigits:1})}</text>`;
+   const path=field=>{let d='',connected=false;monthly.forEach((m,i)=>{if(!m[countKey]){connected=false;return;}d+=(connected?' L':' M')+x(i)+','+y((m[field]||0)/unit);connected=true;});return d;};
+   const circles=monthly.map((m,i)=>!m[countKey]?'':`<circle cx="${x(i)}" cy="${y((m[key]||0)/unit)}" r="4.5" fill="#fff" stroke="#4b77cb" stroke-width="2"><title>${m.month} ${filtered?'선택 업체':'전체 업체'} ${money(m[key])} · ${coverageLabel(m)}</title></circle>${filtered?'':`<circle cx="${x(i)}" cy="${y((m[ownKey]||0)/unit)}" r="3" fill="#009a95"><title>${m.month} 기준업체 ${money(m[ownKey])}</title></circle>`}`).join('');
+   const interval=Math.max(1,Math.ceil(monthly.length/12)),labels=monthly.map((m,i)=>i%interval!==0&&i!==monthly.length-1?'':`<text x="${x(i)}" y="${height-33}" text-anchor="middle" fill="#526a89">${monthly.length>12?m.month.slice(2):Number(m.month.slice(5))+'월'}</text>${m.coverage==='outside'?`<text x="${x(i)}" y="${height-12}" text-anchor="middle" fill="#9b6a25">범위 밖</text>`:!m[countKey]?`<text x="${x(i)}" y="${height-12}" text-anchor="middle" fill="#8293a8">기록 없음</text>`:''}`).join('');
+   $('trend-chart').innerHTML=`<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${amountLabel}. ${monthly.map(m=>m.month+' '+(m[countKey]?money(m[key]):'기록 없음')+' '+coverageLabel(m)).join(', ')}">${grid}<path d="${path(key)}" fill="none" stroke="#4b77cb" stroke-width="2.5"/>${filtered?'':`<path d="${path(ownKey)}" fill="none" stroke="#009a95" stroke-width="2.5"/>`}${circles}${labels}</svg>`;
+ }
+
+ function rankItems(){const q=$('ranking-search').value.trim().toLowerCase();return state.view.rankings.filter(r=>!q||[r.name,r.id].join(' ').toLowerCase().includes(q));}
+ function renderRankTable(){const list=rankItems();$('ranking-count').textContent=integer(list.length)+'개 '+(state.groupBy==='supplier'?'공급업체':'품목명 표기');const rows=pagination('ranking',list);
+   $('ranking-table').innerHTML=rows.length?`<table><thead><tr><th>순위</th><th>${state.groupBy==='supplier'?'공급업체':'품목명 표기'}</th><th class="num">최종 유효금액</th><th class="num">금액 비중</th><th class="num">납품요구</th><th class="num">수요기관</th><th class="num">${state.groupBy==='supplier'?'품목 수':'공급업체 수'}</th></tr></thead><tbody>${rows.map(r=>`<tr class="${r.isOwn?'highlight':''}"><td class="rank-num">${integer(r.rank)}</td><td><button class="name-button" data-detail-type="rank" data-detail-id="${esc(r.id)}">${esc(r.name)}</button>${r.isOwn?' <span class="tag teal">기준업체</span>':''}${state.groupBy==='brand'&&r.carriesBrand?' <span class="tag gray">기준업체 취급 표기</span>':''}${state.groupBy==='supplier'?'<span class="cell-sub">'+esc(r.id)+'</span>':''}</td><td class="num"><strong>${money(r.amount)}</strong></td><td class="num">${pct(r.share)}</td><td class="num">${integer(r.orders)}건</td><td class="num">${integer(r.institutions)}개</td><td class="num">${integer(state.groupBy==='supplier'?r.productCount:r.supplierNames.length)}개</td></tr>`).join('')}</tbody></table>`:'<div class="empty">검색 조건에 해당하는 결과가 없습니다.</div>';
+ }
+ function institutionTable(items,preview=false){if(!items.length)return'<div class="empty">선택 조건에 해당하는 기관이 없습니다.</div>';return`<table><thead><tr><th>수요기관</th><th>공급업체</th><th class="num">최종 유효금액</th><th class="num">요구 건수</th>${preview?'':'<th>최근 기록일</th><th>거래 이력</th>'}</tr></thead><tbody>${items.map(r=>`<tr><td><button class="name-button" data-detail-type="institution" data-detail-id="${esc(r.id)}">${esc(r.name)}</button><span class="cell-sub">${esc(r.region)}${r.crossSell?' · <span class="tag cross">다른 품목 거래 있음</span>':''}</span></td><td>${esc(r.supplierNames.map(shortName).slice(0,2).join(', '))}${r.supplierNames.length>2?' 외 '+(r.supplierNames.length-2)+'개사':''}</td><td class="num" title="${money(r.amount)}"><strong>${compact(r.amount)}</strong></td><td class="num">${integer(r.orders)}건</td>${preview?'':`<td style="white-space:nowrap">${dateLabel(r.lastDate)}</td><td><span class="tag ${r.ownStatus==='candidate'?'':r.ownStatus==='both'?'amber':'teal'}">${statusText(r.ownStatus)}</span></td>`}</tr>`).join('')}</tbody></table>`;}
+ function leadItems(){const q=$('lead-search').value.trim().toLowerCase(),status=$('lead-status').value,sort=$('lead-sort').value;let rows=state.view.institutions.filter(r=>status==='all'||(status==='own'?r.ownStatus!=='candidate':status==='cross'?r.crossSell:r.ownStatus===status));if(q)rows=rows.filter(r=>[r.name,r.region,...r.supplierNames,...r.brandNames].join(' ').toLowerCase().includes(q));return[...rows].sort((a,b)=>sort==='orders'?b.orders-a.orders||b.amount-a.amount:sort==='recent'?b.lastDate.localeCompare(a.lastDate)||b.amount-a.amount:b.amount-a.amount);}
+ function renderLeads(){const list=leadItems();$('lead-count').textContent=integer(list.length)+'개 기관';$('lead-table').innerHTML=institutionTable(pagination('lead',list,20));}
+ function companyItems(){const q=$('company-search').value.trim().toLowerCase();return state.analysis.catalogs.suppliers.filter(c=>!q||[c.name,c.id].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.amount-a.amount);}
+ function renderCompanyPicker(){const list=companyItems(),rows=pagination('company',list,15);$('company-table').innerHTML=rows.length?`<table><thead><tr><th>공급업체</th><th class="num">자료 내 최종금액</th><th class="num">관측 품목</th></tr></thead><tbody>${rows.map(c=>`<tr class="${(state.companyMode==='filter'?state.supplierIds.includes(c.id):c.id===state.ownId)?'highlight':''}"><td><button class="company-pick" data-pick-company="${esc(c.id)}">${esc(c.name)}<span class="company-id">${esc(c.id)}</span></button></td><td class="num" title="${money(c.amount)}">${compact(c.amount)}</td><td class="num">${integer(c.commodityCount)}개</td></tr>`).join('')}</tbody></table>`:'<div class="empty">해당 업체가 이 파일에 등장하지 않습니다.</div>';}
+ async function selectCompany(id){const company=state.analysis.catalogs.suppliers.find(c=>c.id===id);if(!company)return;state.ownId=id;state.ownName=company.name;clearSearches();if($('company-dialog').open)$('company-dialog').close();updateScope();if(state.tab==='catalog'||state.tab==='method'){busy(true);try{state.ownStats=await rpc('ownStats',{ownId:id});renderActive();}finally{busy(false);}}else await refresh();}
+ function renderMethod(){const a=state.analysis,s=a.summary,m=a.metadata,api=isApi(),dateName=sourceDateLabel(),amountName=sourceAmountLabel(),flowName=sourceFlowLabel();
+   $('method-content').innerHTML=`<section class="method-section method-grid"><dl><dt>원본 파일</dt><dd>${esc(m.filename)}</dd><dt>${api?'API 기능':'보고서'}</dt><dd>${api?'getDlvrReqDtlInfoList':'UI-ADOXAA-038R'}</dd><dt>원본 조회조건</dt><dd>${dateLabel(m.queryStart)||'미기재'} ~ ${dateLabel(m.queryEnd)||'미기재'}</dd><dt>실제 기록일</dt><dd>${dateLabel(m.observedStart)} ~ ${dateLabel(m.observedEnd)}</dd><dt>날짜 기준</dt><dd>${dateName}${api?' (dlvrReqRcptDate)':''}</dd>${api?`<dt>수집 시각</dt><dd>${esc(m.collectionStartedAt||m.collectedAt)} ~ ${esc(m.collectedAt)}</dd><dt>세부품명 검색</dt><dd>${esc(m.filters?.dtilPrdctClsfcNoNm||'제한 없음')}</dd>`:''}</dl><dl><dt>원본 / 최종행</dt><dd>${integer(s.rawRows)} / ${integer(s.finalRows)}행</dd><dt>최종금액 0원</dt><dd>${integer(s.zeroFinalRows)}행</dd><dt>관측 품목 / 업체</dt><dd>${integer(s.observedCommodities)} / ${integer(s.observedSuppliers)}개</dd><dt>관측 수요기관</dt><dd>${integer(s.observedInstitutions)}개</dd><dt>조회조건 밖 날짜</dt><dd>${integer(s.outsideQueryRows||0)}행</dd></dl></section>
+   <section class="method-section"><h3>‘매출·금액 분석’에서 사용하는 금액</h3><div class="formula">최종 유효금액 = 최종납품요구여부 Y인 품목행의 ${amountName}${api?' (prdctAmt)':''} 합계</div><p>선택한 자료 전체의 최종 유효금액은 <strong>${money(s.finalAmount)}</strong>입니다. 공급업체·기관 수와 영업 후보에는 양수 최종행만 사용합니다. ‘최종’은 변경 내역의 최종 상태이며 납품 완료를 뜻하지 않습니다. 이 값은 기업의 회계상 매출이나 모든 조달 경로의 매출이 아닙니다.</p><div class="formula">기간 순증감 = 모든 변경차수의 ${flowName}${api?' (incdecAmt)':''} 합계</div><p>이 파일 전체의 순증감은 <strong>${money(s.deltaAmount)}</strong>입니다. ${api?'요청 전체 금액인 dlvrReqAmt는 품목별로 반복될 수 있어 합산하지 않습니다. API 품목금액과 CSV 납품금액이 동일하다는 검증은 아직 하지 않았으며 임의로 보정하지 않습니다.':'원본의 ‘합계납품증감금액’은 요청 단위 값이 반복될 수 있어 품목 실적에 사용하지 않습니다.'} 조회기간 이전 요청의 변경이 포함될 수 있으므로 최종 유효금액과 순증감은 다릅니다.</p></section>
+   <section class="method-section"><h3>전체 품목과 날짜 필터</h3><p>‘불러온 전체 품목’은 이 파일에 실제 등장한 세부품명번호의 범위입니다. 이 기간에 기록이 없는 등록업체와 품목의 전체 명부는 포함 여부를 알 수 없습니다. 서로 다른 기간의 두 자료는 합치지 않고 별도로 선택합니다.</p><p>변경 이력은 파일 전체에서 먼저 정리하고, 그 뒤 품목·기간·지역을 선택합니다. 날짜가 비어 있으면 모든 행을 집계합니다. 순위·기관 목록과 월별 최종금액에는 최종행의 ${dateName}, 월별 순증감에는 각 변경차수의 ${dateName}를 사용합니다. 수량은 단위가 달라 전체 품목 합계를 만들지 않습니다.</p>${s.outsideQueryRows?`<p class="issue">조회조건 밖의 납품요구일자가 ${integer(s.outsideQueryRows)}행 있습니다. 해당 최종금액 ${money(s.outsideQueryFinalAmount)}도 기본 집계에 포함합니다. 조회조건과 날짜 열의 범위가 다른 이유는 이 파일만으로 확정할 수 없습니다.</p>`:''}</section>
+   <section class="method-section"><h3>기준업체와 영업 후보기관</h3><ul><li>공급업체는 사업자등록번호, 기관은 수요기관코드, 품목은 세부품명번호로 구분합니다.</li><li>영업 후보는 선택한 품목에서 기준업체의 양수 최종행이 확인되지 않는 기관입니다. 이력 확인에는 전체 파일 기간을 사용하므로 화면 기간을 좁혀도 이전 거래기관이 신규 후보로 바뀌지 않습니다.</li><li>선택 품목의 공급 이력은 없지만 다른 품목에서 기준업체 거래가 확인되면 ‘다른 품목 거래 있음’을 표시합니다. 구매 의사나 신규 수요가 확정됐다는 뜻은 아닙니다.</li><li>금액 비중은 동일한 품목·기간·지역의 전체 공급업체 금액을 분모로 계산합니다. 실적 업체 버튼과 표의 이름 검색은 이 분모를 바꾸지 않습니다. 선택한 업체 하나가 자동으로 점유율 100% 또는 시장 1위가 되지 않도록 전체 업체 순위를 유지합니다.</li><li>‘품목명 표기’는 품목명을 쉼표로 나눈 두 번째 항목입니다. 제조사·브랜드를 별도 검증한 값이 아니며, 기준업체가 취급했다고 그 업체의 소유 브랜드로 표시하지 않습니다.</li></ul></section>
+   <section class="method-section"><h3>기간·업체 버튼 사용법</h3><p>최근 3개월은 자료 조회 종료일이 속한 달을 포함한 3개월, 직전 3개월은 그 달을 제외한 완료된 3개월입니다. 예를 들어 기준일이 2026.11.24라면 최근 3개월은 09.01~11.24, 직전 3개월은 08.01~10.31입니다. 화면의 실제 선택 날짜를 함께 확인하세요. 자료 조회범위 밖을 선택해도 부족한 데이터를 추정해서 채우지 않습니다.</p><p>실적 업체 버튼은 표시할 공급업체를 선택합니다. 기준업체는 영업 후보 판정의 기준이므로 별도로 유지합니다. 월별 최종금액은 최종행의 기록월로 집계하며, 순증감은 각 변경차수의 기록월로 집계합니다. 이 화면의 버튼은 웹에서 작동하며 Excel 파일 내부의 기본 슬라이서는 아닙니다.</p></section>
+   <section class="method-section"><h3>아직 판단할 수 없는 것</h3><p>시장에 실제로 새로 진입한 업체, 매년 반복되는 구매 시기, 재구매·교체 예정일은 추가 자료가 필요합니다. 납품기한은 재구매 예정일로 사용하지 않습니다. 직접 경쟁 제품인지 판단하려면 품목명과 규격을 함께 확인해야 합니다.</p></section>
+   <section class="method-section"><h3>갱신과 파일 보관</h3><p>같은 보고서 형식의 새 CSV 또는 수집기로 만든 완료 API 파일을 불러오면 해당 자료의 품목과 업체를 다시 계산합니다. API 수집기는 PC에서 별도로 실행하며 이 웹 화면이 API에 직접 접속하거나 자동 갱신하지 않습니다. 파일은 브라우저에서 처리되며 업로드한 결과는 현재 페이지에 적용됩니다. ‘HTML 내려받기’는 현재 선택한 자료 전체를 포함한 독립 실행 파일을 만듭니다. 파일을 불러온 것만으로 배포된 기본 자료가 바뀌지는 않습니다. API 파일은 수집 완료·기간·행 수와 필수값을 검증하며, 누락값을 0이나 최종 Y로 보충하지 않습니다. 한 파일의 분석 상한은 25만 행이며 PC 환경에 따라 처리 시간과 메모리 사용량이 달라집니다.</p><p style="margin-top:10px"><a href="https://www.data.go.kr/data/15053481/fileData.do" target="_blank" rel="noopener noreferrer">공공데이터포털 보고서 설명</a> · <a href="https://www.data.go.kr/data/15129471/openapi.do" target="_blank" rel="noopener noreferrer">공식 API 서비스 설명</a></p></section>
+   <section class="method-section"><h3>입력 점검</h3>${a.issues.length?a.issues.map(i=>`<p class="issue">${esc(i.message)}</p>`).join(''):'<p>동일 원본키 중복, 최종 기록 충돌, 필수 금액을 점검했습니다.</p>'}<p>원본에 적힌 기관명·업체명·품목명은 임의로 고치지 않습니다. 같은 코드의 서로 다른 명칭은 품목 목록에서 병기합니다.</p></section>`;
+ }
+ async function openDetail(type,id){if(!state.valid||!state.view)return;busy(true,'근거 내역을 불러오고 있습니다');try{state.detail=await rpc('detail',{type,key:id});renderDetail();$('detail-dialog').showModal();}catch(error){notify(error.message,true);}finally{busy(false);}}
+ function renderDetail(){const d=state.detail,item=d.item;const institution=d.type==='institution';$('detail-title').textContent=item.name;$('detail-kind').textContent=institution?'수요기관 상세':state.groupBy==='supplier'?'공급업체 상세':'품목명 표기 상세';
+   const rowTable=rows=>`<table class="detail-table"><thead><tr><th>기록일 / 요구번호</th><th>기관 / 공급업체</th><th>세부품명 / 품목명</th><th class="num">수량</th><th class="num">최종금액</th><th>납품기한</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${dateLabel(r['납품요구일자'])}<span class="cell-sub">${esc(r['납품요구번호'])}<br>차수 ${esc(r['납품요구변경차수'])} / 품목 ${esc(r['물품순번'])}</span></td><td>${esc(r['수요기관'])}<span class="cell-sub">${esc(r['업체명'])}</span></td><td class="detail-model">${esc(r['품목명'])}<span class="cell-sub">${esc(r['세부품명번호'])} · ${isApi()?'API 응답':'원본'} ${integer(r._line)}${isApi()?'번':'행'}</span></td><td class="num">${Number(r['납품수량']).toLocaleString('ko-KR',{maximumFractionDigits:12})} ${esc(r['단위'])}</td><td class="num">${money(r['납품금액'])}</td><td>${dateLabel(r['납품기한'])}</td></tr>`).join('')}</tbody></table>`;
+   $('detail-body').innerHTML=`<div class="dialog-stats"><div class="dialog-stat"><span>최종 유효금액</span><strong title="${money(item.amount)}">${compact(item.amount)}</strong></div><div class="dialog-stat"><span>납품요구 건수</span><strong>${integer(item.orders)}건</strong></div><div class="dialog-stat"><span>${institution?'공급업체':'수요기관'}</span><strong>${integer(institution?item.supplierNames.length:item.institutions)}개</strong></div></div><div class="detail-title-actions"><p class="dialog-note">${institution?'기관코드 '+esc(item.id)+' · '+statusText(item.ownStatus)+(item.crossSell?' · 다른 품목 거래 있음':''):esc(commodityName())+' · 선택한 기간·지역의 최종 기록'}<br>납품기한은 해당 물품의 납품 기한이며 재구매 예정일이 아닙니다.</p>${!institution&&state.groupBy==='supplier'?`<button class="button secondary small" data-own-id="${esc(item.id)}">이 업체를 기준으로 분석</button>`:''}</div><div class="table-wrap">${rowTable(d.rows)}</div><div class="pagination"><span>총 ${integer(d.totalRows)}개 품목행</span><button class="button secondary small" data-detail-page="${d.page-1}" ${d.page===1?'disabled':''}>이전 내역</button><span>${d.page} / ${integer(d.pages)}</span><button class="button secondary small" data-detail-page="${d.page+1}" ${d.page===d.pages?'disabled':''}>다음 내역</button></div><details class="detail-history"><summary>변경 이력 확인 · ${integer(d.historyCount)}행</summary><p>표시 대상 요청·품목의 전체 변경 이력 중 최근 ${d.historyRows.length}행입니다. 전체 기록은 CSV로 확인할 수 있습니다.</p><button class="button secondary small" id="export-history">전체 변경 이력 CSV</button><div class="table-wrap"><table class="detail-table"><thead><tr><th>요구번호 / 품목</th><th>변경차수</th><th>${sourceDateLabel()}</th><th>최종 여부</th><th class="num">${sourceAmountLabel()}</th><th class="num">품목별 증감금액</th><th>${isApi()?'API 응답 순번':'원본 행'}</th></tr></thead><tbody>${d.historyRows.map(r=>`<tr><td>${esc(r['납품요구번호'])} / ${esc(r['물품순번'])}</td><td>${esc(r['납품요구변경차수'])}</td><td>${dateLabel(r['납품요구일자'])}</td><td>${esc(r['최종납품요구여부'])}</td><td class="num">${money(r['납품금액'])}</td><td class="num">${money(r['납품증감금액'])}</td><td>${integer(r._line)}</td></tr>`).join('')}</tbody></table></div></details>`;
+ }
+ function conditions(catalog=false){const m=state.analysis.metadata;return{'선택품목코드':catalog?'품목목록':state.commodity||'전체(파일내)','선택품목명':catalog?'불러온 전체 품목':commodityName(),'기준업체사업자번호':state.ownId,'기준업체명':state.ownName,'기록일시작':catalog?'파일전체':$('date-from').value||'파일전체','기록일종료':catalog?'파일전체':$('date-to').value||'파일전체','수요기관지역필터':catalog?'전체':$('region-select').value,'실적업체사업자번호':catalog||!state.supplierIds.length?'전체':state.supplierIds.join(' / '),'실적업체명':catalog||!state.supplierIds.length?'전체':state.supplierIds.map(id=>state.analysis.catalogs.suppliers.find(c=>c.id===id)?.name||id).join(' / '),'기간버튼':catalog?'전체':state.periodPreset,'비중분모':'같은 품목·기간·지역의 전체 공급업체 최종금액','원본조회시작':m.queryStart,'원본조회종료':m.queryEnd,'금액기준':'최종행 '+sourceAmountLabel(),'날짜기준':'최종행 '+sourceDateLabel(),'원본파일':m.filename,'자료유형':isApi()?'API 수집':'CSV 보고서','API세부품명검색':isApi()?m.filters?.dtilPrdctClsfcNoNm||'제한 없음':'해당 없음'};}
+ function safeCSV(value){let text=String(value??'');if(/^[\s]*[=+@]/.test(text)||/^[\s]*-[^\d]/.test(text))text="'"+text;return'"'+text.replace(/"/g,'""')+'"';}
+ function download(blob,filename){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);}
+ function downloadCSV(headers,rows,filename,meta){const fields=Object.entries(meta||{});const text='\ufeff'+[[...headers,...fields.map(f=>f[0])],...rows.map(row=>[...row,...fields.map(f=>f[1])])].map(row=>row.map(safeCSV).join(',')).join('\r\n');download(new Blob([text],{type:'text/csv;charset=utf-8'}),filename);toast('조회 조건과 함께 CSV 파일을 내려받습니다.');}
+ function exportCatalog(){downloadCSV(['세부품명번호','세부품명','원문명칭목록','최종유효금액(원)','품목별순증감금액(원)','공급업체수','수요기관수','납품요구건수','관측행수','기준업체금액(원)'],catalogItems().map(c=>[c.id,c.name,(c.names||[]).join(' / '),c.amount,c.flowAmount,c.suppliers,c.institutions,c.orders,c.rowCount,state.ownStats.amounts[c.id]||0]),'procurement_commodities.csv',conditions(true));}
+ function exportRanks(){downloadCSV(['순위','집계구분','사업자번호또는표기','명칭','최종유효금액(원)','금액비중(%)','납품요구건수','수요기관수','품목수','공급업체수'],rankItems().map(r=>[r.rank,state.groupBy==='supplier'?'공급업체':'품목명참고표기',r.id,r.name,r.amount,Number(r.share.toFixed(6)),r.orders,r.institutions,r.productCount,r.supplierNames.length]),'procurement_rankings.csv',conditions());}
+ function exportLeads(){if(!state.valid||!state.view)return;downloadCSV(['기관코드','기관명','지역','최종유효금액(원)','납품요구건수','최근기록일','공급업체','기준업체이력(선택품목전체파일)','다른품목거래여부'],leadItems().map(r=>[r.id,r.name,r.region,r.amount,r.orders,r.lastDate,r.supplierNames.join(' / '),statusText(r.ownStatus),r.crossSell?'있음':'해당없음']),'procurement_institutions.csv',conditions());}
+ async function exportDetail(history=false){if(!state.valid||!state.detail)return;busy(true,'상세 CSV를 준비하고 있습니다');try{const meta=conditions();if(history){meta['대상최종행선택시작일']=meta['기록일시작'];meta['대상최종행선택종료일']=meta['기록일종료'];delete meta['기록일시작'];delete meta['기록일종료'];meta['내역범위']='선택한 최종행에 연결된 요청·품목의 전체 변경 이력';meta['금액기준']='각 변경차수의 '+sourceAmountLabel()+' 및 '+sourceFlowLabel();meta['날짜기준']='각 변경차수의 '+sourceDateLabel();}const result=await rpc('detailCSV',{history,conditions:meta});download(new Blob([result.text],{type:'text/csv;charset=utf-8'}),result.filename);toast('전체 상세 내역을 내려받습니다.');}catch(error){notify(error.message,true);}finally{busy(false);}}
+ async function exportHTML(){busy(true,'현재 자료를 포함한 HTML을 준비하고 있습니다');try{const result=await rpc('package');const clone=document.documentElement.cloneNode(true),id=state.dataset?.id||'saved';const savedConfig={defaultId:id,datasets:[{id,label:'저장 자료 · '+(state.dataset?.label||result.metadata.filename),...result.metadata}],embeddedPacked:result.base64,initialOwnId:state.ownId,initialOwnName:state.ownName};clone.querySelector('#embedded-data').textContent=JSON.stringify(savedConfig).replace(/</g,'\\u003c');clone.querySelectorAll('dialog').forEach(d=>d.removeAttribute('open'));clone.querySelector('#loading').setAttribute('hidden','');clone.querySelector('body').classList.remove('is-loading');clone.querySelector('#toast').setAttribute('hidden','');clone.querySelector('#message').setAttribute('hidden','');download(new Blob(['<!doctype html>\n'+clone.outerHTML],{type:'text/html;charset=utf-8'}),'procurement_radar.html');toast('현재 선택한 자료 전체가 포함된 HTML을 내려받습니다.');}catch(error){notify(error.message,true);}finally{busy(false);}}
+ const uploadedFiles=new Map();
+ async function importFile(file,kind='csv'){
+   if(!file||state.busy)return;
+   if(kind==='api')$('api-import-feedback').hidden=true;
+   busy(true,kind==='api'?'API 수집 완료 자료를 확인하고 있습니다':'CSV의 전체 품목을 읽고 있습니다');
+   try{
+     const result=await rpc(kind==='api'?'loadApiFile':'loadCSV',{file,ownId:state.ownId});
+     const id='uploaded-'+Date.now();
+     const entry={id,label:(kind==='api'?'API 수집 · ':'불러온 자료 · ')+file.name,local:true,kind};
+     uploadedFiles.set(id,file);config.datasets.push(entry);state.dataset=entry;fillDatasetOptions();$('dataset-select').value=id;finishLoad(result);await setTab('catalog',false);
+     notify(integer(result.summary.rawRows)+'행, '+integer(result.catalogs.commodities.length)+'개 품목을 불러왔습니다.'+(kind==='api'?' 금액은 API 품목금액, 날짜는 납품요구접수일자 기준입니다.':''));
+   }catch(error){
+     notify('파일을 불러오지 못했습니다. '+error.message,true);
+     if(kind==='api'){
+       $('api-import-filename').textContent=file.name||'이름 없는 파일';
+       $('api-import-reason').textContent=error.message;
+       $('api-import-feedback').hidden=false;
+       if(!$('api-dialog').open)$('api-dialog').showModal();
+       $('api-dialog').querySelector('.api-dialog-body').scrollTop=0;
+     }
+   }
+   finally{busy(false);$('file-input').value='';$('api-file-input').value='';}
+ }
+ document.addEventListener('click',async event=>{const close=event.target.closest('[data-close]');if(close){$(close.dataset.close).close();return;}if(state.busy||!state.analysis)return;try{const nav=event.target.closest('[data-nav]');if(nav){event.preventDefault();await setTab(nav.dataset.nav);return;}const commodity=event.target.closest('[data-commodity]');if(commodity){await selectCommodity(commodity.dataset.commodity);return;}const period=event.target.closest('[data-period]');if(period){await applyPeriod(period.dataset.period);return;}const month=event.target.closest('[data-month]');if(month){await applyMonth(month.dataset.month);return;}const supplier=event.target.closest('[data-supplier]');if(supplier){await applySupplier(supplier.dataset.supplier);return;}const picked=event.target.closest('[data-pick-company]');if(picked){if(state.companyMode==='filter')await applySupplier(picked.dataset.pickCompany);else await selectCompany(picked.dataset.pickCompany);return;}const trend=event.target.closest('[data-trend]');if(trend){state.trendMode=trend.dataset.trend;renderTrend();return;}const own=event.target.closest('[data-own-id]');if(own){await selectCompany(own.dataset.ownId);return;}const group=event.target.closest('[data-group]');if(group){state.groupBy=group.dataset.group;state.pages.ranking=1;await refresh();return;}const detail=event.target.closest('[data-detail-type]');if(detail){await openDetail(detail.dataset.detailType,detail.dataset.detailId);return;}const page=event.target.closest('[data-detail-page]');if(page){state.detail=await rpc('detailPage',{page:Number(page.dataset.detailPage)});renderDetail();$('detail-body').scrollTop=0;return;}if(event.target.closest('#export-history'))await exportDetail(true);}catch(error){notify(error.message,true);busy(false);}});
+ $('choose-commodity').addEventListener('click',async()=>{if(state.busy||!state.analysis)return;await setTab('catalog');$('catalog-search').focus();});
+ $('choose-company').addEventListener('click',()=>showCompanyPicker('own'));$('find-supplier').addEventListener('click',()=>showCompanyPicker('filter'));
+ $('company-multi').addEventListener('change',()=>{state.companyMulti=$('company-multi').checked;if(!state.companyMulti&&state.supplierIds.length>1){state.supplierIds=state.supplierIds.slice(0,1);clearSearches();refresh();}});
+ $('clear-slicers').addEventListener('click',async()=>{state.supplierIds=[];state.companyMulti=false;$('region-select').value='전체';$('lead-status').value='candidate';await applyPeriod('all');});
+ $('open-institutions').addEventListener('click',()=>{$('lead-status').value=state.supplierIds.length?'all':'candidate';setTab('leads');});
+ $('export-monthly').addEventListener('click',()=>{if(!state.valid||!state.view||state.busy)return;const meta=conditions();meta['금액기준']='최종행 '+sourceAmountLabel()+' / 모든 차수의 '+sourceFlowLabel();meta['날짜기준']='최종금액은 최종행 '+sourceDateLabel()+' / 순증감은 각 행 '+sourceDateLabel();downloadCSV(['월','최종유효금액(원)','순증감금액(원)','최종행수','증감기록행수','원본조회범위포함여부'],state.view.monthly.map(m=>[m.month,m.finalRecordCount?m.finalAmount:'',m.recordCount?m.amount:'',m.finalRecordCount,m.recordCount,m.coverage]),'procurement_monthly.csv',meta);});
+ $('analyze-all').addEventListener('click',()=>selectCommodity(''));
+ ['date-from','date-to','region-select'].forEach(id=>$(id).addEventListener('change',()=>{state.pages.ranking=1;state.pages.lead=1;if(id!=='region-select')state.periodPreset='custom';refresh();}));
+ $('reset-filters').addEventListener('click',()=>{$('date-from').value='';$('date-to').value='';$('region-select').value='전체';state.periodPreset='all';state.pages.ranking=1;state.pages.lead=1;refresh();});
+ ['catalog-search','catalog-sort','catalog-own'].forEach(id=>$(id).addEventListener(id==='catalog-search'?'input':'change',()=>{if(!state.analysis)return;state.pages.catalog=1;renderCatalog();}));
+ $('ranking-search').addEventListener('input',()=>{if(!state.view)return;state.pages.ranking=1;renderRankTable();});
+ ['lead-search','lead-status','lead-sort'].forEach(id=>$(id).addEventListener(id==='lead-search'?'input':'change',()=>{if(!state.view)return;state.pages.lead=1;renderLeads();}));
+ $('company-search').addEventListener('input',()=>{state.pages.company=1;renderCompanyPicker();});
+ const renderPages={catalog:renderCatalog,ranking:renderRankTable,lead:renderLeads,company:renderCompanyPicker};
+ Object.keys(renderPages).forEach(kind=>['prev','next'].forEach(dir=>$(kind+'-'+dir).addEventListener('click',()=>{state.pages[kind]+=dir==='next'?1:-1;renderPages[kind]();})));
+ $('dataset-select').addEventListener('change',async()=>{const entry=config.datasets.find(d=>d.id===$('dataset-select').value);if(entry?.local){busy(true,'불러온 자료를 다시 분석하고 있습니다');try{const result=await rpc(entry.kind==='api'?'loadApiFile':'loadCSV',{file:uploadedFiles.get(entry.id),ownId:state.ownId});state.dataset=entry;finishLoad(result);await setTab('catalog',false);}catch(error){notify(error.message,true);}finally{busy(false);}}else await loadDataset(entry);});
+ $('load-file').addEventListener('click',()=>{if(!state.busy)$('file-input').click();});$('file-input').addEventListener('change',()=>importFile($('file-input').files[0],'csv'));
+ $('open-api').addEventListener('click',()=>{if(!state.busy)$('api-dialog').showModal();});
+ $('load-api-file').addEventListener('click',()=>{if(!state.busy){$('api-dialog').close();$('api-file-input').click();}});
+ $('api-file-input').addEventListener('change',()=>importFile($('api-file-input').files[0],'api'));
+ $('export-results').addEventListener('click',()=>{if(!state.valid||!state.analysis)return;if(state.tab==='catalog'||state.tab==='method')exportCatalog();else if(state.tab==='leads')exportLeads();else exportRanks();});
+ $('export-leads').addEventListener('click',exportLeads);$('detail-export').addEventListener('click',()=>exportDetail(false));$('download-html').addEventListener('click',exportHTML);
+ document.querySelectorAll('dialog').forEach(dialog=>dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();}));
+ if(config.initialOwnId){state.ownId=config.initialOwnId;state.ownName=config.initialOwnName||config.initialOwnId;}
+ fillDatasetOptions();$('dataset-select').value=config.defaultId;loadDataset(config.datasets.find(d=>d.id===config.defaultId)||config.datasets[0]);
+})();
+</script>
+</body>
+</html>
