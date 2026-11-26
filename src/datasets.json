@@ -1,0 +1,33 @@
+{
+  "defaultId": "all_items_20261124",
+  "datasets": [
+    {
+      "id": "all_items_20261124",
+      "label": "전체 품목 · 2026년 11월 조회",
+      "path": "data/all_items_20261124.pack.gz",
+      "filename": "UI-ADOXAA-038R.나라장터쇼핑몰 납품요구 물품 내역{1.전체기간} (1).csv",
+      "queryStart": "2026-11-01",
+      "queryEnd": "2026-11-24",
+      "exportDate": "2026-11-24",
+      "sourceSha256": "0e74a6b3503b58c79ae32930b0714802167feea31ba455d004c7208a52b74c56",
+      "rawRows": 195771,
+      "observedStart": "2026-06-29",
+      "observedEnd": "2026-11-22",
+      "outsideQueryRows": 32
+    },
+    {
+      "id": "multiscreen_20260101_20261123",
+      "label": "멀티스크린컴퓨터 · 2026년 1~11월 조회",
+      "path": "data/multiscreen_20260101_20261123.pack.gz",
+      "filename": "UI-ADOXAA-038R.나라장터쇼핑몰 납품요구 물품 내역{1.전체기간}.csv",
+      "queryStart": "2026-01-01",
+      "queryEnd": "2026-11-23",
+      "exportDate": "2026-11-24",
+      "sourceSha256": "19fcb31475da4c2c9b1ae523f4abdd1e11b53206bfeb14b72d87c06c34300fea",
+      "rawRows": 283,
+      "observedStart": "2026-01-05",
+      "observedEnd": "2026-11-21",
+      "outsideQueryRows": 0
+    }
+  ]
+}

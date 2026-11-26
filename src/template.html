@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="나라장터쇼핑몰 납품요구 자료에서 품목과 기준업체를 선택해 공급 현황과 영업 후보기관을 분석합니다.">
+<title>조달 매출 분석 · 영업 레이더</title>
+<style>/*APP_CSS*/</style>
+</head>
+<body>
+<div class="app-shell">
+ <aside class="sidebar" aria-label="주요 메뉴">
+  <a class="brand" href="#catalog" data-nav="catalog"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>조달 영업 레이더<small>PROCUREMENT RADAR</small></span></a>
+  <div class="sidebar-label">분석 워크스페이스</div>
+  <nav>
+   <button class="nav-button active" data-nav="catalog"><span class="nav-icon" aria-hidden="true">▦</span>품목 탐색</button>
+   <button class="nav-button" data-nav="overview"><span class="nav-icon" aria-hidden="true">▥</span>매출·금액 분석</button>
+   <button class="nav-button" data-nav="rankings"><span class="nav-icon" aria-hidden="true">≋</span>업체 분석</button>
+   <button class="nav-button" data-nav="leads"><span class="nav-icon" aria-hidden="true">◎</span>영업 레이더</button>
+   <button class="nav-button" data-nav="method"><span class="nav-icon" aria-hidden="true">≡</span>데이터·계산 기준</button>
+  </nav>
+  <div class="sidebar-bottom"><span class="sidebar-kicker">현재 분석 품목</span><strong id="sidebar-commodity">불러온 전체 품목</strong><span class="code-badge" id="sidebar-code">파일 기반 분석</span><p>나라장터쇼핑몰<br>납품요구 물품 내역</p><a href="https://www.data.go.kr/data/15053481/fileData.do" target="_blank" rel="noopener noreferrer">공식 데이터 안내</a></div>
+ </aside>
+ <div class="main-shell">
+  <header class="topbar"><div class="breadcrumb">조달데이터 분석 <span>/</span> <b id="breadcrumb-scope">전체 품목</b></div><div class="top-actions"><button class="button secondary small" id="open-api">API 자료 가져오기</button><button class="button secondary small" id="load-file">CSV 불러오기</button><button class="button primary small" id="export-results">결과 내려받기</button><input type="file" id="file-input" accept=".csv,.tsv,.txt" hidden><input type="file" id="api-file-input" accept=".gz,.json" hidden></div></header>
+  <main id="main" tabindex="-1">
+   <section class="page-heading"><div><div class="eyebrow">조달 납품요구금액 기준 · 품목과 업체를 자유롭게 선택</div><h1 id="page-title">어떤 품목을 분석할까요?</h1><p id="page-description">품목을 클릭하면 해당 시장의 업체 순위와 영업 후보기관을 확인할 수 있습니다.</p></div><div class="source-stamp"><span>원본 조회조건</span><strong id="source-range">자료 불러오는 중</strong><small id="export-date"></small></div></section>
+   <section class="scope-controls" aria-label="자료와 분석 대상">
+    <label class="dataset-field" for="dataset-select">분석 자료<select id="dataset-select"></select></label>
+    <div class="scope-field"><span>선택 품목</span><button id="choose-commodity" class="scope-button"><strong id="selected-commodity">불러온 전체 품목</strong><small>품목 변경</small></button></div>
+    <div class="scope-field"><span>분석 기준업체</span><button id="choose-company" class="scope-button"><strong id="selected-company">옵티시스 주식회사</strong><small>업체 변경</small></button></div>
+   </section>
+   <div id="coverage-note" class="coverage-note" role="note"></div>
+   <div id="api-source-note" class="api-source-note" role="note" hidden></div>
+   <section id="slicer-panel" class="slicer-panel" aria-label="클릭형 분석 필터" hidden>
+    <div class="slicer-heading"><div><span class="eyebrow">클릭형 필터</span><h2>기간과 업체를 누르면 분석이 바뀝니다.</h2></div><button class="button secondary small" id="clear-slicers">기간·업체·지역 초기화</button></div>
+    <div class="slicer-row"><div class="slicer-label">기간<span id="period-anchor"></span></div><div class="slicer-content"><div class="slicer-buttons" aria-label="기간 빠른 선택"><button class="slicer-button active" data-period="all" aria-pressed="true">전체 기간</button><button class="slicer-button" data-period="recent3" aria-pressed="false">최근 3개월</button><button class="slicer-button" data-period="previous3" aria-pressed="false">직전 3개월</button><button class="slicer-button" data-period="year" aria-pressed="false">올해</button></div><div class="slicer-buttons month-buttons" id="month-buttons" aria-label="월별 선택"></div></div></div>
+    <div class="slicer-row"><div class="slicer-label">실적 업체<label class="multi-label"><input type="checkbox" id="company-multi">복수 선택</label></div><div class="slicer-content"><div class="slicer-buttons" id="supplier-buttons" aria-label="실적 업체 선택"></div><button class="text-button slicer-search" id="find-supplier">다른 업체 검색</button><p class="slicer-help" id="supplier-help"></p></div></div>
+    <div id="active-filters" class="active-filters" aria-live="polite"></div><p id="period-coverage" class="period-coverage" role="note"></p>
+   </section>
+   <section class="filters" id="analysis-filters" aria-label="분석 조건"><div class="filter-field"><label for="date-from">기록일 시작 · 비우면 전체</label><input type="date" id="date-from"></div><div class="filter-field"><label for="date-to">기록일 종료 · 비우면 전체</label><input type="date" id="date-to"></div><div class="filter-field region-field"><label for="region-select">수요기관 지역</label><select id="region-select"><option value="전체">전국</option></select></div><button class="button secondary reset" id="reset-filters">기간·지역 초기화</button><p class="filter-note">순위·기관·월별 최종금액: 최종행 기록일<br>월별 순증감: 각 변경차수 기록일</p></section>
+   <div id="message" class="message" role="status" hidden></div>
+   <section class="metrics" id="metrics" aria-label="주요 지표"></section>
+   <section class="content-panel" id="view-catalog">
+    <section class="card catalog-card"><div class="card-heading"><div><h2>품목별 공급 현황</h2><p>세부품명번호 기준 · 품목을 선택하면 매출·금액 분석으로 이동합니다.</p></div><button class="button primary small" id="analyze-all">전체 품목 합산 분석</button></div><div class="table-toolbar"><label class="search-label" for="catalog-search">품목명·코드 검색<input type="search" id="catalog-search" placeholder="예: 멀티스크린컴퓨터, 책상, 4321159501"></label><label for="catalog-sort">정렬<select id="catalog-sort"><option value="amount">최종금액 높은 순</option><option value="name">품목명 순</option><option value="suppliers">공급업체 많은 순</option></select></label><label class="check-label"><input type="checkbox" id="catalog-own">기준업체의 거래 품목만</label><span class="muted" id="catalog-count"></span></div><div class="table-wrap" id="catalog-table"></div><div class="pagination"><button class="button secondary small" id="catalog-prev">이전</button><span id="catalog-page"></span><button class="button secondary small" id="catalog-next">다음</button></div><p class="card-footnote">품목 목록은 선택 자료 전체에서 계산합니다. 거래가 없는 등록업체와 파일에 없는 품목은 나타나지 않습니다.</p></section>
+   </section>
+   <section class="content-panel" id="view-overview" hidden>
+    <div class="overview-grid">
+     <section class="card ranking-card"><div class="card-heading"><div><h2>누가 공급하고 있나요?</h2><p id="rank-chart-note"></p></div><div class="segmented" aria-label="순위 기준"><button data-group="supplier" class="active">공급업체</button><button data-group="brand">품목명 표기</button></div></div><div class="own-rank-callout" id="rank-callout"></div><div id="rank-chart" class="bar-chart"></div><button class="text-button" data-nav="rankings">전체 순위 확인</button></section>
+     <section class="card trend-card"><div class="card-heading"><div><h2>월별 실적 추이</h2><p id="trend-unit">파일에 포함된 최종 유효금액</p></div><div class="segmented" aria-label="월별 금액 기준"><button data-trend="final" class="active">최종금액</button><button data-trend="flow">순증감</button></div></div><div class="trend-total"><span id="trend-total-label">선택 범위 최종금액</span><strong id="flow-amount"></strong></div><div id="trend-chart" class="trend-chart"></div><div class="chart-legend"><span><i class="legend-all"></i><b id="trend-selection-name">전체 공급업체</b></span><span id="trend-own-legend"><i class="legend-own"></i><b id="trend-own-name">기준업체</b></span></div><p class="card-footnote">자료가 없는 달은 선을 연결하지 않습니다. ‘조회범위 밖’인 달의 기록은 그 달 전체 실적을 뜻하지 않습니다.</p><details class="monthly-detail"><summary>월별 금액 표 보기</summary><div class="table-wrap" id="monthly-table"></div><button class="text-button" id="export-monthly">월별 금액 CSV</button></details></section>
+    </div>
+    <section class="card lead-card"><div class="card-heading"><div><h2 id="lead-preview-title">먼저 확인할 영업 후보기관</h2><p id="lead-preview-description">선택 품목에서 기준업체 공급 이력 미확인 · 선택 조건의 금액순</p></div><button class="button secondary small" id="open-institutions">기관 목록 보기</button></div><div class="table-wrap" id="lead-preview"></div><p class="card-footnote">다른 연도·대리점 거래와 새 구매 계획은 별도로 확인하세요. ‘다른 품목 거래 있음’은 기존 거래관계에서 추가 제안을 검토할 수 있는 기관입니다.</p></section>
+   </section>
+   <section class="content-panel" id="view-rankings" hidden>
+    <section class="card"><div class="card-heading"><div><h2>업체별 공급 현황</h2><p id="ranking-description">선택 품목·기간·지역의 최종 유효금액을 비교합니다.</p></div><div class="segmented" aria-label="순위 기준"><button data-group="supplier" class="active">공급업체</button><button data-group="brand">품목명 표기</button></div></div><div class="table-toolbar"><label class="search-label" for="ranking-search">업체·표기 검색<input type="search" id="ranking-search" placeholder="이름 또는 사업자번호"></label><span class="muted" id="ranking-count"></span></div><div class="table-wrap" id="ranking-table"></div><div class="pagination"><button class="button secondary small" id="ranking-prev">이전</button><span id="ranking-page"></span><button class="button secondary small" id="ranking-next">다음</button></div><p class="card-footnote">금액 비중의 분모는 선택 품목·기간·지역의 전체 공급업체 금액입니다. ‘품목명 표기’는 쉼표 두 번째 항목을 묶은 참고 정보로, 제조사나 브랜드를 별도 검증한 결과가 아닙니다.</p></section>
+   </section>
+   <section class="content-panel" id="view-leads" hidden>
+    <section class="card"><div class="card-heading"><div><h2>기관별 거래 이력과 영업 후보</h2><p>거래 여부는 선택 품목과 전체 파일 기간을 기준으로 판정합니다.</p></div><button class="button primary small" id="export-leads">기관 목록 CSV</button></div><div class="table-toolbar lead-toolbar"><label class="search-label" for="lead-search">기관·공급업체 검색<input type="search" id="lead-search" placeholder="기관명, 업체명, 지역"></label><label for="lead-status">기관 구분<select id="lead-status"><option value="candidate">영업 후보</option><option value="cross">다른 품목 거래 있음</option><option value="all">전체 기관</option><option value="own">기준업체 거래기관</option><option value="both">기준·타사 공통기관</option></select></label><label for="lead-sort">정렬<select id="lead-sort"><option value="amount">금액 높은 순</option><option value="orders">요구 건수 많은 순</option><option value="recent">최근 기록 순</option></select></label><span class="muted" id="lead-count"></span></div><div class="table-wrap" id="lead-table"></div><div class="pagination"><button class="button secondary small" id="lead-prev">이전</button><span id="lead-page"></span><button class="button secondary small" id="lead-next">다음</button></div></section>
+   </section>
+   <section class="content-panel" id="view-method" hidden>
+    <section class="card"><div class="card-heading"><div><h2>출처와 계산 기준</h2><p>원본의 범위와 변경 내역 처리 방식을 확인하세요.</p></div><button class="button secondary small" id="download-html">HTML 내려받기</button></div><div id="method-content" class="method-content"></div></section>
+   </section>
+   <footer class="page-footer"><span>조달 매출 분석 · 영업 레이더</span><span id="footer-source"></span></footer>
+  </main>
+ </div>
+</div>
+<dialog id="api-dialog" aria-labelledby="api-title"><div class="dialog-header"><div><span class="eyebrow">나라장터쇼핑몰 품목정보 서비스</span><h2 id="api-title">API에서 받은 자료로 분석하기</h2></div><button class="close-button" data-close="api-dialog" aria-label="API 자료 가져오기 닫기">×</button></div><div class="dialog-body api-dialog-body"><section id="api-import-feedback" class="api-import-feedback" role="alert" hidden><h3>선택한 파일을 확인해 주세요</h3><p class="api-import-file">선택한 파일: <span id="api-import-filename"></span></p><p id="api-import-reason"></p><p>아래 수집 안내를 확인한 뒤 완료 파일을 다시 선택하세요. 기존 분석 자료는 유지됩니다.</p></section><p class="api-intro">본인 PC에서 데이터를 수집한 뒤 이 화면으로 불러옵니다. 인증키는 PC의 수집기에 입력하며, 대시보드에는 데이터 파일만 전달합니다.</p><ol class="api-steps"><li><strong>수집기 내려받기</strong><p>압축을 풀고 <code>start_windows.bat</code>를 실행하세요. Python 3.11 이상이 필요합니다. 설치되어 있지 않으면 <a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer">Python 공식 다운로드</a>에서 설치한 후 실행하세요.</p><a class="button secondary" id="download-api-starter" href="https://multiscreen-radar-yumi-20261124.opticis-solu-3732.chatgpt.site/downloads/procurement_api_starter.zip" download>API 수집기 ZIP</a></li><li><strong>연결 시험 후 기간 수집</strong><p>먼저 「1. 연결 시험 (최대 10건)」으로 연결을 확인하세요. 시험이 끝나면 인증키를 다시 입력하고 「2. 수집 시작 / 이어받기」를 누르세요. 세부품명을 비우면 품목 조건 없이 조회합니다. 원하는 기간의 모든 페이지를 받은 후 완료 파일이 만들어집니다.</p></li><li><strong>완료 파일 불러오기</strong><p>수집이 끝나면 <code>procurement_….api.json.gz</code> 형태의 완료 파일을 선택하세요. <code>connection_sample_….json</code>은 연결 시험용이므로 분석에 사용할 수 없습니다. 파일 이름이나 확장자를 직접 바꾸지 마세요.</p><button class="button primary" id="load-api-file">수집 완료 파일 선택</button></li></ol><p class="api-limit">현재 화면은 API에 직접 접속하거나 자동 갱신하지 않습니다. 수집 후 파일을 다시 불러와야 새 자료가 반영됩니다. 한 파일은 최대 25만 행까지 처리하며, 넘으면 조회기간 또는 세부품명을 나누어 수집하세요.</p><p class="api-limit">금액은 API의 품목금액을 사용합니다. 기존 CSV의 납품금액과 동일한지는 실제 기록 대조가 필요합니다. 수집기에서 조회한 범위만 분석하며, 거래가 없는 모든 등록업체 명부는 포함하지 않습니다.</p><a href="https://www.data.go.kr/data/15129471/openapi.do" target="_blank" rel="noopener noreferrer">공식 API 서비스 안내</a></div></dialog>
+<dialog id="company-dialog" aria-labelledby="company-title"><div class="dialog-header"><div><span class="eyebrow" id="company-eyebrow">영업 레이더의 비교 기준</span><h2 id="company-title">분석 기준업체 선택</h2></div><button class="close-button" data-close="company-dialog" aria-label="업체 선택 닫기">×</button></div><div class="dialog-body"><label class="picker-search" for="company-search">업체명·사업자등록번호<input type="search" id="company-search" placeholder="예: 옵티시스"></label><p class="dialog-note" id="company-picker-note">파일에 등장한 공급업체 중에서 선택합니다. 기준업체를 바꾸면 금액 비중과 영업 후보기관이 다시 계산됩니다.</p><div class="table-wrap" id="company-table"></div><div class="pagination"><button class="button secondary small" id="company-prev">이전</button><span id="company-page"></span><button class="button secondary small" id="company-next">다음</button></div></div></dialog>
+<dialog id="detail-dialog" aria-labelledby="detail-title"><div class="dialog-header"><div><span class="eyebrow" id="detail-kind"></span><h2 id="detail-title"></h2></div><button class="close-button" data-close="detail-dialog" aria-label="상세 닫기">×</button></div><div class="dialog-body" id="detail-body"></div><div class="dialog-footer"><button class="button secondary" id="detail-export">전체 내역 CSV</button><button class="button primary" data-close="detail-dialog">닫기</button></div></dialog>
+<div id="loading" class="loading-panel" role="status" aria-live="polite"><div class="loader"></div><strong id="loading-title">자료를 준비하고 있습니다</strong><p id="loading-detail">품목과 공급업체별 공급 이력을 계산합니다.</p></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<script type="application/json" id="embedded-data">/*APP_DATA*/</script>
+<script id="engine-source">/*APP_ENGINE*/</script>
+<script type="text/plain" id="api-import-source">/*APP_API_IMPORT*/</script>
+<script type="text/plain" id="worker-source">/*APP_WORKER*/</script>
+<script id="slicer-source">/*APP_SLICERS*/</script>
+<script id="app-source">/*APP_JS*/</script>
+</body>
+</html>
