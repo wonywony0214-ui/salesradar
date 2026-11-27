@@ -26,6 +26,17 @@
 @media(max-width:700px){.top-actions{width:100%;gap:7px}.top-actions .button{font-size:12px;flex:1;padding-inline:8px;white-space:nowrap}.api-source-note{font-size:12px}.api-steps{padding-left:20px}.api-dialog-body{padding:20px}}
 
 .api-import-feedback{padding:18px;margin:0 0 22px;border:1px solid #e4b7a7;border-radius:8px;background:#fff7f2;color:#713a29;overflow-wrap:anywhere}.api-import-feedback h3{margin:0 0 8px;font-size:17px}.api-import-feedback p{font-size:14px;line-height:1.8;margin:8px 0}.api-import-feedback .api-import-file{font-weight:650}.api-import-feedback p:last-child{margin-bottom:0}
+
+/* Stored CSV file controls: scoped to the original dashboard look. */
+#manage-dialog{max-width:810px;width:min(810px,calc(100vw - 24px))}
+.dataset-manager-list{display:flex;flex-direction:column;gap:10px;margin:20px 0}
+.dataset-manager-row{border:1px solid var(--line);background:#fff;border-radius:10px;padding:15px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.dataset-manager-info{min-width:0;flex:1}
+.dataset-manager-info strong{display:block;font-size:14px;overflow-wrap:anywhere}
+.dataset-manager-info small{display:block;margin-top:5px;color:var(--muted);font-size:12px}
+.dataset-manager-buttons{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.dataset-manager-buttons .button{font-size:12px;padding:7px 10px}
+@media(max-width:680px){.dataset-manager-row{align-items:stretch;flex-direction:column}.dataset-manager-buttons{justify-content:flex-start}}
 </style>
 </head>
 <body>
@@ -43,7 +54,7 @@
   <div class="sidebar-bottom"><span class="sidebar-kicker">현재 분석 품목</span><strong id="sidebar-commodity">불러온 전체 품목</strong><span class="code-badge" id="sidebar-code">파일 기반 분석</span><p>나라장터쇼핑몰<br>납품요구 물품 내역</p><a href="https://www.data.go.kr/data/15053481/fileData.do" target="_blank" rel="noopener noreferrer">공식 데이터 안내</a></div>
  </aside>
  <div class="main-shell">
-  <header class="topbar"><div class="breadcrumb">조달데이터 분석 <span>/</span> <b id="breadcrumb-scope">전체 품목</b></div><div class="top-actions"><button class="button secondary small" id="open-api">API 자료 가져오기</button><button class="button secondary small" id="load-file">CSV 불러오기</button><button class="button primary small" id="export-results">결과 내려받기</button><input type="file" id="file-input" accept=".csv,.tsv,.txt" hidden><input type="file" id="api-file-input" accept=".gz,.json" hidden></div></header>
+  <header class="topbar"><div class="breadcrumb">조달데이터 분석 <span>/</span> <b id="breadcrumb-scope">전체 품목</b></div><div class="top-actions"><button class="button secondary small" id="open-api">API 자료 가져오기</button><button class="button secondary small" id="load-file">CSV 불러오기</button><button class="button secondary small" id="manage-datasets">업로드 파일 관리</button><button class="button primary small" id="export-results">결과 내려받기</button><input type="file" id="file-input" accept=".csv,.tsv,.txt" hidden><input type="file" id="api-file-input" accept=".gz,.json" hidden></div></header>
   <main id="main" tabindex="-1">
    <section class="page-heading"><div><div class="eyebrow">조달 납품요구금액 기준 · 품목과 업체를 자유롭게 선택</div><h1 id="page-title">어떤 품목을 분석할까요?</h1><p id="page-description">품목을 클릭하면 해당 시장의 업체 순위와 영업 후보기관을 확인할 수 있습니다.</p></div><div class="source-stamp"><span>원본 조회조건</span><strong id="source-range">자료 불러오는 중</strong><small id="export-date"></small></div></section>
    <section class="scope-controls" aria-label="자료와 분석 대상">
@@ -85,12 +96,13 @@
   </main>
  </div>
 </div>
-<dialog id="api-dialog" aria-labelledby="api-title"><div class="dialog-header"><div><span class="eyebrow">나라장터쇼핑몰 품목정보 서비스</span><h2 id="api-title">API에서 받은 자료로 분석하기</h2></div><button class="close-button" data-close="api-dialog" aria-label="API 자료 가져오기 닫기">×</button></div><div class="dialog-body api-dialog-body"><section id="api-import-feedback" class="api-import-feedback" role="alert" hidden><h3>선택한 파일을 확인해 주세요</h3><p class="api-import-file">선택한 파일: <span id="api-import-filename"></span></p><p id="api-import-reason"></p><p>아래 수집 안내를 확인한 뒤 완료 파일을 다시 선택하세요. 기존 분석 자료는 유지됩니다.</p></section><p class="api-intro">본인 PC에서 데이터를 수집한 뒤 이 화면으로 불러옵니다. 인증키는 PC의 수집기에 입력하며, 대시보드에는 데이터 파일만 전달합니다.</p><ol class="api-steps"><li><strong>수집기 내려받기</strong><p>압축을 풀고 <code>start_windows.bat</code>를 실행하세요. Python 3.11 이상이 필요합니다. 설치되어 있지 않으면 <a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer">Python 공식 다운로드</a>에서 설치한 후 실행하세요.</p><a class="button secondary" id="download-api-starter" href="https://multiscreen-radar-yumi-20261124.opticis-solu-3732.chatgpt.site/downloads/procurement_api_starter.zip" download>API 수집기 ZIP</a></li><li><strong>연결 시험 후 기간 수집</strong><p>먼저 「1. 연결 시험 (최대 10건)」으로 연결을 확인하세요. 시험이 끝나면 인증키를 다시 입력하고 「2. 수집 시작 / 이어받기」를 누르세요. 세부품명을 비우면 품목 조건 없이 조회합니다. 원하는 기간의 모든 페이지를 받은 후 완료 파일이 만들어집니다.</p></li><li><strong>완료 파일 불러오기</strong><p>수집이 끝나면 <code>procurement_….api.json.gz</code> 형태의 완료 파일을 선택하세요. <code>connection_sample_….json</code>은 연결 시험용이므로 분석에 사용할 수 없습니다. 파일 이름이나 확장자를 직접 바꾸지 마세요.</p><button class="button primary" id="load-api-file">수집 완료 파일 선택</button></li></ol><p class="api-limit">현재 화면은 API에 직접 접속하거나 자동 갱신하지 않습니다. 수집 후 파일을 다시 불러와야 새 자료가 반영됩니다. 한 파일은 최대 25만 행까지 처리하며, 넘으면 조회기간 또는 세부품명을 나누어 수집하세요.</p><p class="api-limit">금액은 API의 품목금액을 사용합니다. 기존 CSV의 납품금액과 동일한지는 실제 기록 대조가 필요합니다. 수집기에서 조회한 범위만 분석하며, 거래가 없는 모든 등록업체 명부는 포함하지 않습니다.</p><a href="https://www.data.go.kr/data/15129471/openapi.do" target="_blank" rel="noopener noreferrer">공식 API 서비스 안내</a></div></dialog>
+<dialog id="manage-dialog" aria-labelledby="manage-title"><div class="dialog-header"><div><span class="eyebrow">조달 영업 레이더 · CSV 업로드</span><h2 id="manage-title">분석 자료 관리</h2></div><button class="close-button" data-close="manage-dialog" aria-label="자료 관리 닫기">×</button></div><div class="dialog-body"><p class="dialog-note">직접 올린 CSV는 이 브라우저의 IndexedDB에 저장됩니다. 다른 브라우저나 다른 기기, chatgpt.site에서 업로드한 자료는 자동으로 이전되지 않습니다.</p><div id="dataset-manager-list" class="dataset-manager-list"></div><p class="dialog-note">GitHub에 처음부터 포함된 기본 자료는 이름만 변경할 수 있습니다. 기본 자료 삭제·교체는 GitHub 소스코드를 변경해야 합니다. 직접 올린 파일은 이름 변경, 파일 교체, 개별 삭제가 가능합니다.</p><p class="dialog-note">저장 공간 부족이나 사생활 모드에서는 브라우저 저장이 실패할 수 있습니다. 그런 경우 현재 분석은 볼 수 있어도 다시 방문하면 사라질 수 있으니 CSV 원본을 별도로 보관해 주세요.</p><input type="file" id="replace-file-input" accept=".csv,.tsv,.txt,.json,.gz" hidden></div></dialog>
+<dialog id="api-dialog" aria-labelledby="api-title"><div class="dialog-header"><div><span class="eyebrow">나라장터쇼핑몰 품목정보 서비스</span><h2 id="api-title">API에서 받은 자료로 분석하기</h2></div><button class="close-button" data-close="api-dialog" aria-label="API 자료 가져오기 닫기">×</button></div><div class="dialog-body api-dialog-body"><section id="api-import-feedback" class="api-import-feedback" role="alert" hidden><h3>선택한 파일을 확인해 주세요</h3><p class="api-import-file">선택한 파일: <span id="api-import-filename"></span></p><p id="api-import-reason"></p><p>아래 수집 안내를 확인한 뒤 완료 파일을 다시 선택하세요. 기존 분석 자료는 유지됩니다.</p></section><p class="api-intro">본인 PC에서 데이터를 수집한 뒤 이 화면으로 불러옵니다. 인증키는 PC의 수집기에 입력하며, 대시보드에는 데이터 파일만 전달합니다.</p><ol class="api-steps"><li><strong>수집기 내려받기</strong><p>압축을 풀고 <code>start_windows.bat</code>를 실행하세요. Python 3.11 이상이 필요합니다. 설치되어 있지 않으면 <a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer">Python 공식 다운로드</a>에서 설치한 후 실행하세요.</p><a class="button secondary" id="download-api-starter" href="downloads/procurement_api_starter.zip" download>API 수집기 ZIP</a></li><li><strong>연결 시험 후 기간 수집</strong><p>먼저 「1. 연결 시험 (최대 10건)」으로 연결을 확인하세요. 시험이 끝나면 인증키를 다시 입력하고 「2. 수집 시작 / 이어받기」를 누르세요. 세부품명을 비우면 품목 조건 없이 조회합니다. 원하는 기간의 모든 페이지를 받은 후 완료 파일이 만들어집니다.</p></li><li><strong>완료 파일 불러오기</strong><p>수집이 끝나면 <code>procurement_….api.json.gz</code> 형태의 완료 파일을 선택하세요. <code>connection_sample_….json</code>은 연결 시험용이므로 분석에 사용할 수 없습니다. 파일 이름이나 확장자를 직접 바꾸지 마세요.</p><button class="button primary" id="load-api-file">수집 완료 파일 선택</button></li></ol><p class="api-limit">현재 화면은 API에 직접 접속하거나 자동 갱신하지 않습니다. 수집 후 파일을 다시 불러와야 새 자료가 반영됩니다. 한 파일은 최대 25만 행까지 처리하며, 넘으면 조회기간 또는 세부품명을 나누어 수집하세요.</p><p class="api-limit">금액은 API의 품목금액을 사용합니다. 기존 CSV의 납품금액과 동일한지는 실제 기록 대조가 필요합니다. 수집기에서 조회한 범위만 분석하며, 거래가 없는 모든 등록업체 명부는 포함하지 않습니다.</p><a href="https://www.data.go.kr/data/15129471/openapi.do" target="_blank" rel="noopener noreferrer">공식 API 서비스 안내</a></div></dialog>
 <dialog id="company-dialog" aria-labelledby="company-title"><div class="dialog-header"><div><span class="eyebrow" id="company-eyebrow">영업 레이더의 비교 기준</span><h2 id="company-title">분석 기준업체 선택</h2></div><button class="close-button" data-close="company-dialog" aria-label="업체 선택 닫기">×</button></div><div class="dialog-body"><label class="picker-search" for="company-search">업체명·사업자등록번호<input type="search" id="company-search" placeholder="예: 옵티시스"></label><p class="dialog-note" id="company-picker-note">파일에 등장한 공급업체 중에서 선택합니다. 기준업체를 바꾸면 금액 비중과 영업 후보기관이 다시 계산됩니다.</p><div class="table-wrap" id="company-table"></div><div class="pagination"><button class="button secondary small" id="company-prev">이전</button><span id="company-page"></span><button class="button secondary small" id="company-next">다음</button></div></div></dialog>
 <dialog id="detail-dialog" aria-labelledby="detail-title"><div class="dialog-header"><div><span class="eyebrow" id="detail-kind"></span><h2 id="detail-title"></h2></div><button class="close-button" data-close="detail-dialog" aria-label="상세 닫기">×</button></div><div class="dialog-body" id="detail-body"></div><div class="dialog-footer"><button class="button secondary" id="detail-export">전체 내역 CSV</button><button class="button primary" data-close="detail-dialog">닫기</button></div></dialog>
 <div id="loading" class="loading-panel" role="status" aria-live="polite"><div class="loader"></div><strong id="loading-title">자료를 준비하고 있습니다</strong><p id="loading-detail">품목과 공급업체별 공급 이력을 계산합니다.</p></div>
 <div id="toast" class="toast" role="status" hidden></div>
-<script type="application/json" id="embedded-data">{"defaultId":"all_items_20261124","datasets":[{"id":"all_items_20261124","label":"전체 품목 · 2026년 11월 조회","path":"data/all_items_20261124.pack.gz","filename":"UI-ADOXAA-038R.나라장터쇼핑몰 납품요구 물품 내역{1.전체기간} (1).csv","queryStart":"2026-11-01","queryEnd":"2026-11-24","exportDate":"2026-11-24","sourceSha256":"0e74a6b3503b58c79ae32930b0714802167feea31ba455d004c7208a52b74c56","rawRows":195771,"observedStart":"2026-06-29","observedEnd":"2026-11-22","outsideQueryRows":32},{"id":"multiscreen_20260101_20261123","label":"멀티스크린컴퓨터 · 2026년 1~11월 조회","path":"data/multiscreen_20260101_20261123.pack.gz","filename":"UI-ADOXAA-038R.나라장터쇼핑몰 납품요구 물품 내역{1.전체기간}.csv","queryStart":"2026-01-01","queryEnd":"2026-11-23","exportDate":"2026-11-24","sourceSha256":"19fcb31475da4c2c9b1ae523f4abdd1e11b53206bfeb14b72d87c06c34300fea","rawRows":283,"observedStart":"2026-01-05","observedEnd":"2026-11-21","outsideQueryRows":0}]}</script>
+<script type="application/json" id="embedded-data">{"defaultId":"all_items_20261124","datasets":[{"id":"all_items_20261124","label":"전체 품목 · 2026년 11월 조회","path":"data/all_items_20261124.pack.gz","filename":"UI-ADOXAA-038R.나라장터쇼핑몰 납품요구 물품 내역{1.전체기간} (1).csv","queryStart":"2026-11-01","queryEnd":"2026-11-24","exportDate":"2026-11-24","sourceSha256":"0e74a6b3503b58c79ae32930b0714802167feea31ba455d004c7208a52b74c56","rawRows":195771,"observedStart":"2026-06-29","observedEnd":"2026-11-22","outsideQueryRows":32},{"id":"multiscreen_20260101_20261123","label":"멀티스크린컴퓨터 · 2026년 1~11월 조회","path":"data/multiscreen_20260101_20261123.pack.gz","filename":"UI-ADOXAA-038R.나라장터쇼핑몰 납품요구 물품 내역{1.전체기간}.csv","queryStart":"2026-01-01","queryEnd":"2026-11-23","exportDate":"2026-11-24","sourceSha256":"19fcb31475da4c2c9b1ae523f4abdd1e11b53206bfeb14b72d87c06c34300fea","rawRows":283,"observedStart":"2026-01-05","observedEnd":"2026-11-21","outsideQueryRows":0},{"id":"videosurveillance_2026","label":"영상감시장치 · 2026년 1~11월","path":"data/videosurveillance_2026.pack.gz","filename":"UI-ADOXAA-038R.나라장터쇼핑몰 납품요구 물품 내역{1.전체기간} (2).csv","queryStart":"2026-01-01","queryEnd":"2026-11-26","exportDate":"2026-11-26","sourceSha256":"87b6eae6b7dafa743dc055a5b28b961b709116955d6f711a08985f45565352a8","rawRows":14934,"observedStart":"2026-01-02","observedEnd":"2026-11-25","outsideQueryRows":0},{"id":"videodisplay_2026","label":"영상정보디스플레이장치 · 2026년 1~11월","path":"data/videodisplay_2026.pack.gz","filename":"UI-ADOXAA-038R.나라장터쇼핑몰 납품요구 물품 내역{1.전체기간} (3).csv","queryStart":"2026-01-01","queryEnd":"2026-11-26","exportDate":"2026-11-26","sourceSha256":"dad9afcee98bc6bc3b8830d0fc96a38a8cdbea4786f7e76bcef436ad48b53695","rawRows":1420,"observedStart":"2026-01-02","observedEnd":"2026-11-25","outsideQueryRows":0}]}</script>
 <script id="engine-source">(function (root) {
   'use strict';
   // Resolve revisions across the entire file before selecting a commodity.
@@ -981,9 +993,10 @@
  function filters(){return{commodity:state.commodity,ownId:state.ownId,groupBy:state.groupBy,supplierIds:state.supplierIds,from:$('date-from').value,to:$('date-to').value,region:$('region-select').value};}
  function clearSearches(){['ranking-search','lead-search'].forEach(id=>$(id).value='');state.pages.ranking=1;state.pages.lead=1;state.detail=null;if($('detail-dialog').open)$('detail-dialog').close();}
  function fillDatasetOptions(){$('dataset-select').innerHTML=config.datasets.map(d=>`<option value="${esc(d.id)}">${esc(d.label)}</option>`).join('');}
+ function rememberDataset(id){try{localStorage.setItem('procurement-radar.selected-v1',id);}catch(_){}}
  async function loadDataset(entry){
    if(!entry)return;busy(true,'선택한 자료를 불러오고 있습니다');$('message').hidden=true;
-   try{const result=await rpc('loadPack',config.embeddedPacked?{base64:config.embeddedPacked,ownId:state.ownId}:{url:new URL(entry.path,location.href).href,ownId:state.ownId});state.dataset=entry;finishLoad(result);$('dataset-select').value=entry.id;await setTab('catalog',false);}
+   try{const result=await rpc('loadPack',config.embeddedPacked?{base64:config.embeddedPacked,ownId:state.ownId}:{url:new URL(entry.path,location.href).href,ownId:state.ownId});state.dataset=entry;finishLoad(result);$('dataset-select').value=entry.id;rememberDataset(entry.id);await setTab('catalog',false);}
    catch(error){notify(error.message,true);if(state.dataset)$('dataset-select').value=state.dataset.id;}
    finally{busy(false);}
  }
@@ -1117,11 +1130,11 @@
  function renderMethod(){const a=state.analysis,s=a.summary,m=a.metadata,api=isApi(),dateName=sourceDateLabel(),amountName=sourceAmountLabel(),flowName=sourceFlowLabel();
    $('method-content').innerHTML=`<section class="method-section method-grid"><dl><dt>원본 파일</dt><dd>${esc(m.filename)}</dd><dt>${api?'API 기능':'보고서'}</dt><dd>${api?'getDlvrReqDtlInfoList':'UI-ADOXAA-038R'}</dd><dt>원본 조회조건</dt><dd>${dateLabel(m.queryStart)||'미기재'} ~ ${dateLabel(m.queryEnd)||'미기재'}</dd><dt>실제 기록일</dt><dd>${dateLabel(m.observedStart)} ~ ${dateLabel(m.observedEnd)}</dd><dt>날짜 기준</dt><dd>${dateName}${api?' (dlvrReqRcptDate)':''}</dd>${api?`<dt>수집 시각</dt><dd>${esc(m.collectionStartedAt||m.collectedAt)} ~ ${esc(m.collectedAt)}</dd><dt>세부품명 검색</dt><dd>${esc(m.filters?.dtilPrdctClsfcNoNm||'제한 없음')}</dd>`:''}</dl><dl><dt>원본 / 최종행</dt><dd>${integer(s.rawRows)} / ${integer(s.finalRows)}행</dd><dt>최종금액 0원</dt><dd>${integer(s.zeroFinalRows)}행</dd><dt>관측 품목 / 업체</dt><dd>${integer(s.observedCommodities)} / ${integer(s.observedSuppliers)}개</dd><dt>관측 수요기관</dt><dd>${integer(s.observedInstitutions)}개</dd><dt>조회조건 밖 날짜</dt><dd>${integer(s.outsideQueryRows||0)}행</dd></dl></section>
    <section class="method-section"><h3>‘매출·금액 분석’에서 사용하는 금액</h3><div class="formula">최종 유효금액 = 최종납품요구여부 Y인 품목행의 ${amountName}${api?' (prdctAmt)':''} 합계</div><p>선택한 자료 전체의 최종 유효금액은 <strong>${money(s.finalAmount)}</strong>입니다. 공급업체·기관 수와 영업 후보에는 양수 최종행만 사용합니다. ‘최종’은 변경 내역의 최종 상태이며 납품 완료를 뜻하지 않습니다. 이 값은 기업의 회계상 매출이나 모든 조달 경로의 매출이 아닙니다.</p><div class="formula">기간 순증감 = 모든 변경차수의 ${flowName}${api?' (incdecAmt)':''} 합계</div><p>이 파일 전체의 순증감은 <strong>${money(s.deltaAmount)}</strong>입니다. ${api?'요청 전체 금액인 dlvrReqAmt는 품목별로 반복될 수 있어 합산하지 않습니다. API 품목금액과 CSV 납품금액이 동일하다는 검증은 아직 하지 않았으며 임의로 보정하지 않습니다.':'원본의 ‘합계납품증감금액’은 요청 단위 값이 반복될 수 있어 품목 실적에 사용하지 않습니다.'} 조회기간 이전 요청의 변경이 포함될 수 있으므로 최종 유효금액과 순증감은 다릅니다.</p></section>
-   <section class="method-section"><h3>전체 품목과 날짜 필터</h3><p>‘불러온 전체 품목’은 이 파일에 실제 등장한 세부품명번호의 범위입니다. 이 기간에 기록이 없는 등록업체와 품목의 전체 명부는 포함 여부를 알 수 없습니다. 서로 다른 기간의 두 자료는 합치지 않고 별도로 선택합니다.</p><p>변경 이력은 파일 전체에서 먼저 정리하고, 그 뒤 품목·기간·지역을 선택합니다. 날짜가 비어 있으면 모든 행을 집계합니다. 순위·기관 목록과 월별 최종금액에는 최종행의 ${dateName}, 월별 순증감에는 각 변경차수의 ${dateName}를 사용합니다. 수량은 단위가 달라 전체 품목 합계를 만들지 않습니다.</p>${s.outsideQueryRows?`<p class="issue">조회조건 밖의 납품요구일자가 ${integer(s.outsideQueryRows)}행 있습니다. 해당 최종금액 ${money(s.outsideQueryFinalAmount)}도 기본 집계에 포함합니다. 조회조건과 날짜 열의 범위가 다른 이유는 이 파일만으로 확정할 수 없습니다.</p>`:''}</section>
+   <section class="method-section"><h3>전체 품목과 날짜 필터</h3><p>‘불러온 전체 품목’은 이 파일에 실제 등장한 세부품명번호의 범위입니다. 이 기간에 기록이 없는 등록업체와 품목의 전체 명부는 포함 여부를 알 수 없습니다. 조회기간이 다른 자료는 자동 합산하지 않고 별도로 선택합니다.</p><p>변경 이력은 파일 전체에서 먼저 정리하고, 그 뒤 품목·기간·지역을 선택합니다. 날짜가 비어 있으면 모든 행을 집계합니다. 순위·기관 목록과 월별 최종금액에는 최종행의 ${dateName}, 월별 순증감에는 각 변경차수의 ${dateName}를 사용합니다. 수량은 단위가 달라 전체 품목 합계를 만들지 않습니다.</p>${s.outsideQueryRows?`<p class="issue">조회조건 밖의 납품요구일자가 ${integer(s.outsideQueryRows)}행 있습니다. 해당 최종금액 ${money(s.outsideQueryFinalAmount)}도 기본 집계에 포함합니다. 조회조건과 날짜 열의 범위가 다른 이유는 이 파일만으로 확정할 수 없습니다.</p>`:''}</section>
    <section class="method-section"><h3>기준업체와 영업 후보기관</h3><ul><li>공급업체는 사업자등록번호, 기관은 수요기관코드, 품목은 세부품명번호로 구분합니다.</li><li>영업 후보는 선택한 품목에서 기준업체의 양수 최종행이 확인되지 않는 기관입니다. 이력 확인에는 전체 파일 기간을 사용하므로 화면 기간을 좁혀도 이전 거래기관이 신규 후보로 바뀌지 않습니다.</li><li>선택 품목의 공급 이력은 없지만 다른 품목에서 기준업체 거래가 확인되면 ‘다른 품목 거래 있음’을 표시합니다. 구매 의사나 신규 수요가 확정됐다는 뜻은 아닙니다.</li><li>금액 비중은 동일한 품목·기간·지역의 전체 공급업체 금액을 분모로 계산합니다. 실적 업체 버튼과 표의 이름 검색은 이 분모를 바꾸지 않습니다. 선택한 업체 하나가 자동으로 점유율 100% 또는 시장 1위가 되지 않도록 전체 업체 순위를 유지합니다.</li><li>‘품목명 표기’는 품목명을 쉼표로 나눈 두 번째 항목입니다. 제조사·브랜드를 별도 검증한 값이 아니며, 기준업체가 취급했다고 그 업체의 소유 브랜드로 표시하지 않습니다.</li></ul></section>
    <section class="method-section"><h3>기간·업체 버튼 사용법</h3><p>최근 3개월은 자료 조회 종료일이 속한 달을 포함한 3개월, 직전 3개월은 그 달을 제외한 완료된 3개월입니다. 예를 들어 기준일이 2026.11.24라면 최근 3개월은 09.01~11.24, 직전 3개월은 08.01~10.31입니다. 화면의 실제 선택 날짜를 함께 확인하세요. 자료 조회범위 밖을 선택해도 부족한 데이터를 추정해서 채우지 않습니다.</p><p>실적 업체 버튼은 표시할 공급업체를 선택합니다. 기준업체는 영업 후보 판정의 기준이므로 별도로 유지합니다. 월별 최종금액은 최종행의 기록월로 집계하며, 순증감은 각 변경차수의 기록월로 집계합니다. 이 화면의 버튼은 웹에서 작동하며 Excel 파일 내부의 기본 슬라이서는 아닙니다.</p></section>
    <section class="method-section"><h3>아직 판단할 수 없는 것</h3><p>시장에 실제로 새로 진입한 업체, 매년 반복되는 구매 시기, 재구매·교체 예정일은 추가 자료가 필요합니다. 납품기한은 재구매 예정일로 사용하지 않습니다. 직접 경쟁 제품인지 판단하려면 품목명과 규격을 함께 확인해야 합니다.</p></section>
-   <section class="method-section"><h3>갱신과 파일 보관</h3><p>같은 보고서 형식의 새 CSV 또는 수집기로 만든 완료 API 파일을 불러오면 해당 자료의 품목과 업체를 다시 계산합니다. API 수집기는 PC에서 별도로 실행하며 이 웹 화면이 API에 직접 접속하거나 자동 갱신하지 않습니다. 파일은 브라우저에서 처리되며 업로드한 결과는 현재 페이지에 적용됩니다. ‘HTML 내려받기’는 현재 선택한 자료 전체를 포함한 독립 실행 파일을 만듭니다. 파일을 불러온 것만으로 배포된 기본 자료가 바뀌지는 않습니다. API 파일은 수집 완료·기간·행 수와 필수값을 검증하며, 누락값을 0이나 최종 Y로 보충하지 않습니다. 한 파일의 분석 상한은 25만 행이며 PC 환경에 따라 처리 시간과 메모리 사용량이 달라집니다.</p><p style="margin-top:10px"><a href="https://www.data.go.kr/data/15053481/fileData.do" target="_blank" rel="noopener noreferrer">공공데이터포털 보고서 설명</a> · <a href="https://www.data.go.kr/data/15129471/openapi.do" target="_blank" rel="noopener noreferrer">공식 API 서비스 설명</a></p></section>
+   <section class="method-section"><h3>갱신과 파일 보관</h3><p>같은 보고서 형식의 새 CSV 또는 수집기로 만든 완료 API 파일을 불러오면 해당 자료의 품목과 업체를 다시 계산합니다. API 수집기는 PC에서 별도로 실행하며 이 웹 화면이 API에 직접 접속하거나 자동 갱신하지 않습니다. 파일은 브라우저에서 처리하고, 직접 올린 파일은 브라우저 보관함(IndexedDB)에 저장을 시도합니다. 저장이 성공하면 같은 브라우저에서 다시 접속할 때 목록을 복원합니다. 다른 도메인·브라우저 간 이전은 자동으로 되지 않으며 브라우저 저장소를 삭제하면 보관한 파일도 사라질 수 있습니다. ‘HTML 내려받기’는 현재 선택한 자료 전체를 포함한 독립 실행 파일을 만듭니다. 파일을 불러온 것만으로 배포된 기본 자료가 바뀌지는 않습니다. API 파일은 수집 완료·기간·행 수와 필수값을 검증하며, 누락값을 0이나 최종 Y로 보충하지 않습니다. 한 파일의 분석 상한은 25만 행이며 PC 환경에 따라 처리 시간과 메모리 사용량이 달라집니다.</p><p style="margin-top:10px"><a href="https://www.data.go.kr/data/15053481/fileData.do" target="_blank" rel="noopener noreferrer">공공데이터포털 보고서 설명</a> · <a href="https://www.data.go.kr/data/15129471/openapi.do" target="_blank" rel="noopener noreferrer">공식 API 서비스 설명</a></p></section>
    <section class="method-section"><h3>입력 점검</h3>${a.issues.length?a.issues.map(i=>`<p class="issue">${esc(i.message)}</p>`).join(''):'<p>동일 원본키 중복, 최종 기록 충돌, 필수 금액을 점검했습니다.</p>'}<p>원본에 적힌 기관명·업체명·품목명은 임의로 고치지 않습니다. 같은 코드의 서로 다른 명칭은 품목 목록에서 병기합니다.</p></section>`;
  }
  async function openDetail(type,id){if(!state.valid||!state.view)return;busy(true,'근거 내역을 불러오고 있습니다');try{state.detail=await rpc('detail',{type,key:id});renderDetail();$('detail-dialog').showModal();}catch(error){notify(error.message,true);}finally{busy(false);}}
@@ -1139,16 +1152,89 @@
  async function exportDetail(history=false){if(!state.valid||!state.detail)return;busy(true,'상세 CSV를 준비하고 있습니다');try{const meta=conditions();if(history){meta['대상최종행선택시작일']=meta['기록일시작'];meta['대상최종행선택종료일']=meta['기록일종료'];delete meta['기록일시작'];delete meta['기록일종료'];meta['내역범위']='선택한 최종행에 연결된 요청·품목의 전체 변경 이력';meta['금액기준']='각 변경차수의 '+sourceAmountLabel()+' 및 '+sourceFlowLabel();meta['날짜기준']='각 변경차수의 '+sourceDateLabel();}const result=await rpc('detailCSV',{history,conditions:meta});download(new Blob([result.text],{type:'text/csv;charset=utf-8'}),result.filename);toast('전체 상세 내역을 내려받습니다.');}catch(error){notify(error.message,true);}finally{busy(false);}}
  async function exportHTML(){busy(true,'현재 자료를 포함한 HTML을 준비하고 있습니다');try{const result=await rpc('package');const clone=document.documentElement.cloneNode(true),id=state.dataset?.id||'saved';const savedConfig={defaultId:id,datasets:[{id,label:'저장 자료 · '+(state.dataset?.label||result.metadata.filename),...result.metadata}],embeddedPacked:result.base64,initialOwnId:state.ownId,initialOwnName:state.ownName};clone.querySelector('#embedded-data').textContent=JSON.stringify(savedConfig).replace(/</g,'\\u003c');clone.querySelectorAll('dialog').forEach(d=>d.removeAttribute('open'));clone.querySelector('#loading').setAttribute('hidden','');clone.querySelector('body').classList.remove('is-loading');clone.querySelector('#toast').setAttribute('hidden','');clone.querySelector('#message').setAttribute('hidden','');download(new Blob(['<!doctype html>\n'+clone.outerHTML],{type:'text/html;charset=utf-8'}),'procurement_radar.html');toast('현재 선택한 자료 전체가 포함된 HTML을 내려받습니다.');}catch(error){notify(error.message,true);}finally{busy(false);}}
  const uploadedFiles=new Map();
- async function importFile(file,kind='csv'){
+ const savedRecords=new Map();
+ const LOCAL_DB='procurement-radar-uploads-v1';
+ const LOCAL_STORE='files';
+ const ALIAS_KEY='procurement-radar.builtin-aliases-v1';
+ function readLocal(key,fallback){try{return JSON.parse(localStorage.getItem(key))||fallback;}catch(_){return fallback;}}
+ function storeLocal(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(_){return false;}}
+ const builtinAliases=readLocal(ALIAS_KEY,{});
+ for(const entry of config.datasets)if(!entry.local&&builtinAliases[entry.id])entry.label=builtinAliases[entry.id];
+ let databasePromise=null;
+ function getDatabase(){
+   if(!databasePromise)databasePromise=new Promise((resolve,reject)=>{
+     if(typeof indexedDB==='undefined'){reject(new Error('이 브라우저는 파일 보관 기능을 지원하지 않습니다.'));return;}
+     const req=indexedDB.open(LOCAL_DB,1);
+     req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(LOCAL_STORE))req.result.createObjectStore(LOCAL_STORE,{keyPath:'id'});};
+     req.onsuccess=()=>resolve(req.result);
+     req.onerror=()=>reject(req.error||new Error('브라우저 보관함을 열지 못했습니다.'));
+     req.onblocked=()=>reject(new Error('다른 탭에서 보관함을 사용 중입니다. 다른 탭을 닫고 다시 시도해 주세요.'));
+   });
+   return databasePromise;
+ }
+ async function databaseAction(mode,method,value){
+   const db=await getDatabase();
+   return new Promise((resolve,reject)=>{
+     let transaction;try{transaction=db.transaction(LOCAL_STORE,mode);}catch(error){reject(error);return;}
+     const request=transaction.objectStore(LOCAL_STORE)[method](value);
+     let result;
+     request.onsuccess=()=>{result=request.result;};
+     transaction.oncomplete=()=>resolve(result);
+     transaction.onerror=()=>reject(transaction.error||new Error('브라우저 저장 작업이 실패했습니다.'));
+     transaction.onabort=()=>reject(transaction.error||new Error('브라우저 저장 작업이 취소되었습니다.'));
+   });
+ }
+ async function restoreStoredFiles(){
+   let list;
+   try{list=await databaseAction('readonly','getAll');}
+   catch(error){console.warn('CSV 저장 목록 접근 불가:',error.message);return;}
+   for(const record of list){
+     if(!record||!record.id||!record.file||savedRecords.has(record.id))continue;
+     savedRecords.set(record.id,record);
+     uploadedFiles.set(record.id,record.file);
+     config.datasets.push({id:record.id,label:record.label,local:true,kind:record.kind||'csv'});
+   }
+ }
+ function renderDatasetManager(){
+   const list=$('dataset-manager-list');
+   list.innerHTML=config.datasets.map(entry=>{
+     const record=savedRecords.get(entry.id), size=record?.file?.size||record?.size||0;
+     const detail=entry.local?(record?'내 브라우저에 저장 · '+(size/1024/1024).toFixed(1)+' MB':'이번 접속에서만 사용 · 브라우저 저장 실패'):'GitHub 기본 자료 · '+integer(entry.rawRows||0)+'행';
+     const button=(action,label)=>`<button class="button secondary small" data-manager-action="${action}" data-manager-id="${esc(entry.id)}">${label}</button>`;
+     return `<div class="dataset-manager-row"><div class="dataset-manager-info"><strong>${esc(entry.label)}</strong><small>${esc(detail)}</small></div><div class="dataset-manager-buttons">${button('rename','이름 변경')}${entry.local?button('replace','파일 교체')+button('delete','삭제'):'<span class="muted" style="font-size:12px">기본 자료</span>'}</div></div>`;
+   }).join('');
+ }
+ async function selectUploaded(entry){
+   const file=uploadedFiles.get(entry.id);
+   if(!file)throw new Error('파일이 브라우저에 보관되지 않았습니다. CSV를 다시 선택해 주세요.');
+   busy(true,'저장된 CSV 자료를 불러오고 있습니다');
+   try{
+     const result=await rpc(entry.kind==='api'?'loadApiFile':'loadCSV',{file,ownId:state.ownId});
+     state.dataset=entry;finishLoad(result);$('dataset-select').value=entry.id;rememberDataset(entry.id);await setTab('catalog',false);
+   }finally{busy(false);}
+ }
+ async function importFile(file,kind='csv',replaceId=''){
    if(!file||state.busy)return;
    if(kind==='api')$('api-import-feedback').hidden=true;
    busy(true,kind==='api'?'API 수집 완료 자료를 확인하고 있습니다':'CSV의 전체 품목을 읽고 있습니다');
    try{
      const result=await rpc(kind==='api'?'loadApiFile':'loadCSV',{file,ownId:state.ownId});
-     const id='uploaded-'+Date.now();
-     const entry={id,label:(kind==='api'?'API 수집 · ':'불러온 자료 · ')+file.name,local:true,kind};
-     uploadedFiles.set(id,file);config.datasets.push(entry);state.dataset=entry;fillDatasetOptions();$('dataset-select').value=id;finishLoad(result);await setTab('catalog',false);
-     notify(integer(result.summary.rawRows)+'행, '+integer(result.catalogs.commodities.length)+'개 품목을 불러왔습니다.'+(kind==='api'?' 금액은 API 품목금액, 날짜는 납품요구접수일자 기준입니다.':''));
+     const target=replaceId?config.datasets.find(d=>d.id===replaceId&&d.local):null;
+     if(replaceId&&!target)throw new Error('교체할 업로드 파일이 없습니다.');
+     const id=target?.id||('uploaded-'+Date.now()+'-'+Math.random().toString(36).slice(2,9));
+     const label=target?.label||((kind==='api'?'API 수집 · ':'불러온 자료 · ')+file.name);
+     const entry=target||{id,label,local:true,kind};
+     const record={id,label,kind,filename:file.name,file,addedAt:new Date().toISOString()};
+     let stored=true,storageError='';
+     try{await databaseAction('readwrite','put',record);savedRecords.set(id,record);}
+     catch(error){stored=false;storageError=error.message||String(error);if(target)throw new Error('교체 자료를 저장하지 못해 기존 파일을 유지합니다: '+storageError);}
+     uploadedFiles.set(id,file);
+     if(!target)config.datasets.push(entry);
+     entry.kind=kind;state.dataset=entry;
+     fillDatasetOptions();$('dataset-select').value=id;finishLoad(result);rememberDataset(id);await setTab('catalog',false);
+     renderDatasetManager();
+     if($('manage-dialog').open)$('manage-dialog').close();
+     notify(integer(result.summary.rawRows)+'행, '+integer(result.catalogs.commodities.length)+'개 품목을 불러왔습니다.'+(stored?' 브라우저 보관함에 저장되어 재접속 후에도 선택할 수 있습니다.':' 주의: 브라우저에 저장되지 않아 새로고침하면 사라집니다. 원인: '+storageError));
    }catch(error){
      notify('파일을 불러오지 못했습니다. '+error.message,true);
      if(kind==='api'){
@@ -1158,9 +1244,61 @@
        if(!$('api-dialog').open)$('api-dialog').showModal();
        $('api-dialog').querySelector('.api-dialog-body').scrollTop=0;
      }
-   }
-   finally{busy(false);$('file-input').value='';$('api-file-input').value='';}
+   }finally{busy(false);$('file-input').value='';$('api-file-input').value='';$('replace-file-input').value='';}
  }
+ async function renameDataset(entry){
+   const label=prompt('목록에 표시할 이름을 입력하세요. 실제 CSV 파일 내용은 변경되지 않습니다.',entry.label);
+   if(label===null||!label.trim())return;
+   if(label.trim().length>100){notify('표시 이름은 100자 이내로 입력해 주세요.',true);return;}
+   if(entry.local){
+     const record=savedRecords.get(entry.id);
+     if(record){
+       const next={...record,label:label.trim()};
+       try{await databaseAction('readwrite','put',next);savedRecords.set(entry.id,next);}
+       catch(error){notify('새 이름을 저장할 수 없습니다. '+error.message,true);return;}
+     }
+   }else{
+     const proposed={...builtinAliases,[entry.id]:label.trim()};
+     if(!storeLocal(ALIAS_KEY,proposed)){notify('표시 이름을 저장하지 못했습니다.',true);return;}
+     Object.assign(builtinAliases,proposed);
+   }
+   entry.label=label.trim();fillDatasetOptions();$('dataset-select').value=state.dataset?.id||config.defaultId;renderDatasetManager();toast('표시 이름을 변경했습니다.');
+ }
+ async function deleteUploaded(entry){
+   if(!entry.local)return;
+   if(!confirm('「'+entry.label+'」 자료를 이 브라우저의 업로드 목록에서 삭제할까요? GitHub 기본 자료와 다른 CSV는 유지됩니다.'))return;
+   if(savedRecords.has(entry.id)){
+     try{await databaseAction('readwrite','delete',entry.id);}
+     catch(error){notify('파일 삭제에 실패했습니다. '+error.message,true);return;}
+   }
+   savedRecords.delete(entry.id);uploadedFiles.delete(entry.id);
+   config.datasets.splice(config.datasets.findIndex(d=>d.id===entry.id),1);
+   fillDatasetOptions();renderDatasetManager();
+   if(state.dataset?.id===entry.id){
+     const fallback=config.datasets.find(d=>d.id===config.defaultId)||config.datasets[0];
+     if(fallback.local)await selectUploaded(fallback);else await loadDataset(fallback);
+   }else $('dataset-select').value=state.dataset?.id||config.defaultId;
+   toast('선택한 업로드 파일만 삭제했습니다.');
+ }
+ let replaceTargetId='';
+ $('manage-datasets').addEventListener('click',()=>{if(state.busy)return;renderDatasetManager();$('manage-dialog').showModal();});
+ $('dataset-manager-list').addEventListener('click',async(event)=>{
+   const button=event.target.closest('[data-manager-action]');if(!button||state.busy)return;
+   const entry=config.datasets.find(d=>d.id===button.dataset.managerId);if(!entry)return;
+   try{
+     if(button.dataset.managerAction==='rename')await renameDataset(entry);
+     if(button.dataset.managerAction==='delete')await deleteUploaded(entry);
+     if(button.dataset.managerAction==='replace'){
+       replaceTargetId=entry.id;
+       $('replace-file-input').accept=entry.kind==='api'?'.gz,.json':'.csv,.tsv,.txt';
+       $('replace-file-input').click();
+     }
+   }catch(error){notify(error.message,true);}
+ });
+ $('replace-file-input').addEventListener('change',()=>{
+   const entry=config.datasets.find(d=>d.id===replaceTargetId);
+   if(entry?.local)importFile($('replace-file-input').files[0],entry.kind,entry.id);
+ });
  document.addEventListener('click',async event=>{const close=event.target.closest('[data-close]');if(close){$(close.dataset.close).close();return;}if(state.busy||!state.analysis)return;try{const nav=event.target.closest('[data-nav]');if(nav){event.preventDefault();await setTab(nav.dataset.nav);return;}const commodity=event.target.closest('[data-commodity]');if(commodity){await selectCommodity(commodity.dataset.commodity);return;}const period=event.target.closest('[data-period]');if(period){await applyPeriod(period.dataset.period);return;}const month=event.target.closest('[data-month]');if(month){await applyMonth(month.dataset.month);return;}const supplier=event.target.closest('[data-supplier]');if(supplier){await applySupplier(supplier.dataset.supplier);return;}const picked=event.target.closest('[data-pick-company]');if(picked){if(state.companyMode==='filter')await applySupplier(picked.dataset.pickCompany);else await selectCompany(picked.dataset.pickCompany);return;}const trend=event.target.closest('[data-trend]');if(trend){state.trendMode=trend.dataset.trend;renderTrend();return;}const own=event.target.closest('[data-own-id]');if(own){await selectCompany(own.dataset.ownId);return;}const group=event.target.closest('[data-group]');if(group){state.groupBy=group.dataset.group;state.pages.ranking=1;await refresh();return;}const detail=event.target.closest('[data-detail-type]');if(detail){await openDetail(detail.dataset.detailType,detail.dataset.detailId);return;}const page=event.target.closest('[data-detail-page]');if(page){state.detail=await rpc('detailPage',{page:Number(page.dataset.detailPage)});renderDetail();$('detail-body').scrollTop=0;return;}if(event.target.closest('#export-history'))await exportDetail(true);}catch(error){notify(error.message,true);busy(false);}});
  $('choose-commodity').addEventListener('click',async()=>{if(state.busy||!state.analysis)return;await setTab('catalog');$('catalog-search').focus();});
  $('choose-company').addEventListener('click',()=>showCompanyPicker('own'));$('find-supplier').addEventListener('click',()=>showCompanyPicker('filter'));
@@ -1177,7 +1315,7 @@
  $('company-search').addEventListener('input',()=>{state.pages.company=1;renderCompanyPicker();});
  const renderPages={catalog:renderCatalog,ranking:renderRankTable,lead:renderLeads,company:renderCompanyPicker};
  Object.keys(renderPages).forEach(kind=>['prev','next'].forEach(dir=>$(kind+'-'+dir).addEventListener('click',()=>{state.pages[kind]+=dir==='next'?1:-1;renderPages[kind]();})));
- $('dataset-select').addEventListener('change',async()=>{const entry=config.datasets.find(d=>d.id===$('dataset-select').value);if(entry?.local){busy(true,'불러온 자료를 다시 분석하고 있습니다');try{const result=await rpc(entry.kind==='api'?'loadApiFile':'loadCSV',{file:uploadedFiles.get(entry.id),ownId:state.ownId});state.dataset=entry;finishLoad(result);await setTab('catalog',false);}catch(error){notify(error.message,true);}finally{busy(false);}}else await loadDataset(entry);});
+ $('dataset-select').addEventListener('change',async()=>{const entry=config.datasets.find(d=>d.id===$('dataset-select').value);try{if(entry?.local)await selectUploaded(entry);else await loadDataset(entry);}catch(error){notify('자료를 불러오지 못했습니다. '+error.message,true);}});
  $('load-file').addEventListener('click',()=>{if(!state.busy)$('file-input').click();});$('file-input').addEventListener('change',()=>importFile($('file-input').files[0],'csv'));
  $('open-api').addEventListener('click',()=>{if(!state.busy)$('api-dialog').showModal();});
  $('load-api-file').addEventListener('click',()=>{if(!state.busy){$('api-dialog').close();$('api-file-input').click();}});
@@ -1186,7 +1324,16 @@
  $('export-leads').addEventListener('click',exportLeads);$('detail-export').addEventListener('click',()=>exportDetail(false));$('download-html').addEventListener('click',exportHTML);
  document.querySelectorAll('dialog').forEach(dialog=>dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();}));
  if(config.initialOwnId){state.ownId=config.initialOwnId;state.ownName=config.initialOwnName||config.initialOwnId;}
- fillDatasetOptions();$('dataset-select').value=config.defaultId;loadDataset(config.datasets.find(d=>d.id===config.defaultId)||config.datasets[0]);
+ (async()=>{
+   await restoreStoredFiles();
+   fillDatasetOptions();
+   let wanted=config.defaultId;
+   try{wanted=localStorage.getItem('procurement-radar.selected-v1')||wanted;}catch(_){}
+   const entry=config.datasets.find(d=>d.id===wanted)||config.datasets.find(d=>d.id===config.defaultId)||config.datasets[0];
+   $('dataset-select').value=entry.id;
+   try{if(entry.local)await selectUploaded(entry);else await loadDataset(entry);}
+   catch(error){notify('이전 업로드 파일을 복구하지 못했습니다. 기본 자료를 불러옵니다. '+error.message,true);await loadDataset(config.datasets.find(d=>d.id===config.defaultId)||config.datasets[0]);}
+ })();
 })();
 </script>
 </body>
